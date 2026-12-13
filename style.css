@@ -52,9 +52,10 @@
   .nav-drop:focus-within {
     z-index: 2;
   }
-
-  .nav-drop.open:not(:hover):not(:focus-within) > .nav-drop-menu {
-    display: none !important;
+  .nav-drop:hover > .nav-drop-menu,
+  .nav-drop.open > .nav-drop-menu,
+  .nav-drop:focus-within > .nav-drop-menu {
+    display: block;
   }
 }
 
