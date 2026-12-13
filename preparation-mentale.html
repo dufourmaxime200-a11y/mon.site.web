@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Préparation mentale — Esprit Sportif</title>
+<meta name="description" content="Préparation mentale : respiration guidée, visualisation, concentration, dialogue interne et routine du jour J.">
+<meta property="og:title" content="Préparation mentale — Esprit Sportif">
+<meta property="og:description" content="Respiration guidée, visualisation, concentration et routine du jour J.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧠%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--rouge:#e63946;--rouge-dark:#b02532;--noir:#0a0a0a;--gris-fonce:#141414;--gris-clair:#888;--blanc:#fff;--blanc-off:#f5f5f5;--font-title:'Bebas Neue',sans-serif;--font-body:'DM Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--blanc);color:var(--noir);overflow-x:hidden}
+.accent{color:var(--rouge)}.stroke{-webkit-text-stroke:2px rgba(255,255,255,.5);color:transparent}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:24px 64px;transition:background .4s,padding .4s}
+nav.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:16px 64px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nav-logo{font-family:var(--font-title);font-size:28px;letter-spacing:2px;color:var(--noir);text-decoration:none}
+.nav-logo span{color:var(--rouge)}
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:var(--noir);text-decoration:none;letter-spacing:.5px;position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:1.5px;background:var(--rouge);transition:width .3s}
+.nav-links a:hover{color:var(--rouge)}.nav-links a:hover::after{width:100%}
+.nav-drop{position:relative}.nav-drop>a::after{display:none}
+.nav-drop-menu{display:none;position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);background:var(--blanc);border:1px solid rgba(0,0,0,.07);border-radius:10px;min-width:180px;box-shadow:0 12px 40px rgba(0,0,0,.1);overflow:hidden}
+.nav-drop-menu a{display:block;padding:11px 18px;font-size:13.5px;color:var(--noir)}
+.nav-drop-menu a::after{display:none}
+.nav-drop-menu a:hover{background:var(--blanc-off)}
+.nav-drop:hover .nav-drop-menu{display:block}
+.nav-cta{background:var(--rouge);color:var(--blanc)!important;padding:10px 22px;border-radius:6px}
+.nav-cta:hover{background:var(--rouge-dark)}.nav-cta::after{display:none!important}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--gris-fonce)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:heroZoom 1.4s ease both}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,.92) 0%,rgba(10,10,10,.6) 50%,rgba(10,10,10,.25) 100%)}
+.hero-content{position:relative;z-index:2;padding:0 64px 100px;max-width:760px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--rouge);margin-bottom:24px;opacity:0;animation:fadeUp .7s .3s forwards}
+.hero-tag::before{content:'';width:28px;height:2px;background:var(--rouge)}
+.hero-title{font-family:var(--font-title);font-size:clamp(76px,10vw,140px);line-height:.88;letter-spacing:2px;color:var(--blanc);margin-bottom:32px;opacity:0;animation:fadeUp .9s .45s forwards}
+.hero-sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.7;max-width:450px;margin-bottom:44px;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-actions{display:flex;align-items:center;gap:20px;opacity:0;animation:fadeUp .8s .75s forwards}
+.btn-primary{background:var(--rouge);color:var(--blanc);padding:15px 32px;border-radius:6px;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 4px 20px rgba(230,57,70,.4);transition:background .2s,transform .2s}
+.btn-primary:hover{background:var(--rouge-dark);transform:translateY(-2px)}
+.btn-ghost-white{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;transition:gap .25s}
+.btn-ghost-white:hover{gap:14px}
+.arrow{width:36px;height:36px;border:1.5px solid rgba(255,255,255,.4);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero-stats{display:flex;gap:40px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);opacity:0;animation:fadeUp .8s .9s forwards}
+.stat-num{font-family:var(--font-title);font-size:40px;color:var(--blanc);line-height:1}
+.stat-num span{color:var(--rouge)}
+.stat-label{font-size:12px;font-weight:500;color:rgba(255,255,255,.4);margin-top:4px}
+
+/* TICKER */
+.ticker{background:var(--rouge);padding:14px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:ticker 24s linear infinite}
+.ticker-item{font-family:var(--font-title);font-size:20px;letter-spacing:3px;color:var(--blanc);padding:0 48px}
+.ticker-dot{color:rgba(255,255,255,.4)}
+
+/* SECTIONS */
+section{padding:110px 64px}
+.section-tag{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--rouge);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.section-tag::before{content:'';width:22px;height:2px;background:var(--rouge)}
+.section-title{font-family:var(--font-title);font-size:clamp(42px,5vw,68px);line-height:.95;letter-spacing:.5px;margin-bottom:16px}
+.section-desc{font-size:16px;font-weight:300;color:var(--gris-clair);max-width:480px;line-height:1.7}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:24px}
+
+/* POURQUOI */
+.obj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.obj-card{border:1.5px solid rgba(0,0,0,.08);border-radius:14px;padding:34px 28px;position:relative;overflow:hidden;color:inherit;display:block;transition:border-color .3s,transform .3s,box-shadow .3s}
+.obj-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--rouge);transform:scaleX(0);transition:transform .3s}
+.obj-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.1);border-color:transparent}
+.obj-card:hover::before{transform:scaleX(1)}
+.obj-icon{font-size:30px;display:block;margin-bottom:14px}
+.obj-title{font-family:var(--font-title);font-size:30px;margin-bottom:10px}
+.obj-text{font-size:14px;font-weight:300;color:var(--gris-clair);line-height:1.7;margin-bottom:18px}
+.obj-key{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rouge)}
+
+/* LEVIERS */
+#leviers{background:var(--blanc-off)}
+.lev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lev{background:var(--blanc);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:28px 22px;transition:transform .3s,box-shadow .3s}
+.lev:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.lev-icon{font-size:28px;display:block;margin-bottom:12px}
+.lev-title{font-family:var(--font-title);font-size:26px;margin-bottom:8px}
+.lev-text{font-size:13.5px;font-weight:300;color:var(--gris-clair);line-height:1.7}
+.lev-tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rouge)}
+
+/* RESPIRATION */
+#respiration{background:var(--gris-fonce)}
+.breath-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.breath-stage{display:flex;flex-direction:column;align-items:center;gap:28px}
+.orb-zone{width:min(320px,80vw);aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px dashed rgba(255,255,255,.15)}
+.orb{width:48%;aspect-ratio:1;border-radius:50%;background:var(--rouge);box-shadow:0 0 60px rgba(230,57,70,.45);display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:26px;letter-spacing:2px;color:#fff;transform:scale(1);transition:transform 5s ease-in-out}
+.breath-count{font-family:var(--font-title);font-size:20px;letter-spacing:2px;color:rgba(255,255,255,.5)}
+.modes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.breath-text h3{font-family:var(--font-title);font-size:34px;color:#fff;margin-bottom:10px}
+.breath-text p{font-size:14.5px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.8;margin-bottom:12px}
+.breath-text ul{list-style:none;margin-top:18px}
+.breath-text li{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;color:rgba(255,255,255,.7);display:flex;gap:12px}
+.breath-text li b{font-family:var(--font-title);font-size:20px;color:var(--rouge);font-weight:400;min-width:64px}
+.go-big{background:var(--rouge);border:0;color:#fff;border-radius:6px;padding:14px 34px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 4px 20px rgba(230,57,70,.4);transition:background .2s,transform .2s}
+.go-big:hover{background:var(--rouge-dark);transform:translateY(-2px)}
+.go-big:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* JOUR J */
+.timeline{list-style:none;position:relative;max-width:900px}
+.timeline::before{content:'';position:absolute;left:47px;top:10px;bottom:10px;width:2px;background:rgba(0,0,0,.1)}
+.timeline li{display:flex;gap:24px;padding:18px 0;position:relative}
+.tl-time{font-family:var(--font-title);font-size:22px;min-width:96px;color:var(--rouge);padding-top:6px;background:var(--blanc);position:relative;z-index:1;text-align:left}
+.tl-body{background:var(--blanc-off);border:1px solid rgba(0,0,0,.05);border-radius:12px;padding:20px 24px;flex:1;transition:transform .3s,box-shadow .3s}
+.tl-body:hover{transform:translateX(4px);box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.tl-title{font-family:var(--font-title);font-size:24px;margin-bottom:6px}
+.tl-text{font-size:13.5px;font-weight:300;color:#666;line-height:1.7}
+
+/* CONSEILS */
+#conseils{background:var(--gris-fonce)}
+#conseils .section-title{color:var(--blanc)}#conseils .section-desc{color:rgba(255,255,255,.4)}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.tab-btn{background:transparent;border:1.5px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);padding:10px 22px;border-radius:6px;font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.tab-btn:hover,.tab-btn.active{background:var(--rouge);border-color:var(--rouge);color:var(--blanc)}
+.seance-label{font-family:var(--font-title);font-size:22px;letter-spacing:1px;color:var(--rouge);margin-bottom:6px}
+.seance-info{font-size:14px;font-weight:300;color:rgba(255,255,255,.45);margin-bottom:24px;max-width:640px;line-height:1.7}
+.exo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.exo{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:24px 22px;transition:border-color .3s}
+.exo:hover{border-color:rgba(230,57,70,.45)}
+.exo-num{font-family:var(--font-title);font-size:34px;color:var(--rouge);line-height:1;margin-bottom:10px}
+.exo-name{font-family:var(--font-title);font-size:22px;color:var(--blanc);margin-bottom:8px;line-height:1.1}
+.exo-detail{font-size:13px;font-weight:300;color:rgba(255,255,255,.5);line-height:1.6}
+.exo-time{margin-top:14px;font-size:12px;font-weight:600;color:var(--blanc)}
+
+/* ROUTINE + BESOINS */
+.hab-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.hab-card{background:var(--blanc-off);border-radius:14px;padding:40px;border:1px solid rgba(0,0,0,.05)}
+.hab-card.dark{background:var(--noir);color:var(--blanc)}
+.hab-title{font-family:var(--font-title);font-size:32px;margin-bottom:8px}
+.hab-sub{font-size:14px;font-weight:300;color:var(--gris-clair);line-height:1.7;margin-bottom:24px}
+.hab-card.dark .hab-sub{color:rgba(255,255,255,.5)}
+.hab-list{list-style:none}
+.hab-list li{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:14px;line-height:1.55}
+.hab-list b{font-family:var(--font-title);font-size:20px;color:var(--rouge);font-weight:400;min-width:96px}
+.check{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--rouge);flex-shrink:0}
+.progress{margin-top:24px}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:8px}
+.progress-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.progress-bar i{display:block;height:100%;width:0;background:var(--rouge);transition:width .4s}
+
+.go{margin-top:16px;background:transparent;border:1.5px solid rgba(255,255,255,.25);color:var(--blanc);border-radius:6px;padding:8px 16px;font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.go:hover,.go.run{background:var(--rouge);border-color:var(--rouge)}
+.go.done{background:#fff;color:var(--rouge);border-color:#fff}
+.go:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+.exo-time{display:block}
+.zone-tip{margin-top:28px;background:rgba(230,57,70,.08);border:1px solid rgba(230,57,70,.3);border-radius:12px;padding:18px 22px;font-size:13.5px;font-weight:300;color:rgba(255,255,255,.7);line-height:1.7;max-width:760px}
+
+/* ALERTE */
+#consulter{background:var(--blanc-off)}
+.alert-box{border-left:4px solid var(--rouge);background:var(--blanc);border-radius:0 14px 14px 0;padding:34px 36px;max-width:900px}
+.alert-box h3{font-family:var(--font-title);font-size:30px;margin-bottom:12px}
+.alert-box p,.alert-box li{font-size:14.5px;font-weight:300;line-height:1.75;color:#444}
+.alert-box ul{margin:12px 0 0 20px}
+.note{margin-top:28px;font-size:13px;font-weight:300;color:var(--gris-clair);line-height:1.7;max-width:760px}
+
+/* CTA + FOOTER */
+.cta-strip{background:var(--rouge);padding:80px 64px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-strip::before{content:'FOCUS';font-family:var(--font-title);font-size:300px;color:rgba(255,255,255,.05);position:absolute;right:-20px;top:50%;transform:translateY(-50%);line-height:1;pointer-events:none}
+.cta-title{font-family:var(--font-title);font-size:clamp(40px,5vw,72px);color:var(--blanc);line-height:.95}
+.btn-white{background:var(--blanc);color:var(--rouge);padding:16px 36px;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;position:relative;transition:transform .2s}
+.btn-white:hover{transform:translateY(-2px)}
+footer{background:var(--noir);color:var(--blanc);padding:80px 64px 40px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:64px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-logo{font-family:var(--font-title);font-size:32px;letter-spacing:2px;margin-bottom:16px}
+.footer-logo span{color:var(--rouge)}
+.footer-tagline{font-size:14px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:28px;max-width:260px}
+.footer-socials{display:flex;gap:12px}
+.social-btn{width:38px;height:38px;border:1px solid rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:rgba(255,255,255,.5);text-decoration:none;transition:.2s}
+.social-btn:hover{background:var(--rouge);border-color:var(--rouge);color:var(--blanc)}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px}
+.footer-links{list-style:none}.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:14px;font-weight:300;color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--blanc)}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy,.footer-bottom a{font-size:13px;color:rgba(255,255,255,.25);text-decoration:none}
+.footer-bottom ul{display:flex;gap:24px;list-style:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes heroZoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* MENU : burger mobile, page active, accessibilité */
+.nav-burger{display:none;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--noir)}
+.nav-drop.open .nav-drop-menu{display:block}
+.nav-drop-menu a.active{color:var(--rouge)!important;font-weight:700}
+.nav-links a:focus-visible,.nav-burger:focus-visible,.btn-primary:focus-visible,.btn-white:focus-visible,.tab-btn:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-logo,
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-burger,
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#fff}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}}
+
+/* MOBILE */
+@media(max-width:1024px){
+nav,nav.scrolled{padding:16px 28px}
+section{padding:72px 28px}.hero-content{padding:0 28px 80px}
+.obj-grid,.exo-grid{grid-template-columns:1fr 1fr}.phase-grid{grid-template-columns:1fr}.breath-wrap,.hab-wrap{grid-template-columns:1fr}.breath-wrap{gap:32px}
+.cta-strip{padding:60px 28px}footer{padding:60px 28px 32px}.footer-top{grid-template-columns:1fr 1fr;gap:36px}
+.nav-burger{display:block}
+nav.menu-open{background:#fff}
+nav.menu-open .nav-logo,nav.menu-open .nav-burger{color:var(--noir)}
+.nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 28px 24px;box-shadow:0 14px 30px rgba(0,0,0,.1)}
+nav.menu-open .nav-links{display:flex!important}
+.nav-links>li>a{display:block;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
+.nav-links>li>a.nav-cta{padding:14px;border-bottom:0;margin-top:14px;text-align:center}
+.nav-drop-menu{position:static;transform:none;box-shadow:none;border:0;min-width:0}}
+@media(max-width:640px){
+.obj-grid,.exo-grid,.footer-top{grid-template-columns:1fr}.hero-stats{gap:20px;flex-wrap:wrap}.hab-card{padding:28px 22px}.alert-box{padding:26px 22px}}
+</style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="navbar" class="on-dark">
+  <a href="index.html" class="nav-logo">ESPRIT<span>.</span>SPORTIF</a>
+  <button class="nav-burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <a href="#">Programmes ▾</a>
+      <div class="nav-drop-menu">
+        <a href="Musculation.html">Musculation</a>
+        <a href="Triathlon.html">Triathlon</a>
+        <a href="Running.html">Running</a>
+        <a href="Rester%20en%20forme.html">Rester en forme</a>
+        <a href="Anatomie.html">Anatomie</a>
+        <a href="Mobilite.html">Mobilité</a>
+      </div>
+    </li>
+    <li class="nav-drop">
+      <a href="#">Bien-être &amp; récupération ▾</a>
+      <div class="nav-drop-menu">
+        <a href="sommeil.html">Sommeil</a>
+        <a href="recuperation-musculaire.html">Récupération musculaire</a>
+        <a href="preparation-mentale.html" class="active">Préparation mentale</a>
+        <a href="gestion-du-stress.html">Gestion du stress</a>
+        <a href="prevention-surentrainement.html">Prévention du surentraînement</a>
+        <a href="relaxation.html">Relaxation</a>
+      </div>
+    </li>
+    <li class="nav-drop">
+      <a href="#">Nutrition ▾</a>
+      <div class="nav-drop-menu">
+        <a href="recettes.html">Recettes</a>
+        <a href="plans-alimentaires.html">Plans alimentaires</a>
+        <a href="conseils-nutrition.html">Conseils Nutrition</a>
+      </div>
+    </li>
+    <li><a href="#respiration" class="nav-cta">Commencer</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1800&q=85" alt="Athlète concentré avant l'effort">
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">Mental & Concentration</span>
+    <h1 class="hero-title"><span class="stroke">GARDE</span><br>LE <span class="accent">CONTRÔLE</span></h1>
+    <p class="hero-sub">Le jour J, les jambes ne font pas tout : la tête compte autant. Apprends à calmer le stress, à te concentrer et à te préparer avec des outils simples, à pratiquer chaque semaine.</p>
+    <div class="hero-actions">
+      <a href="#respiration" class="btn-primary">Respirer maintenant</a>
+      <a href="#techniques" class="btn-ghost-white">Voir les techniques <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">5<span> min</span></div><div class="stat-label">Pour se recentrer</div></div>
+      <div><div class="stat-num">4<span> outils</span></div><div class="stat-label">Respiration, image, focus, mots</div></div>
+      <div><div class="stat-num">0<span> matériel</span></div><div class="stat-label">À faire partout</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">RESPIRATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">VISUALISATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CONCENTRATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CONFIANCE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">ROUTINE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">OBJECTIFS</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">RESPIRATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">VISUALISATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CONCENTRATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CONFIANCE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">ROUTINE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">OBJECTIFS</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<section id="pourquoi">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Pourquoi s'y mettre</div>
+      <h2 class="section-title reveal d1">LE MENTAL, ÇA <span class="accent">S'ENTRAÎNE</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Comme un muscle, la concentration et le calme progressent avec la répétition. Quelques minutes par jour suffisent.</p>
+  </div>
+  <div class="obj-grid">
+    <div class="obj-card reveal"><span class="obj-icon">😮‍💨</span><div class="obj-title">STRESS</div><p class="obj-text">Un peu de nervosité avant l'effort est normal. L'objectif n'est pas de la supprimer mais de la canaliser.</p><div class="obj-key">Respiration</div></div>
+    <div class="obj-card reveal d1"><span class="obj-icon">🎯</span><div class="obj-title">FOCUS</div><p class="obj-text">Savoir ramener son attention sur le geste ou la respiration quand l'esprit s'éparpille.</p><div class="obj-key">Concentration</div></div>
+    <div class="obj-card reveal d2"><span class="obj-icon">💬</span><div class="obj-title">CONFIANCE</div><p class="obj-text">Les mots que tu te dis influencent ton ressenti. Mieux vaut un dialogue interne précis et bienveillant.</p><div class="obj-key">Dialogue interne</div></div>
+    <div class="obj-card reveal d3"><span class="obj-icon">🔁</span><div class="obj-title">RÉGULARITÉ</div><p class="obj-text">Une routine avant l'effort rassure et évite de tout improviser le jour J.</p><div class="obj-key">Routine</div></div>
+  </div>
+</section>
+
+<section id="respiration">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Outil guidé</div>
+      <h2 class="section-title reveal d1" style="color:#fff">RESPIRE <span class="accent">AVEC LE CERCLE</span></h2>
+    </div>
+    <p class="section-desc reveal d2" style="color:rgba(255,255,255,.4)">Suis le rythme du cercle : il grandit quand tu inspires et se réduit quand tu expires.</p>
+  </div>
+  <div class="breath-wrap">
+    <div class="breath-stage reveal">
+      <div class="orb-zone"><div class="orb" id="orb" aria-live="polite">PRÊT</div></div>
+      <div class="breath-count" id="bcount">0 cycle</div>
+      <div class="modes" id="modes">
+        <button class="tab-btn active" data-m="coh">Calme 5 · 5</button>
+        <button class="tab-btn" data-m="car">Carrée 4 · 4 · 4 · 4</button>
+        <button class="tab-btn" data-m="long">Expire long 4 · 6</button>
+      </div>
+      <button class="go-big" id="bgo">Commencer</button>
+    </div>
+    <div class="breath-text reveal d1">
+      <h3 id="b-title"></h3>
+      <p id="b-text"></p>
+      <ul id="b-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="techniques" style="background:var(--gris-fonce)">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Techniques</div>
+      <h2 class="section-title reveal d1" style="color:#fff">QUATRE OUTILS <span class="accent">À PRATIQUER</span></h2>
+    </div>
+    <p class="section-desc reveal d2" id="tip-desc" style="color:rgba(255,255,255,.4)"></p>
+  </div>
+  <div class="tabs reveal" id="tip-tabs">
+    <button class="tab-btn active" data-t="visu">Visualisation</button>
+    <button class="tab-btn" data-t="focus">Concentration</button>
+    <button class="tab-btn" data-t="mots">Dialogue interne</button>
+    <button class="tab-btn" data-t="obj">Objectifs</button>
+  </div>
+  <div class="seance-label" id="tip-label"></div>
+  <p class="seance-info" id="tip-info"></p>
+  <div class="exo-grid" id="tip-grid"></div>
+  <p class="zone-tip">Pratique ces exercices à froid, un peu chaque jour, pas seulement avant une compétition. Quand ils deviennent familiers, ils sont beaucoup plus faciles à utiliser sous pression. Appuie sur le bouton de chaque carte pour lancer le minuteur.</p>
+</section>
+
+<section id="jourj">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Le jour J</div>
+      <h2 class="section-title reveal d1">TA ROUTINE <span class="accent">DE COURSE</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Un exemple de déroulé à adapter. L'important : que tout soit prévu, pour ne pas avoir à y penser.</p>
+  </div>
+  <ul class="timeline">
+    <li class="reveal"><span class="tl-time">La veille</span><div class="tl-body"><div class="tl-title">PRÉPARE TOUT</div><p class="tl-text">Sac, matériel, trajet, horaires, nutrition : prépare la liste et range-la. Fais une visualisation de 5 minutes, puis couche-toi à l'heure.</p></div></li>
+    <li class="reveal"><span class="tl-time">Au réveil</span><div class="tl-body"><div class="tl-title">DÉMARRE EN DOUCEUR</div><p class="tl-text">Petit-déjeuner habituel, pas de nouveauté. Évite de te comparer aux autres sur les réseaux. Rappelle-toi ton objectif de processus.</p></div></li>
+    <li class="reveal"><span class="tl-time">1 h avant</span><div class="tl-body"><div class="tl-title">ÉCHAUFFEMENT ET RESPIRATION</div><p class="tl-text">Échauffement habituel, puis 2 à 3 minutes de respiration calme. Si le stress monte, allonge l'expiration.</p></div></li>
+    <li class="reveal"><span class="tl-time">5 min avant</span><div class="tl-body"><div class="tl-title">PHRASE-CLÉ</div><p class="tl-text">Répète ta phrase d'ancrage : « Je suis prêt, je me concentre sur mon rythme. » Visualise les premières minutes.</p></div></li>
+    <li class="reveal"><span class="tl-time">Pendant</span><div class="tl-body"><div class="tl-title">UN MOMENT À LA FOIS</div><p class="tl-text">En cas de coup dur, respire, relâche les épaules, reviens à l'étape en cours. Ne pense pas à la ligne d'arrivée, pense au prochain kilomètre.</p></div></li>
+    <li class="reveal"><span class="tl-time">Après</span><div class="tl-body"><div class="tl-title">BILAN SANS JUGER</div><p class="tl-text">Note ce qui a bien marché et une chose à améliorer. Que le résultat soit bon ou non, félicite-toi pour la préparation.</p></div></li>
+  </ul>
+</section>
+
+<section id="habitudes" style="background:var(--blanc-off)">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Au quotidien</div>
+      <h2 class="section-title reveal d1">MON ENTRAÎNEMENT <span class="accent">MENTAL</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Cinq minutes par jour valent mieux qu'une heure de temps en temps.</p>
+  </div>
+  <div class="hab-wrap">
+    <div class="hab-card reveal">
+      <div class="hab-title">REPÈRES SIMPLES</div>
+      <p class="hab-sub">Une semaine type pour installer l'habitude sans se forcer.</p>
+      <ul class="hab-list">
+        <li><b>Chaque jour</b><span>3 à 5 minutes de respiration calme, le matin ou le soir.</span></li>
+        <li><b>3 fois / sem.</b><span>5 minutes de visualisation d'un mouvement, d'une course ou d'une séance.</span></li>
+        <li><b>1 fois / sem.</b><span>Bilan écrit : ce qui a marché, un point à travailler, un objectif pour la semaine.</span></li>
+        <li><b>À l'entraînement</b><span>Utilise ta phrase-clé et ta respiration dans les moments difficiles pour qu'elles soient automatiques.</span></li>
+      </ul>
+    </div>
+    <div class="hab-card dark reveal d1">
+      <div class="hab-title">MA JOURNÉE MENTALE</div>
+      <p class="hab-sub">Coche ce que tu as fait aujourd'hui. Tes cases sont gardées sur cet appareil.</p>
+      <div id="checks"></div>
+      <div class="progress">
+        <div class="progress-top"><span>Progression du jour</span><span id="pct">0 / 5</span></div>
+        <div class="progress-bar"><i id="bar"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="consulter">
+  <div class="alert-box reveal">
+    <h3>QUAND DEMANDER DE L'AIDE ?</h3>
+    <p>Ces outils aident à gérer le stress ordinaire, mais ils ne remplacent pas un accompagnement. Parle à un professionnel (médecin, psychologue, préparateur mental) si :</p>
+    <ul>
+      <li>l'anxiété est présente presque tous les jours ou t'empêche de dormir ;</li>
+      <li>tu as des crises de panique, des palpitations ou des malaises avant l'effort ;</li>
+      <li>le sport ne te procure plus de plaisir, ou tu te sens épuisé sans raison ;</li>
+      <li>tu as des idées noires : parle-en rapidement à ton médecin ou à une personne de confiance.</li>
+    </ul>
+  </div>
+  <p class="note reveal">Ces contenus sont informatifs et ne remplacent pas un avis médical ou psychologique. Si tu es en détresse, contacte ton médecin ; en cas d'urgence, appelle le 15 ou le 112, ou le 3114 (numéro national de prévention du suicide en France, 24 h/24).</p>
+</section>
+
+<div class="cta-strip">
+  <h2 class="cta-title reveal">ENTRAÎNE TA TÊTE<br>AUTANT QUE TES JAMBES</h2>
+  <a href="#respiration" class="btn-white reveal d2">Respirer maintenant</a>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">ESPRIT<span>.</span>SPORTIF</div>
+      <p class="footer-tagline">Forge ton corps, libère ton potentiel. Des programmes conçus pour des résultats réels.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+        <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        <a href="#" class="social-btn" aria-label="TikTok">♪</a>
+        <a href="#" class="social-btn" aria-label="Twitter">✕</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Programmes</div>
+      <ul class="footer-links">
+        <li><a href="Musculation.html">Musculation</a></li>
+        <li><a href="Triathlon.html">Triathlon</a></li>
+        <li><a href="Running.html">Running</a></li>
+        <li><a href="Rester%20en%20forme.html">Rester en forme</a></li>
+        <li><a href="Anatomie.html">Anatomie</a></li>
+        <li><a href="Mobilite.html">Mobilité</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Nutrition</div>
+      <ul class="footer-links">
+        <li><a href="recettes.html">Recettes</a></li>
+        <li><a href="plans-alimentaires.html">Plans alimentaires</a></li>
+        <li><a href="conseils-nutrition.html">Conseils Nutrition</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Infos</div>
+      <ul class="footer-links">
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy" style="flex-basis:100%">Contenu informatif : demande l'avis d'un médecin avant de commencer ou de reprendre une activité physique.</p>
+    <p class="footer-copy">© 2026 Esprit Sportif. Tous droits réservés.</p>
+    <ul><li><a href="cgu.html">CGU</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="accessibilite.html">Accessibilité</a></li></ul>
+  </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+/* Menu : burger mobile + menus déroulants au clic */
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => {
+  const open = navbar.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('.nav-drop > a').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); a.parentElement.classList.toggle('open'); });
+});
+document.querySelectorAll('.nav-links a:not([href="#"])').forEach(a =>
+  a.addEventListener('click', () => navbar.classList.remove('menu-open'))
+);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ===== RESPIRATION GUIDÉE ===== */
+const modes = {
+  coh: { title: 'COHÉRENCE CARDIAQUE', text: 'Inspire 5 secondes, expire 5 secondes. Ce rythme régulier, souvent utilisé pour se détendre, aide à calmer le corps. Fais-le 3 à 5 minutes.', steps: [['INSPIRE', 5, 1.9], ['EXPIRE', 5, 1]], list: [['Quand','Le matin, le soir, ou 10 min avant l\'effort.'],['Comment','Assis, dos droit, épaules basses, respire par le nez.'],['Durée','3 à 5 minutes (30 cycles environ).']] },
+  car: { title: 'RESPIRATION CARRÉE', text: 'Quatre temps égaux : inspire, retiens, expire, retiens. Idéale pour reprendre la main quand les pensées s\'emballent. Arrête-toi si tu as un vertige.', steps: [['INSPIRE', 4, 1.9], ['RETIENS', 4, 1.9], ['EXPIRE', 4, 1], ['RETIENS', 4, 1]], list: [['Quand','Avant un départ, ou dans un moment de doute.'],['Comment','Compte mentalement jusqu\'à 4 à chaque étape.'],['Durée','2 à 3 minutes, 8 à 10 cycles.']] },
+  long: { title: 'EXPIRATION LONGUE', text: 'Expirer plus longtemps qu\'on inspire donne un signal d\'apaisement au corps. Très pratique juste avant un départ ou pendant un temps d\'attente.', steps: [['INSPIRE', 4, 1.9], ['EXPIRE', 6, 1]], list: [['Quand','Quand le stress monte, au vestiaire ou sur la ligne de départ.'],['Comment','Inspire par le nez, expire doucement par la bouche, lèvres entrouvertes.'],['Durée','1 à 3 minutes.']] }
+};
+let mode = 'coh', running = false, bt = null, bcycles = 0, bi = 0;
+const orb = document.getElementById('orb'), bgo = document.getElementById('bgo'), bcount = document.getElementById('bcount');
+function drawMode() {
+  const m = modes[mode];
+  document.getElementById('b-title').textContent = m.title;
+  document.getElementById('b-text').textContent = m.text;
+  document.getElementById('b-list').innerHTML = m.list.map(l => `<li><b>${l[0]}</b><span>${l[1]}</span></li>`).join('');
+  document.querySelectorAll('#modes .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.m === mode));
+}
+function stopBreath() {
+  running = false; clearTimeout(bt);
+  orb.style.transition = 'transform .6s ease'; orb.style.transform = 'scale(1)'; orb.textContent = 'PRÊT';
+  bgo.textContent = 'Commencer';
+}
+function step() {
+  if (!running) return;
+  const st = modes[mode].steps[bi % modes[mode].steps.length];
+  orb.textContent = st[0];
+  orb.style.transition = 'transform ' + st[1] + 's ease-in-out';
+  orb.style.transform = 'scale(' + st[2] + ')';
+  bi++;
+  if (bi % modes[mode].steps.length === 0) { bcycles++; bcount.textContent = bcycles + (bcycles > 1 ? ' cycles' : ' cycle'); }
+  bt = setTimeout(step, st[1] * 1000);
+}
+bgo.addEventListener('click', () => {
+  if (running) { stopBreath(); return; }
+  running = true; bi = 0; bcycles = 0; bcount.textContent = '0 cycle'; bgo.textContent = 'Arrêter';
+  orb.style.transform = 'scale(1)';
+  setTimeout(step, 60);
+});
+document.getElementById('modes').addEventListener('click', e => {
+  const b = e.target.closest('.tab-btn'); if (!b) return;
+  mode = b.dataset.m; if (running) stopBreath(); bcount.textContent = '0 cycle'; drawMode();
+});
+drawMode();
+
+/* ===== TECHNIQUES MENTALES ===== */
+const tips = {
+  visu: { label: 'Visualisation : répéter dans sa tête', desc: 'Le cerveau s\'entraîne aussi en imaginant le geste. Plus l\'image est précise, plus elle est utile.',
+    info: 'Installe-toi au calme, yeux fermés, et imagine la scène à la première personne, avec tous tes sens.',
+    items: [['Installation','Assis ou allongé, respire calmement pendant une minute, relâche la mâchoire et les épaules.',60],['Le lieu','Imagine le lieu de la course : le sol, les sons, la lumière, les odeurs. Sois précis.',60],['Le geste','Visualise ton geste parfait au ralenti : foulée, coup de pédale, nage, mouvement de force.',90],['La difficulté','Imagine un moment dur (fatigue, vent, retard) et vois-toi garder ton calme et réagir.',90],['L\'arrivée','Vois-toi franchir la ligne avec la sensation du travail accompli. Ressens la satisfaction.',60],['Retour','Reviens doucement : bouge les doigts, ouvre les yeux, respire profondément.',30]] },
+  focus: { label: 'Concentration : revenir à l\'essentiel', desc: 'La concentration n\'est pas de ne jamais se distraire, c\'est de savoir revenir.',
+    info: 'Quand l\'esprit s\'échappe, remarque-le sans te juger, puis reviens à ton point d\'ancrage.',
+    items: [['Scan corporel','Passe en revue pieds, jambes, ventre, dos, épaules, visage, en relâchant chaque zone.',120],['Point d\'ancrage','Choisis un repère (souffle, foulée, cadence) et reste dessus en comptant tes respirations.',120],['Un point fixe','Fixe un point devant toi pendant 1 minute. À chaque distraction, reviens dessus.',60],['Compte à rebours','Compte de 100 à 0 par 3 en gardant le rythme de ta respiration.',90],['Mot-déclic','Choisis un mot court (« rythme », « souple ») et répète-le à chaque expiration.',60],['Séance sans téléphone','Pendant ton entraînement, joue le jeu : ni musique ni notifications pour être pleinement présent.',300]] },
+  mots: { label: 'Dialogue interne : choisir ses mots', desc: 'Ce que tu te dis influence ta confiance, surtout quand c\'est dur.',
+    info: 'Remplace les phrases qui te freinent par des phrases utiles, courtes et concrètes.',
+    items: [['Repère le négatif','Note 3 phrases que tu te dis quand ça va mal (« je suis nul », « je n\'y arriverai pas »).',90],['Reformule','Transforme chacune en phrase utile : « je ralentis, je respire, je reprends mon rythme ».',120],['Parle comme à un ami','Que dirais-tu à un ami dans la même situation ? Dis-toi la même chose.',60],['Phrase-clé','Écris une phrase courte et vraie, qui te donne de l\'énergie. Répète-la à voix basse.',60],['Liste de réussites','Écris 5 choses réussies cette saison. Relis-les avant une compétition.',120],['Ancrage physique','Associe ta phrase à un geste discret (pouce contre l\'index) pour la retrouver sous pression.',30]] },
+  obj: { label: 'Objectifs : donner une direction', desc: 'Un bon objectif donne envie d\'avancer, sans écraser sous la pression du résultat.',
+    info: 'Combine trois niveaux : un objectif de résultat, de performance, et surtout de processus, que tu contrôles.',
+    items: [['Résultat','Ce que tu vises (finir la course, battre ton record). Utile, mais ne dépend pas que de toi.',60],['Performance','Un chiffre personnel à atteindre (temps, allure, distance) sans te comparer aux autres.',60],['Processus','Ce que tu contrôles : départ en douceur, nutrition à l\'heure, respiration, posture.',90],['Découpe','Divise la course ou la saison en étapes courtes avec un objectif pour chacune.',120],['Plan B','Prévois comment réagir à un imprévu (météo, crampe, retard). Ça rassure.',90],['Bilan','Après chaque effort : ce qui a marché, ce qui était difficile, un point à ajuster.',120]] }
+};
+const fmt = s => s >= 60 ? (s % 60 ? Math.floor(s / 60) + ' min ' + (s % 60) + ' s' : (s / 60) + ' min') : s + ' s';
+const pad = n => String(n).padStart(2, '0');
+let timer = null;
+function showTip(k) {
+  clearInterval(timer);
+  const t = tips[k];
+  document.getElementById('tip-label').textContent = t.label;
+  document.getElementById('tip-desc').textContent = t.desc;
+  document.getElementById('tip-info').textContent = t.info;
+  document.getElementById('tip-grid').innerHTML = t.items.map((e, i) =>
+    `<div class="exo"><div class="exo-num">0${i + 1}</div><div class="exo-name">${e[0]}</div><div class="exo-detail">${e[1]}</div><div class="exo-time">${fmt(e[2])}</div><button class="go" data-s="${e[2]}">▶ Lancer</button></div>`).join('');
+  document.querySelectorAll('#tip-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.t === k));
+}
+document.getElementById('tip-tabs').addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) showTip(b.dataset.t); });
+document.getElementById('tip-grid').addEventListener('click', e => {
+  const b = e.target.closest('.go'); if (!b) return;
+  clearInterval(timer);
+  document.querySelectorAll('.go').forEach(x => { x.classList.remove('run', 'done'); x.textContent = '▶ Lancer'; });
+  let left = +b.dataset.s;
+  const draw = () => { b.textContent = '⏱ ' + Math.floor(left / 60) + ':' + pad(left % 60); };
+  b.classList.add('run'); draw();
+  timer = setInterval(() => {
+    left--;
+    if (left <= 0) { clearInterval(timer); b.classList.remove('run'); b.classList.add('done'); b.textContent = '✓ Terminé'; }
+    else draw();
+  }, 1000);
+});
+showTip('visu');
+
+/* ===== MA JOURNÉE MENTALE (cases gardées sur l'appareil, par jour) ===== */
+const habs = ['J\'ai fait 5 minutes de respiration calme', 'J\'ai visualisé ma prochaine séance ou course', 'J\'ai répété ma phrase-clé', 'J\'ai fixé un objectif de processus', 'J\'ai fait un moment sans écran'];
+const storeKey = 'mental-' + new Date().toISOString().slice(0, 10);
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch (e) {}
+const checks = document.getElementById('checks');
+checks.innerHTML = habs.map((h, i) => `<label class="check"><input type="checkbox"${saved.includes(i) ? ' checked' : ''}><span>${h}</span></label>`).join('');
+function update() {
+  const on = [...checks.querySelectorAll('input')].flatMap((c, i) => c.checked ? [i] : []);
+  document.getElementById('pct').textContent = on.length + ' / ' + habs.length;
+  document.getElementById('bar').style.width = (on.length / habs.length * 100) + '%';
+  try { localStorage.setItem(storeKey, JSON.stringify(on)); } catch (e) {}
+}
+checks.addEventListener('change', update);
+update();
+</script>
+  <script src="site.js"></script>
+</body>
+</html>

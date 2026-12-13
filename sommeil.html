@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sommeil — Esprit Sportif</title>
+<meta name="description" content="Mieux dormir pour mieux progresser : cycles du sommeil, heure de coucher idéale, routine du soir et conseils pour une nuit réparatrice.">
+<meta property="og:title" content="Sommeil — Esprit Sportif">
+<meta property="og:description" content="Cycles, calculateur d'heure de coucher, routine du soir et conseils pour dormir mieux.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E😴%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--rouge:#e63946;--rouge-dark:#b02532;--noir:#0a0a0a;--gris-fonce:#141414;--gris-clair:#888;--blanc:#fff;--blanc-off:#f5f5f5;--font-title:'Bebas Neue',sans-serif;--font-body:'DM Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--blanc);color:var(--noir);overflow-x:hidden}
+.accent{color:var(--rouge)}.stroke{-webkit-text-stroke:2px rgba(255,255,255,.5);color:transparent}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:24px 64px;transition:background .4s,padding .4s}
+nav.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:16px 64px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nav-logo{font-family:var(--font-title);font-size:28px;letter-spacing:2px;color:var(--noir);text-decoration:none}
+.nav-logo span{color:var(--rouge)}
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:var(--noir);text-decoration:none;letter-spacing:.5px;position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:1.5px;background:var(--rouge);transition:width .3s}
+.nav-links a:hover{color:var(--rouge)}.nav-links a:hover::after{width:100%}
+.nav-drop{position:relative}.nav-drop>a::after{display:none}
+.nav-drop-menu{display:none;position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);background:var(--blanc);border:1px solid rgba(0,0,0,.07);border-radius:10px;min-width:180px;box-shadow:0 12px 40px rgba(0,0,0,.1);overflow:hidden}
+.nav-drop-menu a{display:block;padding:11px 18px;font-size:13.5px;color:var(--noir)}
+.nav-drop-menu a::after{display:none}
+.nav-drop-menu a:hover{background:var(--blanc-off)}
+.nav-drop:hover .nav-drop-menu{display:block}
+.nav-cta{background:var(--rouge);color:var(--blanc)!important;padding:10px 22px;border-radius:6px}
+.nav-cta:hover{background:var(--rouge-dark)}.nav-cta::after{display:none!important}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--gris-fonce)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:heroZoom 1.4s ease both}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,.92) 0%,rgba(10,10,10,.6) 50%,rgba(10,10,10,.25) 100%)}
+.hero-content{position:relative;z-index:2;padding:0 64px 100px;max-width:760px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--rouge);margin-bottom:24px;opacity:0;animation:fadeUp .7s .3s forwards}
+.hero-tag::before{content:'';width:28px;height:2px;background:var(--rouge)}
+.hero-title{font-family:var(--font-title);font-size:clamp(76px,10vw,140px);line-height:.88;letter-spacing:2px;color:var(--blanc);margin-bottom:32px;opacity:0;animation:fadeUp .9s .45s forwards}
+.hero-sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.7;max-width:450px;margin-bottom:44px;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-actions{display:flex;align-items:center;gap:20px;opacity:0;animation:fadeUp .8s .75s forwards}
+.btn-primary{background:var(--rouge);color:var(--blanc);padding:15px 32px;border-radius:6px;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 4px 20px rgba(230,57,70,.4);transition:background .2s,transform .2s}
+.btn-primary:hover{background:var(--rouge-dark);transform:translateY(-2px)}
+.btn-ghost-white{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;transition:gap .25s}
+.btn-ghost-white:hover{gap:14px}
+.arrow{width:36px;height:36px;border:1.5px solid rgba(255,255,255,.4);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero-stats{display:flex;gap:40px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);opacity:0;animation:fadeUp .8s .9s forwards}
+.stat-num{font-family:var(--font-title);font-size:40px;color:var(--blanc);line-height:1}
+.stat-num span{color:var(--rouge)}
+.stat-label{font-size:12px;font-weight:500;color:rgba(255,255,255,.4);margin-top:4px}
+
+/* TICKER */
+.ticker{background:var(--rouge);padding:14px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:ticker 24s linear infinite}
+.ticker-item{font-family:var(--font-title);font-size:20px;letter-spacing:3px;color:var(--blanc);padding:0 48px}
+.ticker-dot{color:rgba(255,255,255,.4)}
+
+/* SECTIONS */
+section{padding:110px 64px}
+.section-tag{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--rouge);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.section-tag::before{content:'';width:22px;height:2px;background:var(--rouge)}
+.section-title{font-family:var(--font-title);font-size:clamp(42px,5vw,68px);line-height:.95;letter-spacing:.5px;margin-bottom:16px}
+.section-desc{font-size:16px;font-weight:300;color:var(--gris-clair);max-width:480px;line-height:1.7}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:24px}
+
+/* POURQUOI */
+.obj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.obj-card{border:1.5px solid rgba(0,0,0,.08);border-radius:14px;padding:34px 28px;position:relative;overflow:hidden;color:inherit;display:block;transition:border-color .3s,transform .3s,box-shadow .3s}
+.obj-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--rouge);transform:scaleX(0);transition:transform .3s}
+.obj-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.1);border-color:transparent}
+.obj-card:hover::before{transform:scaleX(1)}
+.obj-icon{font-size:30px;display:block;margin-bottom:14px}
+.obj-title{font-family:var(--font-title);font-size:30px;margin-bottom:10px}
+.obj-text{font-size:14px;font-weight:300;color:var(--gris-clair);line-height:1.7;margin-bottom:18px}
+.obj-key{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rouge)}
+
+/* CYCLES */
+#cycles{background:var(--gris-fonce)}
+#cycles .section-title{color:var(--blanc)}#cycles .section-desc{color:rgba(255,255,255,.4)}
+.cycle-bar{display:flex;height:64px;border-radius:12px;overflow:hidden;margin-bottom:14px;border:1px solid rgba(255,255,255,.08)}
+.cycle-bar div{display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:18px;letter-spacing:1px;color:var(--blanc);transition:flex .4s}
+.cycle-bar .c-lent{background:#3a1a1e}
+.cycle-bar .c-prof{background:var(--rouge-dark)}
+.cycle-bar .c-rem{background:var(--rouge)}
+.cycle-legend{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,.35);margin-bottom:48px}
+.phase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.phase{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:26px 24px;transition:border-color .3s}
+.phase:hover{border-color:rgba(230,57,70,.45)}
+.phase-name{font-family:var(--font-title);font-size:26px;color:var(--blanc);margin-bottom:6px}
+.phase-time{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--rouge);margin-bottom:12px}
+.phase-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.7}
+
+/* CALCULATEUR */
+#calcul{background:var(--blanc-off)}
+.calc-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.calc-card{background:var(--noir);color:var(--blanc);border-radius:16px;padding:40px}
+.calc-card label{display:block;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:12px}
+.calc-card input[type=time]{width:100%;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.15);border-radius:8px;color:var(--blanc);font-family:var(--font-title);font-size:48px;letter-spacing:2px;padding:12px 18px;color-scheme:dark}
+.calc-card input[type=time]:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+.calc-hint{font-size:13px;font-weight:300;color:rgba(255,255,255,.45);line-height:1.7;margin-top:18px}
+.res-list{display:grid;gap:12px}
+.res{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--blanc);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:20px 24px;transition:transform .3s,box-shadow .3s}
+.res:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.07)}
+.res.best{border-color:rgba(230,57,70,.4);background:rgba(230,57,70,.04)}
+.res-hour{font-family:var(--font-title);font-size:40px;line-height:1}
+.res.best .res-hour{color:var(--rouge)}
+.res-info{text-align:right;font-size:13px;font-weight:300;color:var(--gris-clair);line-height:1.5}
+.res-info b{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--noir)}
+
+/* CONSEILS */
+#conseils{background:var(--gris-fonce)}
+#conseils .section-title{color:var(--blanc)}#conseils .section-desc{color:rgba(255,255,255,.4)}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.tab-btn{background:transparent;border:1.5px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);padding:10px 22px;border-radius:6px;font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.tab-btn:hover,.tab-btn.active{background:var(--rouge);border-color:var(--rouge);color:var(--blanc)}
+.seance-label{font-family:var(--font-title);font-size:22px;letter-spacing:1px;color:var(--rouge);margin-bottom:6px}
+.seance-info{font-size:14px;font-weight:300;color:rgba(255,255,255,.45);margin-bottom:24px;max-width:640px;line-height:1.7}
+.exo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.exo{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:24px 22px;transition:border-color .3s}
+.exo:hover{border-color:rgba(230,57,70,.45)}
+.exo-num{font-family:var(--font-title);font-size:34px;color:var(--rouge);line-height:1;margin-bottom:10px}
+.exo-name{font-family:var(--font-title);font-size:22px;color:var(--blanc);margin-bottom:8px;line-height:1.1}
+.exo-detail{font-size:13px;font-weight:300;color:rgba(255,255,255,.5);line-height:1.6}
+.exo-time{margin-top:14px;font-size:12px;font-weight:600;color:var(--blanc)}
+
+/* ROUTINE + BESOINS */
+.hab-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.hab-card{background:var(--blanc-off);border-radius:14px;padding:40px;border:1px solid rgba(0,0,0,.05)}
+.hab-card.dark{background:var(--noir);color:var(--blanc)}
+.hab-title{font-family:var(--font-title);font-size:32px;margin-bottom:8px}
+.hab-sub{font-size:14px;font-weight:300;color:var(--gris-clair);line-height:1.7;margin-bottom:24px}
+.hab-card.dark .hab-sub{color:rgba(255,255,255,.5)}
+.hab-list{list-style:none}
+.hab-list li{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:14px;line-height:1.55}
+.hab-list b{font-family:var(--font-title);font-size:20px;color:var(--rouge);font-weight:400;min-width:96px}
+.check{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--rouge);flex-shrink:0}
+.progress{margin-top:24px}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:8px}
+.progress-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.progress-bar i{display:block;height:100%;width:0;background:var(--rouge);transition:width .4s}
+
+/* ALERTE */
+#consulter{background:var(--blanc-off)}
+.alert-box{border-left:4px solid var(--rouge);background:var(--blanc);border-radius:0 14px 14px 0;padding:34px 36px;max-width:900px}
+.alert-box h3{font-family:var(--font-title);font-size:30px;margin-bottom:12px}
+.alert-box p,.alert-box li{font-size:14.5px;font-weight:300;line-height:1.75;color:#444}
+.alert-box ul{margin:12px 0 0 20px}
+.note{margin-top:28px;font-size:13px;font-weight:300;color:var(--gris-clair);line-height:1.7;max-width:760px}
+
+/* CTA + FOOTER */
+.cta-strip{background:var(--rouge);padding:80px 64px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-strip::before{content:'ZZZ';font-family:var(--font-title);font-size:300px;color:rgba(255,255,255,.05);position:absolute;right:-20px;top:50%;transform:translateY(-50%);line-height:1;pointer-events:none}
+.cta-title{font-family:var(--font-title);font-size:clamp(40px,5vw,72px);color:var(--blanc);line-height:.95}
+.btn-white{background:var(--blanc);color:var(--rouge);padding:16px 36px;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;position:relative;transition:transform .2s}
+.btn-white:hover{transform:translateY(-2px)}
+footer{background:var(--noir);color:var(--blanc);padding:80px 64px 40px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:64px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-logo{font-family:var(--font-title);font-size:32px;letter-spacing:2px;margin-bottom:16px}
+.footer-logo span{color:var(--rouge)}
+.footer-tagline{font-size:14px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:28px;max-width:260px}
+.footer-socials{display:flex;gap:12px}
+.social-btn{width:38px;height:38px;border:1px solid rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:rgba(255,255,255,.5);text-decoration:none;transition:.2s}
+.social-btn:hover{background:var(--rouge);border-color:var(--rouge);color:var(--blanc)}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px}
+.footer-links{list-style:none}.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:14px;font-weight:300;color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--blanc)}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy,.footer-bottom a{font-size:13px;color:rgba(255,255,255,.25);text-decoration:none}
+.footer-bottom ul{display:flex;gap:24px;list-style:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes heroZoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* MENU : burger mobile, page active, accessibilité */
+.nav-burger{display:none;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--noir)}
+.nav-drop.open .nav-drop-menu{display:block}
+.nav-drop-menu a.active{color:var(--rouge)!important;font-weight:700}
+.nav-links a:focus-visible,.nav-burger:focus-visible,.btn-primary:focus-visible,.btn-white:focus-visible,.tab-btn:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-logo,
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-burger,
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#fff}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}}
+
+/* MOBILE */
+@media(max-width:1024px){
+nav,nav.scrolled{padding:16px 28px}
+section{padding:72px 28px}.hero-content{padding:0 28px 80px}
+.obj-grid,.exo-grid{grid-template-columns:1fr 1fr}.phase-grid{grid-template-columns:1fr}.calc-wrap,.hab-wrap{grid-template-columns:1fr}
+.cta-strip{padding:60px 28px}footer{padding:60px 28px 32px}.footer-top{grid-template-columns:1fr 1fr;gap:36px}
+.nav-burger{display:block}
+nav.menu-open{background:#fff}
+nav.menu-open .nav-logo,nav.menu-open .nav-burger{color:var(--noir)}
+.nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 28px 24px;box-shadow:0 14px 30px rgba(0,0,0,.1)}
+nav.menu-open .nav-links{display:flex!important}
+.nav-links>li>a{display:block;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
+.nav-links>li>a.nav-cta{padding:14px;border-bottom:0;margin-top:14px;text-align:center}
+.nav-drop-menu{position:static;transform:none;box-shadow:none;border:0;min-width:0}}
+@media(max-width:640px){
+.obj-grid,.exo-grid,.footer-top{grid-template-columns:1fr}.hero-stats{gap:20px;flex-wrap:wrap}.hab-card,.calc-card{padding:28px 22px}.cycle-bar div{font-size:12px}.res-hour{font-size:32px}.alert-box{padding:26px 22px}}
+</style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="navbar" class="on-dark">
+  <a href="index.html" class="nav-logo">ESPRIT<span>.</span>SPORTIF</a>
+  <button class="nav-burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <a href="#">Programmes ▾</a>
+      <div class="nav-drop-menu">
+        <a href="Musculation.html">Musculation</a>
+        <a href="Triathlon.html">Triathlon</a>
+        <a href="Running.html">Running</a>
+        <a href="Rester%20en%20forme.html">Rester en forme</a>
+        <a href="Anatomie.html">Anatomie</a>
+        <a href="Mobilite.html">Mobilité</a>
+      </div>
+    </li>
+    <li class="nav-drop">
+      <a href="#">Bien-être &amp; récupération ▾</a>
+      <div class="nav-drop-menu">
+        <a href="sommeil.html" class="active">Sommeil</a>
+        <a href="bien-etre-recuperation.html#recuperation-musculaire">Récupération musculaire</a>
+        <a href="bien-etre-recuperation.html#preparation-mentale">Préparation mentale</a>
+        <a href="bien-etre-recuperation.html#gestion-du-stress">Gestion du stress</a>
+        <a href="bien-etre-recuperation.html#surentrainement">Prévention du surentraînement</a>
+        <a href="bien-etre-recuperation.html#relaxation">Relaxation</a>
+      </div>
+    </li>
+    <li class="nav-drop">
+      <a href="#">Nutrition ▾</a>
+      <div class="nav-drop-menu">
+        <a href="recettes.html">Recettes</a>
+        <a href="plans-alimentaires.html">Plans alimentaires</a>
+        <a href="conseils-nutrition.html">Conseils Nutrition</a>
+      </div>
+    </li>
+    <li><a href="#calcul" class="nav-cta">Commencer</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1686827986095-1982d3cf3dac?auto=format&fit=crop&w=1800&q=85" alt="Femme qui dort paisiblement dans son lit">
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">Récupération & Énergie</span>
+    <h1 class="hero-title"><span class="stroke">DORS</span><br>POUR <span class="accent">PROGRESSER</span></h1>
+    <p class="hero-sub">C'est pendant la nuit que le corps répare ses muscles et fixe les efforts de la journée. Comprends ton sommeil, trouve ton heure de coucher et installe une routine simple.</p>
+    <div class="hero-actions">
+      <a href="#calcul" class="btn-primary">Calculer mon coucher</a>
+      <a href="#conseils" class="btn-ghost-white">Voir les conseils <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">7<span>-9 h</span></div><div class="stat-label">Pour un adulte</div></div>
+      <div><div class="stat-num">90<span> min</span></div><div class="stat-label">Par cycle, environ</div></div>
+      <div><div class="stat-num">4<span>-6</span></div><div class="stat-label">Cycles par nuit</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">SOMMEIL PROFOND</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">RÉGULARITÉ</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CYCLES</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">ROUTINE DU SOIR</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">RÉCUPÉRATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">ÉCRANS OFF</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">SOMMEIL PROFOND</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">RÉGULARITÉ</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CYCLES</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">ROUTINE DU SOIR</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">RÉCUPÉRATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">ÉCRANS OFF</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<section id="pourquoi">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Pourquoi dormir</div>
+      <h2 class="section-title reveal d1">LA NUIT FAIT <span class="accent">LA DIFFÉRENCE</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Le sommeil n'est pas du temps perdu : c'est la partie de l'entraînement où le corps s'adapte.</p>
+  </div>
+  <div class="obj-grid">
+    <div class="obj-card reveal"><span class="obj-icon">💪</span><div class="obj-title">RÉCUPÉRATION</div><p class="obj-text">Pendant le sommeil profond, le corps répare les tissus musculaires sollicités à l'entraînement.</p><div class="obj-key">Muscles & tendons</div></div>
+    <div class="obj-card reveal d1"><span class="obj-icon">🧠</span><div class="obj-title">CONCENTRATION</div><p class="obj-text">Une nuit courte réduit l'attention, les réflexes et la motivation à s'entraîner le lendemain.</p><div class="obj-key">Mémoire & réflexes</div></div>
+    <div class="obj-card reveal d2"><span class="obj-icon">⚖️</span><div class="obj-title">APPÉTIT</div><p class="obj-text">Dormir trop peu perturbe les hormones de la faim et pousse à manger plus gras et plus sucré.</p><div class="obj-key">Voir les recettes</div></div>
+    <div class="obj-card reveal d3"><span class="obj-icon">🛡️</span><div class="obj-title">IMMUNITÉ</div><p class="obj-text">Un bon sommeil aide le corps à se défendre et réduit le risque de blessure ou de maladie.</p><div class="obj-key">Moins d'arrêts forcés</div></div>
+  </div>
+</section>
+
+<section id="cycles">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Comprendre</div>
+      <h2 class="section-title reveal d1">UNE NUIT, <span class="accent">PLUSIEURS CYCLES</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Chaque cycle dure environ 90 minutes et enchaîne trois types de sommeil. Les proportions changent au fil de la nuit.</p>
+  </div>
+  <div class="cycle-bar reveal" role="img" aria-label="Schéma d'un cycle : sommeil léger, profond, puis paradoxal">
+    <div class="c-lent" style="flex:5">LÉGER</div>
+    <div class="c-prof" style="flex:3">PROFOND</div>
+    <div class="c-rem" style="flex:2">PARADOXAL</div>
+  </div>
+  <div class="cycle-legend reveal"><span>Endormissement</span><span>≈ 90 minutes</span><span>Réveil possible</span></div>
+  <div class="phase-grid">
+    <div class="phase reveal"><div class="phase-name">SOMMEIL LÉGER</div><div class="phase-time">Environ la moitié de la nuit</div><p class="phase-text">Le corps ralentit, la température baisse. C'est une phase de transition où l'on se réveille facilement.</p></div>
+    <div class="phase reveal d1"><div class="phase-name">SOMMEIL PROFOND</div><div class="phase-time">Surtout en début de nuit</div><p class="phase-text">La phase la plus réparatrice pour le corps. Se coucher tard raccourcit souvent cette partie.</p></div>
+    <div class="phase reveal d2"><div class="phase-name">SOMMEIL PARADOXAL</div><div class="phase-time">Surtout en fin de nuit</div><p class="phase-text">Le cerveau est très actif, c'est le temps des rêves. Il joue un rôle clé dans la mémoire et l'humeur.</p></div>
+  </div>
+</section>
+
+<section id="calcul">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Outil</div>
+      <h2 class="section-title reveal d1">TON HEURE DE <span class="accent">COUCHER</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Indique l'heure de ton réveil : on te propose des heures de coucher pour finir un cycle complet.</p>
+  </div>
+  <div class="calc-wrap">
+    <div class="calc-card reveal">
+      <label for="wake">Je dois me lever à</label>
+      <input type="time" id="wake" value="07:00">
+      <p class="calc-hint">Le calcul compte 15 minutes pour t'endormir, puis des cycles de 90 minutes. Ce sont des repères : chacun a ses propres besoins.</p>
+    </div>
+    <div class="res-list reveal d1" id="res" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="conseils">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Conseils</div>
+      <h2 class="section-title reveal d1">MIEUX DORMIR, <span class="accent">CONCRÈTEMENT</span></h2>
+    </div>
+    <p class="section-desc reveal d2" id="tip-desc"></p>
+  </div>
+  <div class="tabs reveal" id="tip-tabs">
+    <button class="tab-btn active" data-t="soir">Le soir</button>
+    <button class="tab-btn" data-t="jour">La journée</button>
+    <button class="tab-btn" data-t="chambre">La chambre</button>
+  </div>
+  <div class="seance-label" id="tip-label"></div>
+  <p class="seance-info" id="tip-info"></p>
+  <div class="exo-grid" id="tip-grid"></div>
+</section>
+
+<section id="routine">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Au quotidien</div>
+      <h2 class="section-title reveal d1">REPÈRES ET <span class="accent">ROUTINE</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Des durées moyennes selon l'âge, et une routine du soir à cocher pour ancrer de bonnes habitudes.</p>
+  </div>
+  <div class="hab-wrap">
+    <div class="hab-card reveal">
+      <div class="hab-title">COMBIEN D'HEURES ?</div>
+      <p class="hab-sub">Durées recommandées par nuit. Le besoin varie d'une personne à l'autre.</p>
+      <ul class="hab-list">
+        <li><b>6-12 ans</b><span>9 à 12 heures.</span></li>
+        <li><b>13-17 ans</b><span>8 à 10 heures.</span></li>
+        <li><b>18-64 ans</b><span>7 à 9 heures.</span></li>
+        <li><b>65 ans et +</b><span>7 à 8 heures, souvent avec un sommeil plus léger.</span></li>
+        <li><b>Sportif</b><span>Le haut de la fourchette lors des semaines de charge élevée ou de compétition.</span></li>
+      </ul>
+    </div>
+    <div class="hab-card dark reveal d1">
+      <div class="hab-title">MA ROUTINE DU SOIR</div>
+      <p class="hab-sub">Coche ce que tu as fait ce soir. Tes cases sont gardées sur cet appareil.</p>
+      <div id="checks"></div>
+      <div class="progress">
+        <div class="progress-top"><span>Progression du soir</span><span id="pct">0 / 6</span></div>
+        <div class="progress-bar"><i id="bar"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="consulter">
+  <div class="alert-box reveal">
+    <h3>QUAND EN PARLER À UN MÉDECIN ?</h3>
+    <p>Une mauvaise nuit de temps en temps est normale. Consulte si les difficultés durent :</p>
+    <ul>
+      <li>trois nuits par semaine ou plus, pendant plusieurs semaines ;</li>
+      <li>fatigue intense ou somnolence en journée malgré des nuits suffisantes ;</li>
+      <li>ronflements forts avec pauses respiratoires, signalées par un proche ;</li>
+      <li>jambes qui bougent ou fourmillent le soir, empêchant de s'endormir.</li>
+    </ul>
+  </div>
+  <p class="note reveal">Ces contenus sont informatifs et ne remplacent pas un avis médical. N'arrête jamais de toi-même un traitement contre le sommeil, et demande conseil à un professionnel avant de prendre de la mélatonine ou tout autre complément.</p>
+</section>
+
+<div class="cta-strip">
+  <h2 class="cta-title reveal">CE SOIR,<br>COUCHE-TOI À L'HEURE</h2>
+  <a href="#calcul" class="btn-white reveal d2">Calculer mon coucher</a>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">ESPRIT<span>.</span>SPORTIF</div>
+      <p class="footer-tagline">Forge ton corps, libère ton potentiel. Des programmes conçus pour des résultats réels.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+        <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        <a href="#" class="social-btn" aria-label="TikTok">♪</a>
+        <a href="#" class="social-btn" aria-label="Twitter">✕</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Programmes</div>
+      <ul class="footer-links">
+        <li><a href="Musculation.html">Musculation</a></li>
+        <li><a href="Triathlon.html">Triathlon</a></li>
+        <li><a href="Running.html">Running</a></li>
+        <li><a href="Rester%20en%20forme.html">Rester en forme</a></li>
+        <li><a href="Anatomie.html">Anatomie</a></li>
+        <li><a href="Mobilite.html">Mobilité</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Nutrition</div>
+      <ul class="footer-links">
+        <li><a href="recettes.html">Recettes</a></li>
+        <li><a href="plans-alimentaires.html">Plans alimentaires</a></li>
+        <li><a href="conseils-nutrition.html">Conseils Nutrition</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Infos</div>
+      <ul class="footer-links">
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy" style="flex-basis:100%">Contenu informatif : demande l'avis d'un médecin avant de commencer ou de reprendre une activité physique.</p>
+    <p class="footer-copy">© 2026 Esprit Sportif. Tous droits réservés.</p>
+    <ul><li><a href="cgu.html">CGU</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="accessibilite.html">Accessibilité</a></li></ul>
+  </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+/* Menu : burger mobile + menus déroulants au clic */
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => {
+  const open = navbar.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('.nav-drop > a').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); a.parentElement.classList.toggle('open'); });
+});
+document.querySelectorAll('.nav-links a:not([href="#"])').forEach(a =>
+  a.addEventListener('click', () => navbar.classList.remove('menu-open'))
+);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ===== CALCULATEUR D'HEURE DE COUCHER ===== */
+const wake = document.getElementById('wake');
+const res = document.getElementById('res');
+const pad = n => String(n).padStart(2, '0');
+function calcBed() {
+  if (!wake.value) { res.innerHTML = ''; return; }
+  const [h, m] = wake.value.split(':').map(Number);
+  const wakeMin = h * 60 + m;
+  const rows = [[6, 'Idéal', '9 h de sommeil'], [5, 'Recommandé', '7 h 30 de sommeil'], [4, 'Minimum', '6 h de sommeil']];
+  res.innerHTML = rows.map(([c, tag, dur], i) => {
+    const bed = ((wakeMin - c * 90 - 15) % 1440 + 1440) % 1440;
+    return `<div class="res${i === 1 ? ' best' : ''}"><span class="res-hour">${pad(Math.floor(bed / 60))}:${pad(bed % 60)}</span><span class="res-info"><b>${tag}</b>${c} cycles · ${dur}</span></div>`;
+  }).join('');
+}
+wake.addEventListener('input', calcBed);
+calcBed();
+
+/* ===== CONSEILS ===== */
+const tips = {
+  soir: { label: 'Préparer la nuit', desc: 'La qualité du sommeil se joue dans les deux dernières heures avant le coucher.',
+    info: 'Le but : envoyer au corps et au cerveau le signal que la journée est finie.',
+    items: [['Écrans éteints','Coupe téléphone, télévision et ordinateur 30 à 60 minutes avant de dormir : la lumière vive retarde l\'endormissement.','60 min avant'],['Dîner léger','Évite les repas copieux et l\'alcool le soir : ils perturbent le sommeil profond.','2-3 h avant'],['Lumière douce','Baisse les lumières de la maison pour aider le corps à produire sa mélatonine naturelle.','Dès le dîner'],['Douche tiède','Une douche tiède détend, puis la baisse de température du corps favorise l\'endormissement.','1 h avant'],['Décharger l\'esprit','Note sur papier les tâches du lendemain pour éviter d\'y penser au lit.','5 min'],['Lecture calme','Quelques pages d\'un livre papier ou une respiration lente (inspire 4 s, expire 6 s).','10-20 min']] },
+  jour: { label: 'Bien dormir commence le matin', desc: 'Ce que tu fais dans la journée prépare la nuit suivante.',
+    info: 'Lumière, mouvement et horaires réguliers calent ton horloge interne.',
+    items: [['Lever régulier','Garde la même heure de réveil, y compris le week-end : c\'est le repère le plus efficace.','7 j / 7'],['Lumière du matin','Sors 10 à 20 minutes à la lumière naturelle après le réveil pour caler ton horloge.','Le matin'],['Café en journée','La caféine reste plusieurs heures dans le corps : arrête-la en début d\'après-midi.','Avant 14 h'],['Activité physique','Bouger régulièrement améliore le sommeil. Évite les séances très intenses juste avant le coucher.','Fin 2 h avant'],['Sieste courte','Si tu en fais une, limite-la à 20 minutes, en début d\'après-midi.','20 min max'],['Pas de rattrapage','Évite les grasses matinées de plusieurs heures : elles décalent le sommeil de la nuit suivante.','Max 1 h de plus']] },
+  chambre: { label: 'Une chambre pour dormir', desc: 'Ton environnement compte autant que tes habitudes.',
+    info: 'Calme, fraîche et sombre : trois mots pour une chambre qui aide à s\'endormir.',
+    items: [['Fraîcheur','Une température autour de 16 à 19 °C est généralement conseillée pour dormir.','16-19 °C'],['Obscurité','Volets ou rideaux occultants, et masque de nuit si besoin. Cache les petites lumières.','Noir complet'],['Silence','Bouchons d\'oreilles ou bruit blanc si ton environnement est bruyant.','Calme'],['Un lit pour dormir','Évite de travailler ou de regarder des séries au lit pour associer le lit au sommeil.','Lit = sommeil'],['Literie adaptée','Un matelas et un oreiller qui soutiennent bien la nuque et le dos, à renouveler quand ils fatiguent.','Confort'],['Réveil visible','Si tu surveilles l\'heure la nuit, tourne le réveil : regarder l\'horloge augmente le stress.','Sans stress']] }
+};
+function showTip(k) {
+  const t = tips[k];
+  document.getElementById('tip-label').textContent = t.label;
+  document.getElementById('tip-desc').textContent = t.desc;
+  document.getElementById('tip-info').textContent = t.info;
+  document.getElementById('tip-grid').innerHTML = t.items.map((e, i) =>
+    `<div class="exo"><div class="exo-num">0${i + 1}</div><div class="exo-name">${e[0]}</div><div class="exo-detail">${e[1]}</div><div class="exo-time">${e[2]}</div></div>`).join('');
+  document.querySelectorAll('#tip-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.t === k));
+}
+document.getElementById('tip-tabs').addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) showTip(b.dataset.t); });
+showTip('soir');
+
+/* ===== MA ROUTINE DU SOIR (cases gardées sur l'appareil, par jour) ===== */
+const habs = ['J\'ai éteint les écrans 30 minutes avant', 'J\'ai dîné léger, sans alcool', 'J\'ai baissé les lumières', 'J\'ai préparé ma chambre (fraîche, sombre)', 'J\'ai noté mes tâches de demain', 'Je me couche à l\'heure prévue'];
+const storeKey = 'sommeil-' + new Date().toISOString().slice(0, 10);
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch (e) {}
+const checks = document.getElementById('checks');
+checks.innerHTML = habs.map((h, i) => `<label class="check"><input type="checkbox"${saved.includes(i) ? ' checked' : ''}><span>${h}</span></label>`).join('');
+function update() {
+  const on = [...checks.querySelectorAll('input')].flatMap((c, i) => c.checked ? [i] : []);
+  document.getElementById('pct').textContent = on.length + ' / ' + habs.length;
+  document.getElementById('bar').style.width = (on.length / habs.length * 100) + '%';
+  try { localStorage.setItem(storeKey, JSON.stringify(on)); } catch (e) {}
+}
+checks.addEventListener('change', update);
+update();
+</script>
+  <script src="site.js"></script>
+</body>
+</html>

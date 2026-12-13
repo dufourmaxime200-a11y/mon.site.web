@@ -235,6 +235,7 @@ nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
 @media(max-width:1024px){.shop-grid{grid-template-columns:1fr 1fr}.calc{grid-template-columns:1fr}.page-top{padding:120px 28px 40px}}
 @media(max-width:640px){.shop-grid{grid-template-columns:1fr}}
 </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -253,7 +254,17 @@ nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
         <a href="Mobilite.html">Mobilité</a>
       </div>
     </li>
-    <li><a href="index.html#methode">Méthode</a></li>
+    <li class="nav-drop">
+      <a href="#">Bien-être &amp; récupération ▾</a>
+      <div class="nav-drop-menu">
+        <a href="sommeil.html">Sommeil</a>
+        <a href="recuperation-musculaire.html">Récupération musculaire</a>
+        <a href="preparation-mentale.html">Préparation mentale</a>
+        <a href="gestion-du-stress.html">Gestion du stress</a>
+        <a href="prevention-surentrainement.html">Prévention du surentraînement</a>
+        <a href="relaxation.html">Relaxation</a>
+      </div>
+    </li>
     <li class="nav-drop">
       <a href="#">Nutrition ▾</a>
       <div class="nav-drop-menu">
@@ -337,5 +348,6 @@ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 </script>
+  <script src="site.js"></script>
 </body>
 </html>

@@ -197,6 +197,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
   .reveal{opacity:1;transform:none}
 }
   </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -215,7 +216,17 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
           <a href="Mobilite.html">Mobilité</a>
         </div>
       </li>
-      <li><a href="index.html#methode">Méthode</a></li>
+      <li class="nav-drop">
+        <a href="#">Bien-être &amp; récupération ▾</a>
+        <div class="nav-drop-menu">
+          <a href="sommeil.html">Sommeil</a>
+          <a href="recuperation-musculaire.html">Récupération musculaire</a>
+          <a href="preparation-mentale.html">Préparation mentale</a>
+          <a href="gestion-du-stress.html">Gestion du stress</a>
+          <a href="prevention-surentrainement.html">Prévention du surentraînement</a>
+          <a href="relaxation.html">Relaxation</a>
+        </div>
+      </li>
       <li class="nav-drop">
         <a href="#">Nutrition ▾</a>
         <div class="nav-drop-menu">
@@ -321,12 +332,6 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
     <div>
       <div class="footer-logo">ESPRIT<span>.</span>SPORTIF</div>
       <p class="footer-tagline">Forge ton corps, libère ton potentiel. Des programmes conçus pour des résultats réels.</p>
-      <div class="footer-socials">
-        <a href="#" class="social-btn" aria-label="Instagram">📸</a>
-        <a href="#" class="social-btn" aria-label="YouTube">▶</a>
-        <a href="#" class="social-btn" aria-label="TikTok">♪</a>
-        <a href="#" class="social-btn" aria-label="Twitter">✕</a>
-      </div>
     </div>
     <div>
       <div class="footer-col-title">Programmes</div>
@@ -678,5 +683,6 @@ modal.addEventListener('click',e=>{if(e.target===modal)closeR()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeR()});
 render();
 </script>
+  <script src="site.js"></script>
 </body>
 </html>

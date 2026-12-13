@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relaxation — Esprit Sportif</title>
+<meta name="description" content="Relaxation : séances guidées pas à pas, respiration, relâchement musculaire, exercices avec minuteur et routine du soir.">
+<meta property="og:title" content="Relaxation — Esprit Sportif">
+<meta property="og:description" content="Séances de relaxation guidées, exercices avec minuteur et routine du soir.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧘%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--rouge:#e63946;--rouge-dark:#b02532;--noir:#0a0a0a;--gris-fonce:#141414;--gris-clair:#888;--blanc:#fff;--blanc-off:#f5f5f5;--font-title:'Bebas Neue',sans-serif;--font-body:'DM Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--blanc);color:var(--noir);overflow-x:hidden}
+.accent{color:var(--rouge)}.stroke{-webkit-text-stroke:2px rgba(255,255,255,.5);color:transparent}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:24px 64px;transition:background .4s,padding .4s}
+nav.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:16px 64px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nav-logo{font-family:var(--font-title);font-size:28px;letter-spacing:2px;color:var(--noir);text-decoration:none}
+.nav-logo span{color:var(--rouge)}
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:var(--noir);text-decoration:none;letter-spacing:.5px;position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:1.5px;background:var(--rouge);transition:width .3s}
+.nav-links a:hover{color:var(--rouge)}.nav-links a:hover::after{width:100%}
+.nav-drop{position:relative}.nav-drop>a::after{display:none}
+.nav-drop-menu{display:none;position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);background:var(--blanc);border:1px solid rgba(0,0,0,.07);border-radius:10px;min-width:180px;box-shadow:0 12px 40px rgba(0,0,0,.1);overflow:hidden}
+.nav-drop-menu a{display:block;padding:11px 18px;font-size:13.5px;color:var(--noir)}
+.nav-drop-menu a::after{display:none}
+.nav-drop-menu a:hover{background:var(--blanc-off)}
+.nav-drop:hover .nav-drop-menu{display:block}
+.nav-cta{background:var(--rouge);color:var(--blanc)!important;padding:10px 22px;border-radius:6px}
+.nav-cta:hover{background:var(--rouge-dark)}.nav-cta::after{display:none!important}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--gris-fonce)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:heroZoom 1.4s ease both}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,.92) 0%,rgba(10,10,10,.6) 50%,rgba(10,10,10,.25) 100%)}
+.hero-content{position:relative;z-index:2;padding:0 64px 100px;max-width:760px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--rouge);margin-bottom:24px;opacity:0;animation:fadeUp .7s .3s forwards}
+.hero-tag::before{content:'';width:28px;height:2px;background:var(--rouge)}
+.hero-title{font-family:var(--font-title);font-size:clamp(76px,10vw,140px);line-height:.88;letter-spacing:2px;color:var(--blanc);margin-bottom:32px;opacity:0;animation:fadeUp .9s .45s forwards}
+.hero-sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.7;max-width:450px;margin-bottom:44px;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-actions{display:flex;align-items:center;gap:20px;opacity:0;animation:fadeUp .8s .75s forwards}
+.btn-primary{background:var(--rouge);color:var(--blanc);padding:15px 32px;border-radius:6px;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 4px 20px rgba(230,57,70,.4);transition:background .2s,transform .2s}
+.btn-primary:hover{background:var(--rouge-dark);transform:translateY(-2px)}
+.btn-ghost-white{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;transition:gap .25s}
+.btn-ghost-white:hover{gap:14px}
+.arrow{width:36px;height:36px;border:1.5px solid rgba(255,255,255,.4);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero-stats{display:flex;gap:40px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);opacity:0;animation:fadeUp .8s .9s forwards}
+.stat-num{font-family:var(--font-title);font-size:40px;color:var(--blanc);line-height:1}
+.stat-num span{color:var(--rouge)}
+.stat-label{font-size:12px;font-weight:500;color:rgba(255,255,255,.4);margin-top:4px}
+
+/* TICKER */
+.ticker{background:var(--rouge);padding:14px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:ticker 24s linear infinite}
+.ticker-item{font-family:var(--font-title);font-size:20px;letter-spacing:3px;color:var(--blanc);padding:0 48px}
+.ticker-dot{color:rgba(255,255,255,.4)}
+
+/* SECTIONS */
+section{padding:110px 64px}
+.section-tag{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--rouge);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.section-tag::before{content:'';width:22px;height:2px;background:var(--rouge)}
+.section-title{font-family:var(--font-title);font-size:clamp(42px,5vw,68px);line-height:.95;letter-spacing:.5px;margin-bottom:16px}
+.section-desc{font-size:16px;font-weight:300;color:var(--gris-clair);max-width:480px;line-height:1.7}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:24px}
+
+/* POURQUOI */
+.obj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.obj-card{border:1.5px solid rgba(0,0,0,.08);border-radius:14px;padding:34px 28px;position:relative;overflow:hidden;color:inherit;display:block;transition:border-color .3s,transform .3s,box-shadow .3s}
+.obj-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--rouge);transform:scaleX(0);transition:transform .3s}
+.obj-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.1);border-color:transparent}
+.obj-card:hover::before{transform:scaleX(1)}
+.obj-icon{font-size:30px;display:block;margin-bottom:14px}
+.obj-title{font-family:var(--font-title);font-size:30px;margin-bottom:10px}
+.obj-text{font-size:14px;font-weight:300;color:var(--gris-clair);line-height:1.7;margin-bottom:18px}
+.obj-key{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rouge)}
+
+/* LEVIERS */
+#leviers{background:var(--blanc-off)}
+.lev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lev{background:var(--blanc);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:28px 22px;transition:transform .3s,box-shadow .3s}
+.lev:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.lev-icon{font-size:28px;display:block;margin-bottom:12px}
+.lev-title{font-family:var(--font-title);font-size:26px;margin-bottom:8px}
+.lev-text{font-size:13.5px;font-weight:300;color:var(--gris-clair);line-height:1.7}
+.lev-tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rouge)}
+
+/* SÉANCE GUIDÉE */
+#seance{background:var(--gris-fonce)}
+.sess-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.sess-stage{display:flex;flex-direction:column;align-items:center;gap:26px}
+.orb-zone{width:min(320px,80vw);aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px dashed rgba(255,255,255,.15)}
+.orb{width:48%;aspect-ratio:1;border-radius:50%;background:var(--rouge);box-shadow:0 0 60px rgba(230,57,70,.45);display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:34px;letter-spacing:2px;color:#fff}
+.orb.run{animation:breathe 10s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.55)}}
+.modes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.go-big{background:var(--rouge);border:0;color:#fff;border-radius:6px;padding:14px 34px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 4px 20px rgba(230,57,70,.4);transition:background .2s,transform .2s}
+.go-big:hover{background:var(--rouge-dark);transform:translateY(-2px)}
+.go-big:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sess-panel h3{font-family:var(--font-title);font-size:34px;color:#fff;margin-bottom:6px}
+.sess-meta{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:20px}
+.sess-cur{background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.4);border-radius:12px;padding:22px 24px;font-size:16px;font-weight:400;color:#fff;line-height:1.7;margin-bottom:18px;min-height:96px}
+.sess-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:22px}
+.sess-bar i{display:block;height:100%;width:0;background:var(--rouge);transition:width 1s linear}
+.sess-steps{list-style:none}
+.sess-steps li{padding:11px 0 11px 16px;border-left:2px solid rgba(255,255,255,.1);font-size:13.5px;color:rgba(255,255,255,.4);display:flex;justify-content:space-between;gap:12px;transition:color .3s,border-color .3s}
+.sess-steps li.now{color:#fff;border-left-color:var(--rouge)}
+.sess-steps li.past{color:rgba(255,255,255,.55);border-left-color:rgba(230,57,70,.5)}
+
+/* JOUR J */
+.timeline{list-style:none;position:relative;max-width:900px}
+.timeline::before{content:'';position:absolute;left:47px;top:10px;bottom:10px;width:2px;background:rgba(0,0,0,.1)}
+.timeline li{display:flex;gap:24px;padding:18px 0;position:relative}
+.tl-time{font-family:var(--font-title);font-size:22px;min-width:96px;color:var(--rouge);padding-top:6px;background:var(--blanc);position:relative;z-index:1;text-align:left}
+.tl-body{background:var(--blanc-off);border:1px solid rgba(0,0,0,.05);border-radius:12px;padding:20px 24px;flex:1;transition:transform .3s,box-shadow .3s}
+.tl-body:hover{transform:translateX(4px);box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.tl-title{font-family:var(--font-title);font-size:24px;margin-bottom:6px}
+.tl-text{font-size:13.5px;font-weight:300;color:#666;line-height:1.7}
+
+/* CONSEILS */
+#conseils{background:var(--gris-fonce)}
+#conseils .section-title{color:var(--blanc)}#conseils .section-desc{color:rgba(255,255,255,.4)}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.tab-btn{background:transparent;border:1.5px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);padding:10px 22px;border-radius:6px;font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.tab-btn:hover,.tab-btn.active{background:var(--rouge);border-color:var(--rouge);color:var(--blanc)}
+.seance-label{font-family:var(--font-title);font-size:22px;letter-spacing:1px;color:var(--rouge);margin-bottom:6px}
+.seance-info{font-size:14px;font-weight:300;color:rgba(255,255,255,.45);margin-bottom:24px;max-width:640px;line-height:1.7}
+.exo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.exo{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:24px 22px;transition:border-color .3s}
+.exo:hover{border-color:rgba(230,57,70,.45)}
+.exo-num{font-family:var(--font-title);font-size:34px;color:var(--rouge);line-height:1;margin-bottom:10px}
+.exo-name{font-family:var(--font-title);font-size:22px;color:var(--blanc);margin-bottom:8px;line-height:1.1}
+.exo-detail{font-size:13px;font-weight:300;color:rgba(255,255,255,.5);line-height:1.6}
+.exo-time{margin-top:14px;font-size:12px;font-weight:600;color:var(--blanc)}
+
+/* ROUTINE + BESOINS */
+.hab-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.hab-card{background:var(--blanc-off);border-radius:14px;padding:40px;border:1px solid rgba(0,0,0,.05)}
+.hab-card.dark{background:var(--noir);color:var(--blanc)}
+.hab-title{font-family:var(--font-title);font-size:32px;margin-bottom:8px}
+.hab-sub{font-size:14px;font-weight:300;color:var(--gris-clair);line-height:1.7;margin-bottom:24px}
+.hab-card.dark .hab-sub{color:rgba(255,255,255,.5)}
+.hab-list{list-style:none}
+.hab-list li{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:14px;line-height:1.55}
+.hab-list b{font-family:var(--font-title);font-size:20px;color:var(--rouge);font-weight:400;min-width:96px}
+.check{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--rouge);flex-shrink:0}
+.progress{margin-top:24px}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:8px}
+.progress-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.progress-bar i{display:block;height:100%;width:0;background:var(--rouge);transition:width .4s}
+
+.go{margin-top:16px;background:transparent;border:1.5px solid rgba(255,255,255,.25);color:var(--blanc);border-radius:6px;padding:8px 16px;font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.go:hover,.go.run{background:var(--rouge);border-color:var(--rouge)}
+.go.done{background:#fff;color:var(--rouge);border-color:#fff}
+.go:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+.exo-time{display:block}
+.zone-tip{margin-top:28px;background:rgba(230,57,70,.08);border:1px solid rgba(230,57,70,.3);border-radius:12px;padding:18px 22px;font-size:13.5px;font-weight:300;color:rgba(255,255,255,.7);line-height:1.7;max-width:760px}
+
+/* ALERTE */
+#consulter{background:var(--blanc-off)}
+.alert-box{border-left:4px solid var(--rouge);background:var(--blanc);border-radius:0 14px 14px 0;padding:34px 36px;max-width:900px}
+.alert-box h3{font-family:var(--font-title);font-size:30px;margin-bottom:12px}
+.alert-box p,.alert-box li{font-size:14.5px;font-weight:300;line-height:1.75;color:#444}
+.alert-box ul{margin:12px 0 0 20px}
+.note{margin-top:28px;font-size:13px;font-weight:300;color:var(--gris-clair);line-height:1.7;max-width:760px}
+
+/* CTA + FOOTER */
+.cta-strip{background:var(--rouge);padding:80px 64px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-strip::before{content:'ZEN';font-family:var(--font-title);font-size:300px;color:rgba(255,255,255,.05);position:absolute;right:-20px;top:50%;transform:translateY(-50%);line-height:1;pointer-events:none}
+.cta-title{font-family:var(--font-title);font-size:clamp(40px,5vw,72px);color:var(--blanc);line-height:.95}
+.btn-white{background:var(--blanc);color:var(--rouge);padding:16px 36px;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;position:relative;transition:transform .2s}
+.btn-white:hover{transform:translateY(-2px)}
+footer{background:var(--noir);color:var(--blanc);padding:80px 64px 40px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:64px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-logo{font-family:var(--font-title);font-size:32px;letter-spacing:2px;margin-bottom:16px}
+.footer-logo span{color:var(--rouge)}
+.footer-tagline{font-size:14px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:28px;max-width:260px}
+.footer-socials{display:flex;gap:12px}
+.social-btn{width:38px;height:38px;border:1px solid rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:rgba(255,255,255,.5);text-decoration:none;transition:.2s}
+.social-btn:hover{background:var(--rouge);border-color:var(--rouge);color:var(--blanc)}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px}
+.footer-links{list-style:none}.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:14px;font-weight:300;color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--blanc)}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy,.footer-bottom a{font-size:13px;color:rgba(255,255,255,.25);text-decoration:none}
+.footer-bottom ul{display:flex;gap:24px;list-style:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes heroZoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* MENU : burger mobile, page active, accessibilité */
+.nav-burger{display:none;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--noir)}
+.nav-drop.open .nav-drop-menu{display:block}
+.nav-drop-menu a.active{color:var(--rouge)!important;font-weight:700}
+.nav-links a:focus-visible,.nav-burger:focus-visible,.btn-primary:focus-visible,.btn-white:focus-visible,.tab-btn:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-logo,
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-burger,
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#fff}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}}
+
+/* MOBILE */
+@media(max-width:1024px){
+nav,nav.scrolled{padding:16px 28px}
+section{padding:72px 28px}.hero-content{padding:0 28px 80px}
+.obj-grid,.exo-grid{grid-template-columns:1fr 1fr}.phase-grid{grid-template-columns:1fr}.sess-wrap,.hab-wrap{grid-template-columns:1fr}.sess-wrap{gap:32px}.res-card{position:static}
+.cta-strip{padding:60px 28px}footer{padding:60px 28px 32px}.footer-top{grid-template-columns:1fr 1fr;gap:36px}
+.nav-burger{display:block}
+nav.menu-open{background:#fff}
+nav.menu-open .nav-logo,nav.menu-open .nav-burger{color:var(--noir)}
+.nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 28px 24px;box-shadow:0 14px 30px rgba(0,0,0,.1)}
+nav.menu-open .nav-links{display:flex!important}
+.nav-links>li>a{display:block;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
+.nav-links>li>a.nav-cta{padding:14px;border-bottom:0;margin-top:14px;text-align:center}
+.nav-drop-menu{position:static;transform:none;box-shadow:none;border:0;min-width:0}}
+@media(max-width:640px){
+.obj-grid,.exo-grid,.footer-top{grid-template-columns:1fr}.hero-stats{gap:20px;flex-wrap:wrap}.hab-card{padding:28px 22px}.alert-box{padding:26px 22px}}
+</style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="navbar" class="on-dark">
+  <a href="index.html" class="nav-logo">ESPRIT<span>.</span>SPORTIF</a>
+  <button class="nav-burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <a href="#">Programmes ▾</a>
+      <div class="nav-drop-menu">
+        <a href="Musculation.html">Musculation</a>
+        <a href="Triathlon.html">Triathlon</a>
+        <a href="Running.html">Running</a>
+        <a href="Rester%20en%20forme.html">Rester en forme</a>
+        <a href="Anatomie.html">Anatomie</a>
+        <a href="Mobilite.html">Mobilité</a>
+      </div>
+    </li>
+    <li class="nav-drop">
+      <a href="#">Bien-être &amp; récupération ▾</a>
+      <div class="nav-drop-menu">
+        <a href="sommeil.html">Sommeil</a>
+        <a href="recuperation-musculaire.html">Récupération musculaire</a>
+        <a href="preparation-mentale.html">Préparation mentale</a>
+        <a href="gestion-du-stress.html">Gestion du stress</a>
+        <a href="prevention-surentrainement.html">Prévention du surentraînement</a>
+        <a href="relaxation.html" class="active">Relaxation</a>
+      </div>
+    </li>
+    <li class="nav-drop">
+      <a href="#">Nutrition ▾</a>
+      <div class="nav-drop-menu">
+        <a href="recettes.html">Recettes</a>
+        <a href="plans-alimentaires.html">Plans alimentaires</a>
+        <a href="conseils-nutrition.html">Conseils Nutrition</a>
+      </div>
+    </li>
+    <li><a href="#seance" class="nav-cta">Commencer</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=1800&q=85" alt="Personne en position de détente, yeux fermés">
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">Détente & Lâcher-prise</span>
+    <h1 class="hero-title"><span class="stroke">LÂCHE</span><br>PRISE <span class="accent">MAINTENANT</span></h1>
+    <p class="hero-sub">Relâcher les muscles, ralentir le souffle et laisser l'esprit se poser : quelques minutes suffisent. Lance une séance guidée pas à pas, ou choisis un exercice court selon ton moment.</p>
+    <div class="hero-actions">
+      <a href="#seance" class="btn-primary">Lancer une séance</a>
+      <a href="#exercices" class="btn-ghost-white">Voir les exercices <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">3<span>-8 min</span></div><div class="stat-label">Par séance guidée</div></div>
+      <div><div class="stat-num">4<span> séances</span></div><div class="stat-label">Pas à pas</div></div>
+      <div><div class="stat-num">0<span> matériel</span></div><div class="stat-label">Un coin tranquille suffit</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">RESPIRATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">SCAN CORPOREL</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">RELÂCHEMENT MUSCULAIRE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">VISUALISATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">ROUTINE DU SOIR</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CALME</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">RESPIRATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">SCAN CORPOREL</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">RELÂCHEMENT MUSCULAIRE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">VISUALISATION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">ROUTINE DU SOIR</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CALME</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<section id="pourquoi">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Pourquoi se relaxer</div>
+      <h2 class="section-title reveal d1">DÉTENDRE <span class="accent">LE CORPS ET L'ESPRIT</span></h2>
+    </div>
+    <p class="section-desc reveal d2">La relaxation est un entraînement comme un autre : plus tu la pratiques, plus elle devient facile et rapide.</p>
+  </div>
+  <div class="obj-grid">
+    <div class="obj-card reveal"><span class="obj-icon">💆</span><div class="obj-title">MUSCLES</div><p class="obj-text">On serre sans s'en rendre compte : mâchoire, nuque, épaules. Apprendre à relâcher soulage les tensions.</p><div class="obj-key">Moins de raideurs</div></div>
+    <div class="obj-card reveal d1"><span class="obj-icon">🌬️</span><div class="obj-title">SOUFFLE</div><p class="obj-text">Une respiration lente, surtout avec une longue expiration, aide le corps à passer en mode repos.</p><div class="obj-key">Cœur plus calme</div></div>
+    <div class="obj-card reveal d2"><span class="obj-icon">🧠</span><div class="obj-title">ESPRIT</div><p class="obj-text">Se poser quelques minutes aide à prendre du recul, à mieux se concentrer et à se sentir moins submergé.</p><div class="obj-key">Moins de ruminations</div></div>
+    <div class="obj-card reveal d3"><span class="obj-icon">🌙</span><div class="obj-title">SOMMEIL</div><p class="obj-text">Une routine de détente le soir aide à s'endormir plus facilement et à mieux récupérer.</p><div class="obj-key"><a href="Sommeil.html" style="color:inherit;text-decoration:none">Voir le sommeil</a></div></div>
+  </div>
+</section>
+
+<section id="seance">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Séance guidée</div>
+      <h2 class="section-title reveal d1" style="color:#fff">SUIS LE <span class="accent">GUIDE</span></h2>
+    </div>
+    <p class="section-desc reveal d2" style="color:rgba(255,255,255,.4)">Choisis une séance, installe-toi confortablement, puis lance-la. Les consignes s'affichent étape par étape.</p>
+  </div>
+  <div class="sess-wrap">
+    <div class="sess-stage reveal">
+      <div class="orb-zone"><div class="orb" id="orb" aria-live="polite">3:00</div></div>
+      <div class="modes" id="modes">
+        <button class="tab-btn active" data-s="souffle">Respiration · 3 min</button>
+        <button class="tab-btn" data-s="scan">Scan corporel · 5 min</button>
+        <button class="tab-btn" data-s="muscle">Relâchement musculaire · 8 min</button>
+        <button class="tab-btn" data-s="image">Image apaisante · 5 min</button>
+      </div>
+      <button class="go-big" id="sgo">Commencer</button>
+    </div>
+    <div class="sess-panel reveal d1">
+      <h3 id="s-title"></h3>
+      <div class="sess-meta" id="s-meta"></div>
+      <div class="sess-cur" id="s-cur" aria-live="polite"></div>
+      <div class="sess-bar"><i id="s-bar"></i></div>
+      <ul class="sess-steps" id="s-steps"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="espace">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Avant de commencer</div>
+      <h2 class="section-title reveal d1">PRÉPARE TON <span class="accent">ESPACE</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Quelques détails rendent la relaxation bien plus facile, surtout au début.</p>
+  </div>
+  <div class="obj-grid">
+    <div class="obj-card reveal"><span class="obj-icon">🔇</span><div class="obj-title">CALME</div><p class="obj-text">Un endroit sans bruit où tu ne seras pas dérangé. Mets ton téléphone en silencieux.</p><div class="obj-key">Pas de notifications</div></div>
+    <div class="obj-card reveal d1"><span class="obj-icon">💡</span><div class="obj-title">LUMIÈRE DOUCE</div><p class="obj-text">Baisse la lumière ou ferme les rideaux. Tu peux garder les yeux ouverts, le regard flou.</p><div class="obj-key">Ambiance tamisée</div></div>
+    <div class="obj-card reveal d2"><span class="obj-icon">🛋️</span><div class="obj-title">POSITION</div><p class="obj-text">Allongé sur le dos ou assis, dos soutenu. Desserre ce qui serre et ajoute un coussin si besoin.</p><div class="obj-key">À l'aise, pas raide</div></div>
+    <div class="obj-card reveal d3"><span class="obj-icon">🕒</span><div class="obj-title">RÉGULARITÉ</div><p class="obj-text">Choisis un moment fixe : au réveil, en pause ou avant de dormir. Même 5 minutes comptent.</p><div class="obj-key">Mieux vaut court et régulier</div></div>
+  </div>
+</section>
+
+<section id="exercices" style="background:var(--gris-fonce)">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Exercices</div>
+      <h2 class="section-title reveal d1" style="color:#fff">UN EXERCICE POUR <span class="accent">CHAQUE ENVIE</span></h2>
+    </div>
+    <p class="section-desc reveal d2" id="tip-desc" style="color:rgba(255,255,255,.4)"></p>
+  </div>
+  <div class="tabs reveal" id="tip-tabs">
+    <button class="tab-btn active" data-t="corps">Détendre le corps</button>
+    <button class="tab-btn" data-t="souffle">Respiration</button>
+    <button class="tab-btn" data-t="esprit">Apaiser l'esprit</button>
+    <button class="tab-btn" data-t="micro">Micro-pauses</button>
+  </div>
+  <div class="seance-label" id="tip-label"></div>
+  <p class="seance-info" id="tip-info"></p>
+  <div class="exo-grid" id="tip-grid"></div>
+  <p class="zone-tip">Si un exercice te met mal à l'aise (vertige, gêne, angoisse qui monte), arrête-toi et reprends une respiration normale. Appuie sur le bouton de chaque carte pour lancer le minuteur.</p>
+</section>
+
+<section id="soir">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Routine</div>
+      <h2 class="section-title reveal d1">UN SOIR <span class="accent">DE DÉTENTE</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Un exemple de déroulé pour passer en douceur de la journée à la nuit. À adapter à ton rythme.</p>
+  </div>
+  <ul class="timeline">
+    <li class="reveal"><span class="tl-time">Dès le dîner</span><div class="tl-body"><div class="tl-title">RALENTIS LE RYTHME</div><p class="tl-text">Dîne léger, baisse les lumières et termine les tâches urgentes. Note ce qui reste pour demain afin de le sortir de ta tête.</p></div></li>
+    <li class="reveal"><span class="tl-time">1 h avant</span><div class="tl-body"><div class="tl-title">COUPE LES ÉCRANS</div><p class="tl-text">Éteins télévision et téléphone, ou passe-les en mode silencieux. Occupe-toi autrement : lecture, musique douce, jeu de société.</p></div></li>
+    <li class="reveal"><span class="tl-time">45 min avant</span><div class="tl-body"><div class="tl-title">RITUEL CHAUD</div><p class="tl-text">Douche ou bain tiède, tisane sans caféine. La chaleur détend les muscles et prépare le corps à dormir.</p></div></li>
+    <li class="reveal"><span class="tl-time">20 min avant</span><div class="tl-body"><div class="tl-title">SÉANCE DE RELAXATION</div><p class="tl-text">Lance la séance « relâchement musculaire » ou « scan corporel » de cette page, allongé sur ton lit ou un canapé.</p></div></li>
+    <li class="reveal"><span class="tl-time">Au lit</span><div class="tl-body"><div class="tl-title">LAISSE VENIR LE SOMMEIL</div><p class="tl-text">Quelques respirations lentes, lumière éteinte. Si l'esprit s'agite, reviens doucement au souffle sans te forcer à dormir.</p></div></li>
+  </ul>
+</section>
+
+<section id="habitudes" style="background:var(--blanc-off)">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Au quotidien</div>
+      <h2 class="section-title reveal d1">MES <span class="accent">MOMENTS CALMES</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Des repères simples et une checklist pour installer l'habitude.</p>
+  </div>
+  <div class="hab-wrap">
+    <div class="hab-card reveal">
+      <div class="hab-title">QUAND PRATIQUER ?</div>
+      <p class="hab-sub">Il n'y a pas de bon moment unique : choisis celui qui te convient.</p>
+      <ul class="hab-list">
+        <li><b>Au réveil</b><span>3 minutes de respiration pour démarrer la journée calmement.</span></li>
+        <li><b>En pause</b><span>Une micro-pause de 1 à 2 minutes pour relâcher épaules et mâchoire.</span></li>
+        <li><b>Après le sport</b><span>5 minutes de retour au calme pour faire redescendre le rythme.</span></li>
+        <li><b>Avant de dormir</b><span>Une séance de 5 à 10 minutes, idéalement toujours à la même heure.</span></li>
+      </ul>
+    </div>
+    <div class="hab-card dark reveal d1">
+      <div class="hab-title">MA JOURNÉE DÉTENTE</div>
+      <p class="hab-sub">Coche ce que tu as fait aujourd'hui. Tes cases sont gardées sur cet appareil.</p>
+      <div id="checks"></div>
+      <div class="progress">
+        <div class="progress-top"><span>Progression du jour</span><span id="pct">0 / 6</span></div>
+        <div class="progress-bar"><i id="bar"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="consulter">
+  <div class="alert-box reveal">
+    <h3>ET SI ÇA NE VA PAS ?</h3>
+    <p>La relaxation est généralement sans risque, mais elle ne convient pas à tout le monde, ni à tous les moments. Arrête l'exercice et parles-en à ton médecin si :</p>
+    <ul>
+      <li>tu ressens des vertiges, des palpitations ou une gêne respiratoire pendant la respiration guidée ;</li>
+      <li>fermer les yeux et se relâcher fait monter l'angoisse ou des souvenirs pénibles ;</li>
+      <li>tu as des douleurs persistantes, une fatigue inexpliquée ou un sommeil très perturbé depuis des semaines ;</li>
+      <li>tu as des idées noires : parles-en rapidement à ton médecin ou à une personne de confiance.</li>
+    </ul>
+  </div>
+  <p class="note reveal">Ces contenus sont informatifs et ne remplacent pas un avis médical ou psychologique. Si tu es en détresse, contacte ton médecin ; en cas d'urgence, appelle le 15 ou le 112, ou le 3114 (numéro national de prévention du suicide en France, 24 h/24).</p>
+</section>
+
+<div class="cta-strip">
+  <h2 class="cta-title reveal">PRENDS UN MOMENT<br>POUR TOI</h2>
+  <a href="#seance" class="btn-white reveal d2">Lancer une séance</a>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">ESPRIT<span>.</span>SPORTIF</div>
+      <p class="footer-tagline">Forge ton corps, libère ton potentiel. Des programmes conçus pour des résultats réels.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+        <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        <a href="#" class="social-btn" aria-label="TikTok">♪</a>
+        <a href="#" class="social-btn" aria-label="Twitter">✕</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Programmes</div>
+      <ul class="footer-links">
+        <li><a href="Musculation.html">Musculation</a></li>
+        <li><a href="Triathlon.html">Triathlon</a></li>
+        <li><a href="Running.html">Running</a></li>
+        <li><a href="Rester%20en%20forme.html">Rester en forme</a></li>
+        <li><a href="Anatomie.html">Anatomie</a></li>
+        <li><a href="Mobilite.html">Mobilité</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Nutrition</div>
+      <ul class="footer-links">
+        <li><a href="recettes.html">Recettes</a></li>
+        <li><a href="plans-alimentaires.html">Plans alimentaires</a></li>
+        <li><a href="conseils-nutrition.html">Conseils Nutrition</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Infos</div>
+      <ul class="footer-links">
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy" style="flex-basis:100%">Contenu informatif : demande l'avis d'un médecin avant de commencer ou de reprendre une activité physique.</p>
+    <p class="footer-copy">© 2026 Esprit Sportif. Tous droits réservés.</p>
+    <ul><li><a href="cgu.html">CGU</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="accessibilite.html">Accessibilité</a></li></ul>
+  </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+/* Menu : burger mobile + menus déroulants au clic */
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => {
+  const open = navbar.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('.nav-drop > a').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); a.parentElement.classList.toggle('open'); });
+});
+document.querySelectorAll('.nav-links a:not([href="#"])').forEach(a =>
+  a.addEventListener('click', () => navbar.classList.remove('menu-open'))
+);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ===== SÉANCES GUIDÉES ===== */
+const sessions = {
+  souffle: { title: 'RESPIRATION APAISANTE', steps: [['Installe-toi', 'Assieds-toi ou allonge-toi confortablement. Relâche les épaules et la mâchoire, ferme les yeux si tu le souhaites.', 20], ['Respire lentement', 'Inspire doucement par le nez pendant 4 secondes, puis expire lentement pendant 6 secondes. Laisse le ventre se gonfler à l\'inspiration.', 140], ['Retour', 'Reprends une respiration naturelle. Bouge doucement les doigts et les orteils, puis ouvre les yeux.', 20]] },
+  scan: { title: 'SCAN CORPOREL', steps: [['Installe-toi', 'Allonge-toi sur le dos, les bras le long du corps. Respire tranquillement et laisse le poids de ton corps s\'abandonner.', 30], ['Pieds et jambes', 'Porte l\'attention sur tes pieds, tes mollets, tes cuisses. Sens le contact avec le support et relâche chaque zone.', 50], ['Ventre et dos', 'Remonte vers le bassin, le ventre et le dos. Laisse ton ventre se gonfler et se dégonfler sans le contrôler.', 50], ['Poitrine, bras et mains', 'Observe la poitrine qui bouge, puis les bras, les mains et les doigts. Relâche chaque partie.', 50], ['Épaules, nuque et visage', 'Laisse tomber les épaules, détends la nuque, la mâchoire, les yeux et le front.', 60], ['Tout le corps', 'Sens ton corps entier, lourd et détendu. Respire calmement.', 40], ['Retour', 'Bouge doucement les mains et les pieds, étire-toi, puis ouvre les yeux.', 20]] },
+  muscle: { title: 'RELÂCHEMENT MUSCULAIRE', steps: [['Installe-toi', 'Allonge-toi ou assieds-toi. Prends trois respirations lentes. Pour chaque zone : contracte 5 secondes, puis relâche complètement.', 40], ['Pieds et mollets', 'Contracte pieds et mollets en tirant les orteils vers toi. Puis relâche et sens la différence.', 60], ['Cuisses et fessiers', 'Serre les cuisses et les fessiers 5 secondes, puis relâche. Laisse les jambes lourdes.', 60], ['Ventre et dos', 'Rentre le ventre et serre le dos 5 secondes, puis relâche et respire profondément.', 60], ['Mains et avant-bras', 'Serre les poings 5 secondes, puis ouvre les mains et laisse-les reposer.', 60], ['Bras et épaules', 'Monte les épaules vers les oreilles 5 secondes, puis laisse-les tomber d\'un coup.', 60], ['Visage', 'Serre les yeux et la mâchoire 5 secondes, puis relâche : lèvres entrouvertes, front lisse.', 60], ['Tout le corps', 'Passe lentement ton corps en revue. Savoure la détente et la respiration calme.', 60], ['Retour', 'Bouge doucement les doigts et les orteils, étire-toi, puis ouvre les yeux.', 20]] },
+  image: { title: 'IMAGE APAISANTE', steps: [['Installe-toi', 'Ferme les yeux, respire lentement et laisse les épaules se relâcher.', 30], ['Choisis un lieu', 'Imagine un endroit où tu te sens bien : plage, forêt, montagne, ou un lieu de ton enfance.', 50], ['Regarde', 'Observe les couleurs, la lumière, les formes. Prends ton temps pour détailler le lieu.', 60], ['Écoute et sens', 'Entends les sons : vagues, vent, oiseaux. Sens la température sur la peau, les odeurs.', 70], ['Installe-toi dedans', 'Imagine que tu t\'assois dans ce lieu. Laisse la détente se diffuser dans tout le corps.', 60], ['Retour', 'Garde cette sensation en tête, puis reviens doucement à la pièce. Ouvre les yeux.', 30]] }
+};
+const pad = n => String(n).padStart(2, '0');
+const mmss = t => Math.floor(t / 60) + ':' + pad(t % 60);
+let cur = 'souffle', elapsed = 0, running = false, st = null;
+const orb = document.getElementById('orb'), sgo = document.getElementById('sgo');
+const total = k => sessions[k].steps.reduce((a, x) => a + x[2], 0);
+function stepIndex(t) { let c = 0; const ss = sessions[cur].steps; for (let i = 0; i < ss.length; i++) { c += ss[i][2]; if (t < c) return i; } return ss.length; }
+function drawSession() {
+  const S = sessions[cur], T = total(cur), idx = stepIndex(elapsed);
+  document.getElementById('s-title').textContent = S.title;
+  document.getElementById('s-meta').textContent = 'Durée : ' + mmss(T) + ' · ' + S.steps.length + ' étapes';
+  document.getElementById('s-cur').textContent = idx >= S.steps.length ? 'Séance terminée. Prends ton temps avant de reprendre ta journée.' : S.steps[idx][1];
+  document.getElementById('s-bar').style.width = (elapsed / T * 100) + '%';
+  document.getElementById('s-steps').innerHTML = S.steps.map((x, i) => `<li class="${i === idx ? 'now' : i < idx ? 'past' : ''}"><span>${x[0]}</span><span>${mmss(x[2])}</span></li>`).join('');
+  orb.textContent = idx >= S.steps.length ? 'OK' : mmss(T - elapsed);
+}
+function stopSession(reset) {
+  running = false; clearInterval(st); orb.classList.remove('run'); sgo.textContent = reset ? 'Commencer' : 'Reprendre';
+  if (reset) { elapsed = 0; drawSession(); }
+}
+sgo.addEventListener('click', () => {
+  if (running) { stopSession(false); return; }
+  if (elapsed >= total(cur)) elapsed = 0;
+  running = true; orb.classList.add('run'); sgo.textContent = 'Pause';
+  drawSession();
+  st = setInterval(() => {
+    elapsed++;
+    drawSession();
+    if (elapsed >= total(cur)) { stopSession(true); elapsed = total(cur); drawSession(); sgo.textContent = 'Recommencer'; }
+  }, 1000);
+});
+document.getElementById('modes').addEventListener('click', e => {
+  const b = e.target.closest('.tab-btn'); if (!b) return;
+  cur = b.dataset.s; stopSession(true);
+  document.querySelectorAll('#modes .tab-btn').forEach(x => x.classList.toggle('active', x === b));
+});
+drawSession();
+
+/* ===== EXERCICES ===== */
+const tips = {
+  corps: { label: 'Détendre le corps', desc: 'Les tensions s\'installent sans qu\'on s\'en rende compte : ces exercices aident à les relâcher.',
+    info: 'Déplace-toi lentement et respire pendant chaque mouvement. Aucune douleur ne doit apparaître.',
+    items: [['Relâchement des épaules','Monte les épaules vers les oreilles 5 secondes, puis laisse-les tomber. Répète 5 fois.',60],['Auto-massage nuque','Avec les doigts, masse doucement la base du crâne et les côtés de la nuque.',60],['Massage des mains','Masse la paume avec le pouce de l\'autre main, puis chaque doigt. Change de main.',90],['Posture de l\'enfant','À genoux, fesses sur les talons, bras devant, front vers le sol. Respire calmement.',60],['Jambes en l\'air','Allongé sur le dos, jambes contre un mur ou sur un canapé. Laisse le corps se détendre.',180],['Douche ou bain tiède','Détends-toi sous l\'eau tiède. Laisse la chaleur relâcher les muscles du dos et de la nuque.',600]] },
+  souffle: { label: 'Respiration', desc: 'Le moyen le plus rapide pour ralentir le corps et l\'esprit, où que tu sois.',
+    info: 'Respire par le nez si possible, sans forcer. Stoppe si tu as un vertige.',
+    items: [['Respiration abdominale','Une main sur le ventre : gonfle-le à l\'inspiration, rentre-le à l\'expiration.',180],['Expiration longue','Inspire 4 secondes, expire 6 secondes. L\'expiration plus longue calme le corps.',120],['Cohérence 5 · 5','Inspire 5 secondes, expire 5 secondes, de façon régulière, pendant 5 minutes.',300],['Narines alternées','Bouche une narine, inspire par l\'autre, puis change. Respire doucement, sans forcer.',120],['Soupir apaisant','Deux petites inspirations par le nez, puis une longue expiration par la bouche.',60],['Bourdonnement','Inspire, puis fredonne doucement en expirant. Sens la vibration dans le visage.',60]] },
+  esprit: { label: 'Apaiser l\'esprit', desc: 'Pour ralentir le flot de pensées et retrouver un peu de calme intérieur.',
+    info: 'Si l\'esprit s\'échappe, c\'est normal : reviens doucement à ton point d\'ancrage.',
+    items: [['Scan corporel','Passe lentement ton attention des pieds à la tête, en relâchant chaque zone.',300],['Image apaisante','Imagine un lieu où tu te sens bien. Détaille les couleurs, les sons et les sensations.',180],['Écoute des sons','Reste immobile et écoute tous les sons autour de toi, sans les juger.',120],['Mot calme','Choisis un mot apaisant (« calme », « paix ») et répète-le à chaque expiration.',120],['Vider sa tête','Note sur papier tout ce qui te passe par la tête, sans te relire.',180],['Musique douce','Écoute un morceau calme, les yeux fermés, en suivant les sons un par un.',300]] },
+  micro: { label: 'Micro-pauses', desc: 'Pas le temps pour une séance ? Une minute suffit pour relâcher la pression.',
+    info: 'À glisser dans ta journée : au bureau, dans les transports, avant un repas.',
+    items: [['Pause d\'une minute','Ferme les yeux et respire lentement. Relâche épaules et mâchoire.',60],['Regard au loin','Regarde un point lointain pendant 20 secondes pour détendre les yeux.',20],['Épaules et nuque','Fais quelques cercles d\'épaules lents, puis incline la tête de chaque côté.',30],['Marche lente','Marche lentement, en sentant chaque pas et ta respiration.',180],['Avant le repas','Avant de manger, prends 3 respirations lentes, puis mange sans écran.',30],['Café sans écran','Savoure une boisson chaude sans téléphone, en observant les sensations.',300]] }
+};
+const fmt = s => s >= 60 ? (s % 60 ? Math.floor(s / 60) + ' min ' + (s % 60) + ' s' : (s / 60) + ' min') : s + ' s';
+let timer = null;
+function showTip(k) {
+  clearInterval(timer);
+  const t = tips[k];
+  document.getElementById('tip-label').textContent = t.label;
+  document.getElementById('tip-desc').textContent = t.desc;
+  document.getElementById('tip-info').textContent = t.info;
+  document.getElementById('tip-grid').innerHTML = t.items.map((e, i) =>
+    `<div class="exo"><div class="exo-num">0${i + 1}</div><div class="exo-name">${e[0]}</div><div class="exo-detail">${e[1]}</div><div class="exo-time">${fmt(e[2])}</div><button class="go" data-s="${e[2]}">▶ Lancer</button></div>`).join('');
+  document.querySelectorAll('#tip-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.t === k));
+}
+document.getElementById('tip-tabs').addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) showTip(b.dataset.t); });
+document.getElementById('tip-grid').addEventListener('click', e => {
+  const b = e.target.closest('.go'); if (!b) return;
+  clearInterval(timer);
+  document.querySelectorAll('.go').forEach(x => { x.classList.remove('run', 'done'); x.textContent = '▶ Lancer'; });
+  let left = +b.dataset.s;
+  const draw = () => { b.textContent = '⏱ ' + Math.floor(left / 60) + ':' + pad(left % 60); };
+  b.classList.add('run'); draw();
+  timer = setInterval(() => {
+    left--;
+    if (left <= 0) { clearInterval(timer); b.classList.remove('run'); b.classList.add('done'); b.textContent = '✓ Terminé'; }
+    else draw();
+  }, 1000);
+});
+showTip('corps');
+
+/* ===== MA JOURNÉE DÉTENTE (cases gardées sur l'appareil, par jour) ===== */
+const habs = ['J\'ai fait une séance guidée', 'J\'ai pris 3 minutes pour respirer', 'J\'ai relâché mes épaules et ma mâchoire', 'Je me suis accordé un moment sans écran', 'J\'ai fait une activité qui me détend', 'Je me couche détendu'];
+const storeKey = 'relaxation-' + new Date().toISOString().slice(0, 10);
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch (e) {}
+const checks = document.getElementById('checks');
+checks.innerHTML = habs.map((h, i) => `<label class="check"><input type="checkbox"${saved.includes(i) ? ' checked' : ''}><span>${h}</span></label>`).join('');
+function update() {
+  const on = [...checks.querySelectorAll('input')].flatMap((c, i) => c.checked ? [i] : []);
+  document.getElementById('pct').textContent = on.length + ' / ' + habs.length;
+  document.getElementById('bar').style.width = (on.length / habs.length * 100) + '%';
+  try { localStorage.setItem(storeKey, JSON.stringify(on)); } catch (e) {}
+}
+checks.addEventListener('change', update);
+update();
+</script>
+  <script src="site.js"></script>
+</body>
+</html>

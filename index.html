@@ -8,6 +8,9 @@
   <meta property="og:title" content="Esprit Sportif — Forge ton corps, libère ton potentiel">
   <meta property="og:description" content="Esprit Sportif : programmes de musculation, triathlon, running, mobilité et nutrition, du niveau débutant au confirmé.">
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="canonical" href="./">
+  <link rel="stylesheet" href="style.css">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E💪%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
@@ -293,27 +296,6 @@
       background: linear-gradient(to top, rgba(255,255,255,0.15), transparent);
       z-index: 1;
     }
-
-    /* badge flottant */
-    .hero-badge {
-      position: absolute;
-      bottom: 48px;
-      right: 40px;
-      z-index: 3;
-      background: var(--noir);
-      color: var(--blanc);
-      padding: 18px 22px;
-      border-radius: 12px;
-      text-align: center;
-      animation: fadeUp 0.9s 1s both;
-    }
-    .hero-badge-num {
-      font-family: var(--font-title);
-      font-size: 42px;
-      color: var(--rouge);
-      line-height: 1;
-    }
-    .hero-badge-text { font-size: 11px; font-weight: 500; letter-spacing: 0.5px; color: #aaa; margin-top: 4px; }
 
     /* ===== BANDE DÉROULANTE ===== */
     .ticker {
@@ -865,6 +847,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#contenu-principal">Aller au contenu principal</a>
 
 <!-- ===== NAVBAR ===== -->
   <nav id="navbar">
@@ -882,7 +865,17 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
           <a href="Mobilite.html">Mobilité</a>
         </div>
       </li>
-      <li><a href="#methode">Méthode</a></li>
+      <li class="nav-drop">
+        <a href="#">Bien-être &amp; récupération ▾</a>
+        <div class="nav-drop-menu">
+          <a href="sommeil.html">Sommeil</a>
+          <a href="recuperation-musculaire.html">Récupération musculaire</a>
+          <a href="preparation-mentale.html">Préparation mentale</a>
+          <a href="gestion-du-stress.html">Gestion du stress</a>
+          <a href="prevention-surentrainement.html">Prévention du surentraînement</a>
+          <a href="relaxation.html">Relaxation</a>
+        </div>
+      </li>
       <li class="nav-drop">
         <a href="#">Nutrition ▾</a>
         <div class="nav-drop-menu">
@@ -895,17 +888,18 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
     </ul>
   </nav>
 
+  <main id="contenu-principal">
   <!-- ===== HERO ===== -->
   <section class="hero" id="hero">
     <div class="hero-left">
-      <span class="hero-tag">Performance & Bien-être</span>
+      <span class="hero-tag">Entraînement · Nutrition · Récupération</span>
       <h1 class="hero-title">
         FORGE<br>
         TON<br>
         <span class="accent">CORPS</span>
       </h1>
       <p class="hero-sub">
-        Des programmes d'entraînement structurés, semaine par semaine, pour progresser à ton rythme — quel que soit ton niveau de départ.
+        Des plans clairs pour progresser à ton rythme, quel que soit ton niveau.
       </p>
       <div class="hero-actions">
         <a href="#programmes" class="btn-primary">Voir les programmes</a>
@@ -924,7 +918,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
           <div class="stat-label">Débutant à avancé</div>
         </div>
         <div class="stat-item">
-          <div class="stat-num">7<span> programmes</span></div>
+          <div class="stat-num">9<span> rubriques</span></div>
           <div class="stat-label">Du cardio à la mobilité</div>
         </div>
       </div>
@@ -935,10 +929,6 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
         src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=85"
         alt="Athlète en entraînement"
       >
-      <div class="hero-badge">
-        <div class="hero-badge-num">7</div>
-        <div class="hero-badge-text">PROGRAMMES<br>COMPLETS</div>
-      </div>
     </div>
   </section>
 
@@ -949,17 +939,21 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
       <span class="ticker-item">MUSCULATION</span><span class="ticker-dot">✦</span>
       <span class="ticker-item">TRIATHLON</span><span class="ticker-dot">✦</span>
       <span class="ticker-item">RUNNING</span><span class="ticker-dot">✦</span>
-      <span class="ticker-item">NUTRITION</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">RECETTES</span><span class="ticker-dot">✦</span>
       <span class="ticker-item">RESTER EN FORME</span><span class="ticker-dot">✦</span>
       <span class="ticker-item">ANATOMIE</span><span class="ticker-dot">✦</span>
       <span class="ticker-item">MOBILITÉ</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">NATATION</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">VÉLO</span><span class="ticker-dot">✦</span>
       <span class="ticker-item">MUSCULATION</span><span class="ticker-dot">✦</span>
       <span class="ticker-item">TRIATHLON</span><span class="ticker-dot">✦</span>
       <span class="ticker-item">RUNNING</span><span class="ticker-dot">✦</span>
-      <span class="ticker-item">NUTRITION</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">RECETTES</span><span class="ticker-dot">✦</span>
       <span class="ticker-item">RESTER EN FORME</span><span class="ticker-dot">✦</span>
       <span class="ticker-item">ANATOMIE</span><span class="ticker-dot">✦</span>
       <span class="ticker-item">MOBILITÉ</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">NATATION</span><span class="ticker-dot">✦</span>
+      <span class="ticker-item">VÉLO</span><span class="ticker-dot">✦</span>
     </div>
   </div>
 
@@ -973,7 +967,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
         </h2>
       </div>
       <p class="section-desc reveal reveal-delay-2">
-        Chaque programme est conçu pour un objectif précis. Trouve le tien et commence dès aujourd'hui.
+        Entraînement, nutrition et mobilité : explore les rubriques.
       </p>
     </div>
 
@@ -985,7 +979,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
         <div class="prog-card-body">
           <span class="prog-card-tag">Force</span>
           <div class="prog-card-title">MUSCULATION</div>
-          <div class="prog-card-desc">Développe ta masse musculaire avec des programmes progressifs adaptés à tous les niveaux.</div>
+          <div class="prog-card-desc">Construis ta force avec un plan progressif adapté à ton niveau.</div>
           <span class="prog-card-link">Découvrir →</span>
         </div>
       </a>
@@ -996,7 +990,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
         <div class="prog-card-body">
           <span class="prog-card-tag">Endurance</span>
           <div class="prog-card-title">TRIATHLON</div>
-          <div class="prog-card-desc">Du format XS au XXL, prépare-toi à relever le défi du triple effort.</div>
+          <div class="prog-card-desc">Prépare le format qui te correspond, du XS au XXL.</div>
           <span class="prog-card-link">Découvrir →</span>
         </div>
       </a>
@@ -1007,7 +1001,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
         <div class="prog-card-body">
           <span class="prog-card-tag">Cardio</span>
           <div class="prog-card-title">RUNNING</div>
-          <div class="prog-card-desc">Du 5 km au marathon, progresse à ton rythme grâce à nos plans structurés.</div>
+          <div class="prog-card-desc">Progresse du 5 km au marathon avec un plan structuré.</div>
           <span class="prog-card-link">Découvrir →</span>
         </div>
       </a>
@@ -1018,7 +1012,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
         <div class="prog-card-body">
           <span class="prog-card-tag">Nutrition</span>
           <div class="prog-card-title">RECETTES</div>
-          <div class="prog-card-desc">Des recettes adaptées à chaque objectif : prise de masse, endurance ou perte de poids.</div>
+          <div class="prog-card-desc">Des recettes pensées pour accompagner tes entraînements et tes objectifs.</div>
           <span class="prog-card-link">Découvrir →</span>
         </div>
       </a>
@@ -1029,7 +1023,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
         <div class="prog-card-body">
           <span class="prog-card-tag">Bien-être</span>
           <div class="prog-card-title">RESTER EN FORME</div>
-          <div class="prog-card-desc">Maintiens ta forme au quotidien avec des séances courtes et efficaces.</div>
+          <div class="prog-card-desc">Des séances courtes pour bouger régulièrement et garder la forme.</div>
           <span class="prog-card-link">Découvrir →</span>
         </div>
       </a>
@@ -1040,7 +1034,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
         <div class="prog-card-body">
           <span class="prog-card-tag">Savoir</span>
           <div class="prog-card-title">ANATOMIE</div>
-          <div class="prog-card-desc">Comprends ton corps pour mieux l'entraîner et éviter les blessures.</div>
+          <div class="prog-card-desc">Comprends les muscles et les mouvements sollicités à l'entraînement.</div>
           <span class="prog-card-link">Découvrir →</span>
         </div>
       </a>
@@ -1051,7 +1045,29 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
         <div class="prog-card-body">
           <span class="prog-card-tag">Mobilité</span>
           <div class="prog-card-title">MOBILITÉ</div>
-          <div class="prog-card-desc">Activation, étirements et travail d'amplitude pour bouger librement et prévenir les blessures.</div>
+          <div class="prog-card-desc">Gagne en amplitude avec des routines de mobilité et des étirements.</div>
+          <span class="prog-card-link">Découvrir →</span>
+        </div>
+      </a>
+
+      <a href="Triathlon.html#natation" class="prog-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?auto=format&fit=crop&w=800&q=80" alt="Entraînement de natation" loading="lazy">
+        <div class="prog-card-overlay"></div>
+        <div class="prog-card-body">
+          <span class="prog-card-tag">Endurance</span>
+          <div class="prog-card-title">NATATION</div>
+          <div class="prog-card-desc">Travaille ta technique, ton souffle et ton aisance dans l'eau.</div>
+          <span class="prog-card-link">Découvrir →</span>
+        </div>
+      </a>
+
+      <a href="Triathlon.html#velo" class="prog-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1541625602330-2277d4c46182?auto=format&fit=crop&w=800&q=80" alt="Entraînement à vélo" loading="lazy">
+        <div class="prog-card-overlay"></div>
+        <div class="prog-card-body">
+          <span class="prog-card-tag">Endurance</span>
+          <div class="prog-card-title">VÉLO</div>
+          <div class="prog-card-desc">Améliore ton endurance et ta puissance avec des séances structurées.</div>
           <span class="prog-card-link">Découvrir →</span>
         </div>
       </a>
@@ -1064,22 +1080,22 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
     <div class="feature-item reveal">
       <span class="feature-icon">⚡</span>
       <div class="feature-title">Programmes Structurés</div>
-      <div class="feature-desc">Des plans semaine par semaine, clairs et progressifs, pour ne jamais improviser.</div>
+      <div class="feature-desc">Des plans progressifs pour savoir quoi faire à chaque séance.</div>
     </div>
     <div class="feature-item reveal reveal-delay-1">
       <span class="feature-icon">🎯</span>
-      <div class="feature-title">Adapté à ton Niveau</div>
-      <div class="feature-desc">Débutant, intermédiaire ou confirmé — chaque programme est calibré pour toi.</div>
+      <div class="feature-title">Pour Tous les Niveaux</div>
+      <div class="feature-desc">Des contenus pour débuter ou continuer à progresser.</div>
     </div>
     <div class="feature-item reveal reveal-delay-2">
       <span class="feature-icon">🥗</span>
       <div class="feature-title">Nutrition Intégrée</div>
-      <div class="feature-desc">Des recettes et plans alimentaires pour que l'assiette soutienne l'entraînement.</div>
+      <div class="feature-desc">Des recettes et menus pour accompagner ton objectif sportif.</div>
     </div>
     <div class="feature-item reveal reveal-delay-3">
       <span class="feature-icon">🔬</span>
-      <div class="feature-title">Basé sur la Science</div>
-      <div class="feature-desc">Chaque conseil s'appuie sur des données physiologiques et des pratiques éprouvées.</div>
+      <div class="feature-title">Mieux Comprendre</div>
+      <div class="feature-desc">Des repères simples sur l'entraînement, le corps et la récupération.</div>
     </div>
   </div>
 
@@ -1093,7 +1109,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
         </h2>
       </div>
       <p class="section-desc reveal reveal-delay-2">
-        Du choix de ton objectif à la récupération : voici comment tirer le meilleur du site.
+        Du choix de ton programme à la récupération.
       </p>
     </div>
 
@@ -1104,7 +1120,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
         <div class="step-n">01</div>
         <div class="step-t">CHOISIS TON PROGRAMME</div>
         <p class="temo-quote" style="font-style:normal">
-          Sélectionne un programme selon ton objectif et ton niveau. Chaque plan est découpé semaine par semaine : tu sais toujours quoi faire, sans improviser. Pense à demander l'avis d'un médecin avant de reprendre le sport.
+          Choisis un programme adapté à ton objectif et avance séance après séance grâce à un plan structuré.
         </p>
         <a href="#programmes" class="btn-primary" style="display:inline-block">Voir les programmes</a>
       </div>
@@ -1112,22 +1128,22 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
       <div class="temo-card reveal reveal-delay-1">
         <div class="step-n">02</div>
         <div class="step-t">MANGE EN COHÉRENCE</div>
-        <p class="temo-quote" style="font-style:normal">Associe ton plan à des recettes chiffrées et à des menus de la semaine adaptés à ton objectif.</p>
+        <p class="temo-quote" style="font-style:normal">Complète tes séances avec des recettes et des menus adaptés à ton objectif.</p>
         <a href="plans-alimentaires.html" class="step-link">Voir les plans alimentaires →</a>
       </div>
 
       <div class="temo-card reveal reveal-delay-2">
         <div class="step-n">03</div>
-        <div class="step-t">COMPRENDS TON CORPS</div>
-        <p class="temo-quote" style="font-style:normal">Calcule tes besoins estimés et découvre comment fonctionnent les muscles pour mieux t'entraîner.</p>
+        <div class="step-t">AJUSTE TON ALIMENTATION</div>
+        <p class="temo-quote" style="font-style:normal">Estime tes besoins et découvre les bases de la nutrition sportive.</p>
         <a href="conseils-nutrition.html#calcul" class="step-link">Calculer mes besoins →</a>
       </div>
 
       <div class="temo-card reveal reveal-delay-1">
         <div class="step-n">04</div>
         <div class="step-t">RÉCUPÈRE ET DURE</div>
-        <p class="temo-quote" style="font-style:normal">Mobilité, séances courtes et bonnes habitudes : la régularité fait plus que l'intensité.</p>
-        <a href="Mobilite.html" class="step-link">Voir la mobilité →</a>
+        <p class="temo-quote" style="font-style:normal">Ajoute mobilité et récupération pour garder une pratique régulière.</p>
+        <a href="Mobilite.html" class="step-link">Découvrir la mobilité →</a>
       </div>
 
     </div>
@@ -1140,19 +1156,14 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
     </h2>
     <a href="#programmes" class="btn-white reveal reveal-delay-2">Choisir mon programme</a>
   </div>
+  </main>
 
   <!-- ===== FOOTER ===== -->
   <footer>
     <div class="footer-top">
       <div class="footer-brand">
         <div class="footer-logo">ESPRIT<span>.</span>SPORTIF</div>
-        <p class="footer-tagline">Forge ton corps, libère ton potentiel. Des programmes conçus pour des résultats réels.</p>
-        <div class="footer-socials">
-          <a href="#" class="social-btn" aria-label="Instagram">📸</a>
-          <a href="#" class="social-btn" aria-label="YouTube">▶</a>
-          <a href="#" class="social-btn" aria-label="TikTok">♪</a>
-          <a href="#" class="social-btn" aria-label="Twitter">✕</a>
-        </div>
+        <p class="footer-tagline">Entraînement, nutrition et récupération pour accompagner ta progression.</p>
       </div>
 
       <div>
@@ -1188,7 +1199,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
     </div>
 
     <div class="footer-bottom">
-    <p class="footer-copy" style="flex-basis:100%">Contenu informatif : demande l'avis d'un médecin avant de commencer ou de reprendre une activité physique.</p>
+    <p class="footer-copy" style="flex-basis:100%">Ces contenus ne remplacent pas un avis médical. Demande conseil avant une reprise sportive.</p>
       <p class="footer-copy">© 2026 Esprit Sportif. Tous droits réservés.</p>
       <ul class="footer-bottom-links">
         <li><a href="cgu.html">CGU</a></li>
@@ -1230,5 +1241,6 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
     }, { threshold: 0.12 });
     reveals.forEach(el => observer.observe(el));
   </script>
+  <script src="site.js"></script>
 </body>
 </html>

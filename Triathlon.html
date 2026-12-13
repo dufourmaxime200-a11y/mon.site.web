@@ -373,6 +373,7 @@
     .disc-item {
       background: var(--blanc);
       padding: 44px 36px;
+      scroll-margin-top: 100px;
       transition: background 0.3s;
     }
     .disc-item:hover { background: var(--blanc-off); }
@@ -809,6 +810,7 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
   .reveal{opacity:1;transform:none}
 }
   </style>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -828,7 +830,17 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
           <a href="Mobilite.html">Mobilité</a>
         </div>
       </li>
-      <li><a href="index.html#methode">Méthode</a></li>
+      <li class="nav-drop">
+        <a href="#">Bien-être &amp; récupération ▾</a>
+        <div class="nav-drop-menu">
+          <a href="sommeil.html">Sommeil</a>
+          <a href="recuperation-musculaire.html">Récupération musculaire</a>
+          <a href="preparation-mentale.html">Préparation mentale</a>
+          <a href="gestion-du-stress.html">Gestion du stress</a>
+          <a href="prevention-surentrainement.html">Prévention du surentraînement</a>
+          <a href="relaxation.html">Relaxation</a>
+        </div>
+      </li>
       <li class="nav-drop">
         <a href="#">Nutrition ▾</a>
         <div class="nav-drop-menu">
@@ -924,13 +936,13 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
     </div>
 
     <div class="disc-grid">
-      <div class="disc-item reveal">
+      <div class="disc-item reveal" id="natation">
         <div class="disc-mark">01</div>
         <span class="disc-icon">🏊</span>
         <div class="disc-title">NATATION</div>
         <div class="disc-desc">Travail de la technique de nage, du placement en eau libre et de la gestion du souffle pour économiser ton énergie avant même de poser le pied à terre.</div>
       </div>
-      <div class="disc-item reveal reveal-delay-1">
+      <div class="disc-item reveal reveal-delay-1" id="velo">
         <div class="disc-mark">02</div>
         <span class="disc-icon">🚴</span>
         <div class="disc-title">VÉLO</div>
@@ -1366,5 +1378,6 @@ nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#
       });
     });
   </script>
+  <script src="site.js"></script>
 </body>
 </html>

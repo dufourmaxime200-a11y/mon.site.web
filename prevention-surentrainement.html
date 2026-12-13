@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prévention du surentraînement — Esprit Sportif</title>
+<meta name="description" content="Prévention du surentraînement : signaux d'alerte, bilan de fatigue, calculateur de charge hebdomadaire et semaine de décharge.">
+<meta property="og:title" content="Prévention du surentraînement — Esprit Sportif">
+<meta property="og:description" content="Signaux d'alerte, calculateur de charge et conseils pour progresser sans te cramer.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚠️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--rouge:#e63946;--rouge-dark:#b02532;--noir:#0a0a0a;--gris-fonce:#141414;--gris-clair:#888;--blanc:#fff;--blanc-off:#f5f5f5;--font-title:'Bebas Neue',sans-serif;--font-body:'DM Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--blanc);color:var(--noir);overflow-x:hidden}
+.accent{color:var(--rouge)}.stroke{-webkit-text-stroke:2px rgba(255,255,255,.5);color:transparent}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:24px 64px;transition:background .4s,padding .4s}
+nav.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:16px 64px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nav-logo{font-family:var(--font-title);font-size:28px;letter-spacing:2px;color:var(--noir);text-decoration:none}
+.nav-logo span{color:var(--rouge)}
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:var(--noir);text-decoration:none;letter-spacing:.5px;position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:1.5px;background:var(--rouge);transition:width .3s}
+.nav-links a:hover{color:var(--rouge)}.nav-links a:hover::after{width:100%}
+.nav-drop{position:relative}.nav-drop>a::after{display:none}
+.nav-drop-menu{display:none;position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);background:var(--blanc);border:1px solid rgba(0,0,0,.07);border-radius:10px;min-width:180px;box-shadow:0 12px 40px rgba(0,0,0,.1);overflow:hidden}
+.nav-drop-menu a{display:block;padding:11px 18px;font-size:13.5px;color:var(--noir)}
+.nav-drop-menu a::after{display:none}
+.nav-drop-menu a:hover{background:var(--blanc-off)}
+.nav-drop:hover .nav-drop-menu{display:block}
+.nav-cta{background:var(--rouge);color:var(--blanc)!important;padding:10px 22px;border-radius:6px}
+.nav-cta:hover{background:var(--rouge-dark)}.nav-cta::after{display:none!important}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--gris-fonce)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:heroZoom 1.4s ease both}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,.92) 0%,rgba(10,10,10,.6) 50%,rgba(10,10,10,.25) 100%)}
+.hero-content{position:relative;z-index:2;padding:0 64px 100px;max-width:760px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--rouge);margin-bottom:24px;opacity:0;animation:fadeUp .7s .3s forwards}
+.hero-tag::before{content:'';width:28px;height:2px;background:var(--rouge)}
+.hero-title{font-family:var(--font-title);font-size:clamp(76px,10vw,140px);line-height:.88;letter-spacing:2px;color:var(--blanc);margin-bottom:32px;opacity:0;animation:fadeUp .9s .45s forwards}
+.hero-sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.7;max-width:450px;margin-bottom:44px;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-actions{display:flex;align-items:center;gap:20px;opacity:0;animation:fadeUp .8s .75s forwards}
+.btn-primary{background:var(--rouge);color:var(--blanc);padding:15px 32px;border-radius:6px;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 4px 20px rgba(230,57,70,.4);transition:background .2s,transform .2s}
+.btn-primary:hover{background:var(--rouge-dark);transform:translateY(-2px)}
+.btn-ghost-white{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;transition:gap .25s}
+.btn-ghost-white:hover{gap:14px}
+.arrow{width:36px;height:36px;border:1.5px solid rgba(255,255,255,.4);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero-stats{display:flex;gap:40px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);opacity:0;animation:fadeUp .8s .9s forwards}
+.stat-num{font-family:var(--font-title);font-size:40px;color:var(--blanc);line-height:1}
+.stat-num span{color:var(--rouge)}
+.stat-label{font-size:12px;font-weight:500;color:rgba(255,255,255,.4);margin-top:4px}
+
+/* TICKER */
+.ticker{background:var(--rouge);padding:14px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:ticker 24s linear infinite}
+.ticker-item{font-family:var(--font-title);font-size:20px;letter-spacing:3px;color:var(--blanc);padding:0 48px}
+.ticker-dot{color:rgba(255,255,255,.4)}
+
+/* SECTIONS */
+section{padding:110px 64px}
+.section-tag{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--rouge);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.section-tag::before{content:'';width:22px;height:2px;background:var(--rouge)}
+.section-title{font-family:var(--font-title);font-size:clamp(42px,5vw,68px);line-height:.95;letter-spacing:.5px;margin-bottom:16px}
+.section-desc{font-size:16px;font-weight:300;color:var(--gris-clair);max-width:480px;line-height:1.7}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:24px}
+
+/* POURQUOI */
+.obj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.obj-card{border:1.5px solid rgba(0,0,0,.08);border-radius:14px;padding:34px 28px;position:relative;overflow:hidden;color:inherit;display:block;transition:border-color .3s,transform .3s,box-shadow .3s}
+.obj-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--rouge);transform:scaleX(0);transition:transform .3s}
+.obj-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.1);border-color:transparent}
+.obj-card:hover::before{transform:scaleX(1)}
+.obj-icon{font-size:30px;display:block;margin-bottom:14px}
+.obj-title{font-family:var(--font-title);font-size:30px;margin-bottom:10px}
+.obj-text{font-size:14px;font-weight:300;color:var(--gris-clair);line-height:1.7;margin-bottom:18px}
+.obj-key{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rouge)}
+
+/* LEVIERS */
+#leviers{background:var(--blanc-off)}
+.lev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lev{background:var(--blanc);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:28px 22px;transition:transform .3s,box-shadow .3s}
+.lev:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.lev-icon{font-size:28px;display:block;margin-bottom:12px}
+.lev-title{font-family:var(--font-title);font-size:26px;margin-bottom:8px}
+.lev-text{font-size:13.5px;font-weight:300;color:var(--gris-clair);line-height:1.7}
+.lev-tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rouge)}
+
+/* BILAN */
+#bilan{background:var(--gris-fonce)}
+.bilan-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+.sig-list{display:grid;gap:10px}
+.sig{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:16px 20px;cursor:pointer;color:rgba(255,255,255,.8);font-size:14px;line-height:1.5;transition:border-color .25s,background .25s}
+.sig:hover{border-color:rgba(230,57,70,.45)}
+.sig input{width:20px;height:20px;accent-color:var(--rouge);flex-shrink:0}
+.sig:has(input:checked){background:rgba(230,57,70,.1);border-color:var(--rouge)}
+.res-card{background:var(--noir);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:36px;position:sticky;top:96px}
+.res-label{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:8px}
+.res-level{font-family:var(--font-title);font-size:48px;line-height:1;color:#fff;margin-bottom:18px}
+.meter{display:flex;gap:6px;margin-bottom:22px}
+.meter i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.1);transition:background .4s}
+.meter i.on{background:var(--rouge)}
+.res-text{font-size:14px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:18px}
+.res-actions{list-style:none}
+.res-actions li{padding:10px 0;border-top:1px solid rgba(255,255,255,.08);font-size:13.5px;color:rgba(255,255,255,.75);display:flex;gap:10px}
+.res-actions li::before{content:'✓';color:var(--rouge);font-weight:700}
+.res-count{font-size:12px;color:rgba(255,255,255,.35);margin-top:16px}
+
+/* CHARGE */
+#charge{background:var(--blanc-off)}
+.ch-table{display:grid;gap:8px}
+.ch-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:12px;align-items:center;background:var(--blanc);border:1px solid rgba(0,0,0,.06);border-radius:10px;padding:12px 16px}
+.ch-row.ch-head{background:none;border:0;padding:0 16px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gris-clair)}
+.ch-day{font-weight:700;font-size:13px}
+.ch-row input,.ch-prev input{width:100%;border:1.5px solid rgba(0,0,0,.12);border-radius:6px;padding:9px 10px;font-family:var(--font-body);font-size:14px;background:#fff;color:var(--noir)}
+.ch-row input:focus-visible,.ch-prev input:focus-visible{outline:2px solid var(--rouge);outline-offset:2px}
+.ch-prev{display:grid;grid-template-columns:1fr 160px;gap:12px;align-items:center;margin-top:16px;padding:16px;background:var(--blanc);border:1px dashed rgba(0,0,0,.18);border-radius:10px;font-size:13.5px;line-height:1.5}
+.ch-note{margin-top:14px;font-size:12.5px;font-weight:300;color:var(--gris-clair);line-height:1.7}
+
+/* JOUR J */
+.timeline{list-style:none;position:relative;max-width:900px}
+.timeline::before{content:'';position:absolute;left:47px;top:10px;bottom:10px;width:2px;background:rgba(0,0,0,.1)}
+.timeline li{display:flex;gap:24px;padding:18px 0;position:relative}
+.tl-time{font-family:var(--font-title);font-size:22px;min-width:96px;color:var(--rouge);padding-top:6px;background:var(--blanc);position:relative;z-index:1;text-align:left}
+.tl-body{background:var(--blanc-off);border:1px solid rgba(0,0,0,.05);border-radius:12px;padding:20px 24px;flex:1;transition:transform .3s,box-shadow .3s}
+.tl-body:hover{transform:translateX(4px);box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.tl-title{font-family:var(--font-title);font-size:24px;margin-bottom:6px}
+.tl-text{font-size:13.5px;font-weight:300;color:#666;line-height:1.7}
+
+/* CONSEILS */
+#conseils{background:var(--gris-fonce)}
+#conseils .section-title{color:var(--blanc)}#conseils .section-desc{color:rgba(255,255,255,.4)}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.tab-btn{background:transparent;border:1.5px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);padding:10px 22px;border-radius:6px;font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.tab-btn:hover,.tab-btn.active{background:var(--rouge);border-color:var(--rouge);color:var(--blanc)}
+.seance-label{font-family:var(--font-title);font-size:22px;letter-spacing:1px;color:var(--rouge);margin-bottom:6px}
+.seance-info{font-size:14px;font-weight:300;color:rgba(255,255,255,.45);margin-bottom:24px;max-width:640px;line-height:1.7}
+.exo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.exo{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:24px 22px;transition:border-color .3s}
+.exo:hover{border-color:rgba(230,57,70,.45)}
+.exo-num{font-family:var(--font-title);font-size:34px;color:var(--rouge);line-height:1;margin-bottom:10px}
+.exo-name{font-family:var(--font-title);font-size:22px;color:var(--blanc);margin-bottom:8px;line-height:1.1}
+.exo-detail{font-size:13px;font-weight:300;color:rgba(255,255,255,.5);line-height:1.6}
+.exo-time{margin-top:14px;font-size:12px;font-weight:600;color:var(--blanc)}
+
+/* ROUTINE + BESOINS */
+.hab-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.hab-card{background:var(--blanc-off);border-radius:14px;padding:40px;border:1px solid rgba(0,0,0,.05)}
+.hab-card.dark{background:var(--noir);color:var(--blanc)}
+.hab-title{font-family:var(--font-title);font-size:32px;margin-bottom:8px}
+.hab-sub{font-size:14px;font-weight:300;color:var(--gris-clair);line-height:1.7;margin-bottom:24px}
+.hab-card.dark .hab-sub{color:rgba(255,255,255,.5)}
+.hab-list{list-style:none}
+.hab-list li{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:14px;line-height:1.55}
+.hab-list b{font-family:var(--font-title);font-size:20px;color:var(--rouge);font-weight:400;min-width:96px}
+.check{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--rouge);flex-shrink:0}
+.progress{margin-top:24px}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:8px}
+.progress-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.progress-bar i{display:block;height:100%;width:0;background:var(--rouge);transition:width .4s}
+
+.go{margin-top:16px;background:transparent;border:1.5px solid rgba(255,255,255,.25);color:var(--blanc);border-radius:6px;padding:8px 16px;font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.go:hover,.go.run{background:var(--rouge);border-color:var(--rouge)}
+.go.done{background:#fff;color:var(--rouge);border-color:#fff}
+.go:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+.exo-time{display:block}
+.zone-tip{margin-top:28px;background:rgba(230,57,70,.08);border:1px solid rgba(230,57,70,.3);border-radius:12px;padding:18px 22px;font-size:13.5px;font-weight:300;color:rgba(255,255,255,.7);line-height:1.7;max-width:760px}
+
+/* ALERTE */
+#consulter{background:var(--blanc-off)}
+.alert-box{border-left:4px solid var(--rouge);background:var(--blanc);border-radius:0 14px 14px 0;padding:34px 36px;max-width:900px}
+.alert-box h3{font-family:var(--font-title);font-size:30px;margin-bottom:12px}
+.alert-box p,.alert-box li{font-size:14.5px;font-weight:300;line-height:1.75;color:#444}
+.alert-box ul{margin:12px 0 0 20px}
+.note{margin-top:28px;font-size:13px;font-weight:300;color:var(--gris-clair);line-height:1.7;max-width:760px}
+
+/* CTA + FOOTER */
+.cta-strip{background:var(--rouge);padding:80px 64px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-strip::before{content:'REPOS';font-family:var(--font-title);font-size:300px;color:rgba(255,255,255,.05);position:absolute;right:-20px;top:50%;transform:translateY(-50%);line-height:1;pointer-events:none}
+.cta-title{font-family:var(--font-title);font-size:clamp(40px,5vw,72px);color:var(--blanc);line-height:.95}
+.btn-white{background:var(--blanc);color:var(--rouge);padding:16px 36px;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;position:relative;transition:transform .2s}
+.btn-white:hover{transform:translateY(-2px)}
+footer{background:var(--noir);color:var(--blanc);padding:80px 64px 40px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:64px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-logo{font-family:var(--font-title);font-size:32px;letter-spacing:2px;margin-bottom:16px}
+.footer-logo span{color:var(--rouge)}
+.footer-tagline{font-size:14px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:28px;max-width:260px}
+.footer-socials{display:flex;gap:12px}
+.social-btn{width:38px;height:38px;border:1px solid rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:rgba(255,255,255,.5);text-decoration:none;transition:.2s}
+.social-btn:hover{background:var(--rouge);border-color:var(--rouge);color:var(--blanc)}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px}
+.footer-links{list-style:none}.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:14px;font-weight:300;color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--blanc)}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy,.footer-bottom a{font-size:13px;color:rgba(255,255,255,.25);text-decoration:none}
+.footer-bottom ul{display:flex;gap:24px;list-style:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes heroZoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* MENU : burger mobile, page active, accessibilité */
+.nav-burger{display:none;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--noir)}
+.nav-drop.open .nav-drop-menu{display:block}
+.nav-drop-menu a.active{color:var(--rouge)!important;font-weight:700}
+.nav-links a:focus-visible,.nav-burger:focus-visible,.btn-primary:focus-visible,.btn-white:focus-visible,.tab-btn:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-logo,
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-burger,
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#fff}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}}
+
+/* MOBILE */
+@media(max-width:1024px){
+nav,nav.scrolled{padding:16px 28px}
+section{padding:72px 28px}.hero-content{padding:0 28px 80px}
+.obj-grid,.exo-grid{grid-template-columns:1fr 1fr}.phase-grid{grid-template-columns:1fr}.bilan-wrap,.hab-wrap{grid-template-columns:1fr}.ch-row{grid-template-columns:90px 1fr 1fr}.res-card{position:static}
+.cta-strip{padding:60px 28px}footer{padding:60px 28px 32px}.footer-top{grid-template-columns:1fr 1fr;gap:36px}
+.nav-burger{display:block}
+nav.menu-open{background:#fff}
+nav.menu-open .nav-logo,nav.menu-open .nav-burger{color:var(--noir)}
+.nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 28px 24px;box-shadow:0 14px 30px rgba(0,0,0,.1)}
+nav.menu-open .nav-links{display:flex!important}
+.nav-links>li>a{display:block;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
+.nav-links>li>a.nav-cta{padding:14px;border-bottom:0;margin-top:14px;text-align:center}
+.nav-drop-menu{position:static;transform:none;box-shadow:none;border:0;min-width:0}}
+@media(max-width:640px){
+.obj-grid,.exo-grid,.footer-top{grid-template-columns:1fr}.hero-stats{gap:20px;flex-wrap:wrap}.hab-card{padding:28px 22px}.alert-box{padding:26px 22px}}
+</style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="navbar" class="on-dark">
+  <a href="index.html" class="nav-logo">ESPRIT<span>.</span>SPORTIF</a>
+  <button class="nav-burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <a href="#">Programmes ▾</a>
+      <div class="nav-drop-menu">
+        <a href="Musculation.html">Musculation</a>
+        <a href="Triathlon.html">Triathlon</a>
+        <a href="Running.html">Running</a>
+        <a href="Rester%20en%20forme.html">Rester en forme</a>
+        <a href="Anatomie.html">Anatomie</a>
+        <a href="Mobilite.html">Mobilité</a>
+      </div>
+    </li>
+    <li class="nav-drop">
+      <a href="#">Bien-être &amp; récupération ▾</a>
+      <div class="nav-drop-menu">
+        <a href="sommeil.html">Sommeil</a>
+        <a href="recuperation-musculaire.html">Récupération musculaire</a>
+        <a href="preparation-mentale.html">Préparation mentale</a>
+        <a href="gestion-du-stress.html">Gestion du stress</a>
+        <a href="prevention-surentrainement.html" class="active">Prévention du surentraînement</a>
+        <a href="relaxation.html">Relaxation</a>
+      </div>
+    </li>
+    <li class="nav-drop">
+      <a href="#">Nutrition ▾</a>
+      <div class="nav-drop-menu">
+        <a href="recettes.html">Recettes</a>
+        <a href="plans-alimentaires.html">Plans alimentaires</a>
+        <a href="conseils-nutrition.html">Conseils Nutrition</a>
+      </div>
+    </li>
+    <li><a href="#bilan" class="nav-cta">Commencer</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1800&q=85" alt="Sportif qui reprend son souffle après l'effort">
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">Prévention & Progression</span>
+    <h1 class="hero-title"><span class="stroke">ÉCOUTE</span><br>TON <span class="accent">CORPS</span></h1>
+    <p class="hero-sub">Progresser, c'est s'entraîner, mais aussi savoir quand lever le pied. Repère les signaux d'alerte, mesure ta charge et planifie tes semaines de récupération pour durer.</p>
+    <div class="hero-actions">
+      <a href="#bilan" class="btn-primary">Faire mon check-up</a>
+      <a href="#charge" class="btn-ghost-white">Calculer ma charge <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">3<span> + 1</span></div><div class="stat-label">Semaines de charge + décharge</div></div>
+      <div><div class="stat-num">10<span> %</span></div><div class="stat-label">Hausse de charge max. repère</div></div>
+      <div><div class="stat-num">1<span>-2 jours</span></div><div class="stat-label">De repos par semaine</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item">CHARGE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">FATIGUE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">SOMMEIL</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">SEMAINE DE DÉCHARGE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">SIGNAUX D'ALERTE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">PROGRESSION</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">CHARGE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">FATIGUE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">SOMMEIL</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">SEMAINE DE DÉCHARGE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">SIGNAUX D'ALERTE</span><span class="ticker-dot">✦</span>
+    <span class="ticker-item">PROGRESSION</span><span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<section id="pourquoi">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Comprendre</div>
+      <h2 class="section-title reveal d1">TROP, C'EST <span class="accent">QUAND ?</span></h2>
+    </div>
+    <p class="section-desc reveal d2">La fatigue fait partie de l'entraînement. Le problème arrive quand elle s'accumule sans que le corps ait le temps de récupérer.</p>
+  </div>
+  <div class="obj-grid">
+    <div class="obj-card reveal"><span class="obj-icon">😅</span><div class="obj-title">FATIGUE NORMALE</div><p class="obj-text">Jambes lourdes après une grosse séance. Quelques heures ou une nuit de sommeil suffisent à récupérer.</p><div class="obj-key">Sans danger</div></div>
+    <div class="obj-card reveal d1"><span class="obj-icon">📉</span><div class="obj-title">SURMENAGE</div><p class="obj-text">Une charge trop forte pendant quelques semaines : performances en baisse, mais quelques jours à semaines de repos réparent.</p><div class="obj-key">Réversible</div></div>
+    <div class="obj-card reveal d2"><span class="obj-icon">🛑</span><div class="obj-title">SURENTRAÎNEMENT</div><p class="obj-text">Un déséquilibre prolongé entre charge et récupération. Il demande souvent plusieurs semaines à plusieurs mois.</p><div class="obj-key">À prévenir</div></div>
+    <div class="obj-card reveal d3"><span class="obj-icon">🧩</span><div class="obj-title">LES CAUSES</div><p class="obj-text">Hausse trop rapide de la charge, manque de sommeil, alimentation insuffisante, stress de la vie quotidienne.</p><div class="obj-key">Tout s'additionne</div></div>
+  </div>
+</section>
+
+<section id="bilan">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Check-up</div>
+      <h2 class="section-title reveal d1" style="color:#fff">QUELS SIGNAUX <span class="accent">TU REÇOIS ?</span></h2>
+    </div>
+    <p class="section-desc reveal d2" style="color:rgba(255,255,255,.4)">Coche ce qui correspond à ces deux dernières semaines. Ce n'est pas un diagnostic, juste un repère.</p>
+  </div>
+  <div class="bilan-wrap">
+    <div class="sig-list reveal" id="sigs"></div>
+    <div class="res-card reveal d1" aria-live="polite">
+      <div class="res-label">Ton niveau d'alerte</div>
+      <div class="res-level" id="lvl">TOUT VA BIEN</div>
+      <div class="meter" id="meter"><i></i><i></i><i></i><i></i></div>
+      <p class="res-text" id="lvl-text"></p>
+      <ul class="res-actions" id="lvl-actions"></ul>
+      <div class="res-count" id="lvl-count"></div>
+    </div>
+  </div>
+</section>
+
+<section id="charge">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Outil</div>
+      <h2 class="section-title reveal d1">MESURE TA <span class="accent">CHARGE</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Pour chaque jour, indique la durée de la séance et ton effort ressenti de 1 (très facile) à 10 (maximal). Laisse 0 un jour de repos.</p>
+  </div>
+  <div class="bilan-wrap">
+    <div class="reveal">
+      <div class="ch-table" id="ch-table"></div>
+      <div class="ch-prev">
+        <label for="prev">Charge de la semaine précédente (même calcul, facultatif)</label>
+        <input type="number" id="prev" min="0" step="10" placeholder="ex. 1800" inputmode="numeric">
+      </div>
+      <p class="ch-note">Charge d'une séance = durée en minutes × effort ressenti. Exemple : 60 min à 6/10 = 360. La somme de la semaine donne ta charge, utile pour la comparer d'une semaine à l'autre.</p>
+    </div>
+    <div class="res-card reveal d1" aria-live="polite">
+      <div class="res-label">Charge de la semaine</div>
+      <div class="res-level" id="ch-total">0</div>
+      <div class="meter" id="ch-meter"><i></i><i></i><i></i><i></i></div>
+      <p class="res-text" id="ch-text"></p>
+      <ul class="res-actions" id="ch-actions"></ul>
+      <div class="res-count" id="ch-count"></div>
+    </div>
+  </div>
+</section>
+
+<section id="prevenir" style="background:var(--gris-fonce)">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Prévenir</div>
+      <h2 class="section-title reveal d1" style="color:#fff">LES <span class="accent">BONS RÉFLEXES</span></h2>
+    </div>
+    <p class="section-desc reveal d2" id="tip-desc" style="color:rgba(255,255,255,.4)"></p>
+  </div>
+  <div class="tabs reveal" id="tip-tabs">
+    <button class="tab-btn active" data-t="plan">Planifier</button>
+    <button class="tab-btn" data-t="recup">Récupérer</button>
+    <button class="tab-btn" data-t="vie">Manger & dormir</button>
+    <button class="tab-btn" data-t="fatigue">Si tu es déjà fatigué</button>
+  </div>
+  <div class="seance-label" id="tip-label"></div>
+  <p class="seance-info" id="tip-info"></p>
+  <div class="exo-grid" id="tip-grid"></div>
+  <p class="zone-tip">Ce sont des repères généraux, à adapter à ton niveau, ton âge et ton sport. Si tu as un doute, demande conseil à un coach ou à un médecin du sport.</p>
+</section>
+
+<section id="cycle">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Planification</div>
+      <h2 class="section-title reveal d1">UN CYCLE DE <span class="accent">4 SEMAINES</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Une façon classique d'alterner charge et récupération. À toi de l'ajuster : certains préfèrent 2 + 1.</p>
+  </div>
+  <ul class="timeline">
+    <li class="reveal"><span class="tl-time">Semaine 1</span><div class="tl-body"><div class="tl-title">REPRISE EN DOUCEUR</div><p class="tl-text">Charge de référence, séances maîtrisées. Tu te sens bien, tu apprends à doser.</p></div></li>
+    <li class="reveal"><span class="tl-time">Semaine 2</span><div class="tl-body"><div class="tl-title">PETITE HAUSSE</div><p class="tl-text">Augmente de 5 à 10 % environ, en jouant sur une seule variable à la fois (durée, intensité ou fréquence).</p></div></li>
+    <li class="reveal"><span class="tl-time">Semaine 3</span><div class="tl-body"><div class="tl-title">SEMAINE LA PLUS DURE</div><p class="tl-text">C'est la semaine de charge maximale. Soigne ton sommeil, ton alimentation et tes pauses. Ne cumule pas avec une autre source de stress.</p></div></li>
+    <li class="reveal"><span class="tl-time">Semaine 4</span><div class="tl-body"><div class="tl-title">DÉCHARGE</div><p class="tl-text">Baisse le volume d'environ 30 à 40 %, garde quelques séances courtes et vives. Ton corps assimile et tu repars plus fort.</p></div></li>
+  </ul>
+</section>
+
+<section id="habitudes" style="background:var(--blanc-off)">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Au quotidien</div>
+      <h2 class="section-title reveal d1">MON <span class="accent">CHECK-UP</span> DU MATIN</h2>
+    </div>
+    <p class="section-desc reveal d2">Une minute au réveil pour décider : séance prévue, séance allégée, ou repos ?</p>
+  </div>
+  <div class="hab-wrap">
+    <div class="hab-card reveal">
+      <div class="hab-title">COMMENT DÉCIDER ?</div>
+      <p class="hab-sub">Un petit code couleur pour adapter ta séance du jour.</p>
+      <ul class="hab-list">
+        <li><b>0-1 case</b><span>Tu te sens bien : fais ta séance comme prévu.</span></li>
+        <li><b>2-3 cases</b><span>Allège : réduis la durée ou l'intensité d'un tiers, évite la séance dure.</span></li>
+        <li><b>4 cases ou +</b><span>Repos ou activité très douce (marche, mobilité). Surveille les jours suivants.</span></li>
+        <li><b>Plusieurs jours</b><span>Si ça persiste plus d'une semaine, prends une semaine de décharge et parle-en à un professionnel.</span></li>
+      </ul>
+    </div>
+    <div class="hab-card dark reveal d1">
+      <div class="hab-title">CE MATIN, J'AI…</div>
+      <p class="hab-sub">Coche ce qui est vrai ce matin. Tes cases sont gardées sur cet appareil.</p>
+      <div id="checks"></div>
+      <div class="progress">
+        <div class="progress-top"><span>Cases cochées</span><span id="pct">0 / 6</span></div>
+        <div class="progress-bar"><i id="bar"></i></div>
+      </div>
+      <p class="hab-sub" id="verdict" style="margin:18px 0 0;color:#fff;font-weight:500"></p>
+    </div>
+  </div>
+</section>
+
+<section id="consulter">
+  <div class="alert-box reveal">
+    <h3>QUAND CONSULTER ?</h3>
+    <p>Prends rendez-vous avec ton médecin, idéalement un médecin du sport, si :</p>
+    <ul>
+      <li>la fatigue dure plus de deux semaines malgré le repos ;</li>
+      <li>tes performances baissent nettement sans raison claire ;</li>
+      <li>tu perds du poids sans le vouloir, ou ton cycle menstruel devient irrégulier ou disparaît ;</li>
+      <li>tu enchaînes les blessures ou les infections ;</li>
+      <li>tu as des troubles de l'humeur, du sommeil ou une perte de plaisir à t'entraîner.</li>
+    </ul>
+    <p style="margin-top:14px"><strong>Arrête l'effort et appelle le 15 ou le 112</strong> en cas de douleur dans la poitrine, de malaise, de palpitations anormales ou d'essoufflement inhabituel.</p>
+  </div>
+  <p class="note reveal">Ces contenus sont informatifs et ne remplacent pas un avis médical. Les chiffres donnés (hausse de 10 %, décharge de 30 à 40 %) sont des repères courants à adapter à chacun.</p>
+</section>
+
+<div class="cta-strip">
+  <h2 class="cta-title reveal">RÉCUPÈRE POUR<br>PROGRESSER</h2>
+  <a href="#bilan" class="btn-white reveal d2">Faire mon check-up</a>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">ESPRIT<span>.</span>SPORTIF</div>
+      <p class="footer-tagline">Forge ton corps, libère ton potentiel. Des programmes conçus pour des résultats réels.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+        <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        <a href="#" class="social-btn" aria-label="TikTok">♪</a>
+        <a href="#" class="social-btn" aria-label="Twitter">✕</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Programmes</div>
+      <ul class="footer-links">
+        <li><a href="Musculation.html">Musculation</a></li>
+        <li><a href="Triathlon.html">Triathlon</a></li>
+        <li><a href="Running.html">Running</a></li>
+        <li><a href="Rester%20en%20forme.html">Rester en forme</a></li>
+        <li><a href="Anatomie.html">Anatomie</a></li>
+        <li><a href="Mobilite.html">Mobilité</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Nutrition</div>
+      <ul class="footer-links">
+        <li><a href="recettes.html">Recettes</a></li>
+        <li><a href="plans-alimentaires.html">Plans alimentaires</a></li>
+        <li><a href="conseils-nutrition.html">Conseils Nutrition</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Infos</div>
+      <ul class="footer-links">
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy" style="flex-basis:100%">Contenu informatif : demande l'avis d'un médecin avant de commencer ou de reprendre une activité physique.</p>
+    <p class="footer-copy">© 2026 Esprit Sportif. Tous droits réservés.</p>
+    <ul><li><a href="cgu.html">CGU</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="accessibilite.html">Accessibilité</a></li></ul>
+  </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+/* Menu : burger mobile + menus déroulants au clic */
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => {
+  const open = navbar.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('.nav-drop > a').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); a.parentElement.classList.toggle('open'); });
+});
+document.querySelectorAll('.nav-links a:not([href="#"])').forEach(a =>
+  a.addEventListener('click', () => navbar.classList.remove('menu-open'))
+);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ===== CHECK-UP : SIGNAUX D'ALERTE ===== */
+const sigs = ['Je suis fatigué en permanence, même après un jour de repos', 'Mes performances stagnent ou baissent depuis 2 semaines', 'J\'ai les jambes lourdes ou des courbatures qui durent', 'Mon cœur au repos bat plus vite que d\'habitude (+5 à 10 battements)', 'Je dors mal ou me réveille fatigué', 'Je suis irritable, anxieux ou démotivé', 'Je suis plus souvent enrhumé ou malade', 'J\'ai perdu l\'appétit ou du poids sans le vouloir', 'J\'ai des douleurs musculaires ou articulaires qui reviennent', 'Je n\'ai plus envie de m\'entraîner'];
+const levels = [
+  { name: 'TOUT VA BIEN', bars: 1, text: 'Peu de signaux d\'alerte : ton corps semble bien encaisser la charge. Continue à surveiller, c\'est un réflexe à garder.', acts: ['Garde ton sommeil et ton alimentation réguliers', 'Prévois ta prochaine semaine de décharge', 'Refais ce check-up chaque semaine'] },
+  { name: 'VIGILANCE', bars: 2, text: 'Quelques signaux apparaissent. Ce n\'est pas grave, mais c\'est le moment d\'être attentif et d\'éviter d\'en rajouter.', acts: ['Ne monte pas ta charge cette semaine', 'Ajoute une nuit de sommeil plus longue', 'Remplace une séance dure par une séance facile', 'Surveille ta fréquence cardiaque au repos'] },
+  { name: 'ALLÈGE TON PLAN', bars: 3, text: 'Plusieurs signaux s\'accumulent : il vaut mieux lever le pied maintenant que de forcer et de devoir arrêter plus longtemps.', acts: ['Prends une semaine de décharge (−30 à 40 %)', 'Évite les séances à haute intensité', 'Vérifie ton alimentation : assez de calories et de glucides ?', 'Si ça ne passe pas, parle-en à ton médecin'] },
+  { name: 'FAIS UNE PAUSE', bars: 4, text: 'Beaucoup de signaux sont présents. Ce bilan n\'est pas un diagnostic, mais il est préférable de t\'arrêter quelques jours et de consulter.', acts: ['Arrête les séances intenses pendant quelques jours', 'Prends rendez-vous avec ton médecin', 'Privilégie sommeil, repas complets et marche douce', 'Reprends progressivement, pas en repartant à ton niveau'] }
+];
+const sigBox = document.getElementById('sigs');
+sigBox.innerHTML = sigs.map((t, i) => `<label class="sig"><input type="checkbox" data-i="${i}"><span>${t}</span></label>`).join('');
+function bilan() {
+  const n = sigBox.querySelectorAll('input:checked').length;
+  const l = levels[n <= 2 ? 0 : n <= 4 ? 1 : n <= 6 ? 2 : 3];
+  document.getElementById('lvl').textContent = l.name;
+  document.getElementById('lvl-text').textContent = l.text;
+  document.getElementById('lvl-actions').innerHTML = l.acts.map(a => `<li>${a}</li>`).join('');
+  document.getElementById('lvl-count').textContent = n + ' signe' + (n > 1 ? 's' : '') + ' sur ' + sigs.length;
+  document.querySelectorAll('#meter i').forEach((b, i) => b.classList.toggle('on', i < l.bars));
+}
+sigBox.addEventListener('change', bilan);
+bilan();
+
+/* ===== CALCULATEUR DE CHARGE ===== */
+const days = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+const table = document.getElementById('ch-table');
+table.innerHTML = '<div class="ch-row ch-head"><span>Jour</span><span>Durée (min)</span><span>Effort (1-10)</span></div>' +
+  days.map((d, i) => `<div class="ch-row"><span class="ch-day">${d}</span><input type="number" min="0" max="600" step="5" value="0" inputmode="numeric" aria-label="${d} : durée en minutes" data-k="m${i}"><input type="number" min="1" max="10" step="1" value="5" inputmode="numeric" aria-label="${d} : effort de 1 à 10" data-k="r${i}"></div>`).join('');
+function clamp(v, a, b) { v = parseFloat(v); return isNaN(v) ? a : Math.min(b, Math.max(a, v)); }
+function charge() {
+  let total = 0, rest = 0, hard = 0;
+  days.forEach((_, i) => {
+    const m = clamp(table.querySelector(`[data-k=m${i}]`).value, 0, 600);
+    const r = clamp(table.querySelector(`[data-k=r${i}]`).value, 1, 10);
+    total += m * r; if (m === 0) rest++; if (m > 0 && r >= 8) hard++;
+  });
+  const prev = parseFloat(document.getElementById('prev').value);
+  let bars = 1, name = 'CHARGE OK', text = '', acts = [];
+  const hasPrev = !isNaN(prev) && prev > 0;
+  const varPct = hasPrev ? Math.round((total - prev) / prev * 100) : null;
+  if (total === 0) { name = 'SEMAINE VIDE'; text = 'Entre tes séances pour calculer ta charge de la semaine.'; }
+  else if (!hasPrev) { text = 'Entre la charge de la semaine passée pour la comparer. Une hausse de 10 % maximum d\'une semaine à l\'autre est un repère courant.'; acts = ['Garde ce total pour le comparer à la semaine prochaine']; }
+  else if (varPct <= -20) { name = 'SEMAINE ALLÉGÉE'; text = 'La charge a baissé de ' + Math.abs(varPct) + ' % : c\'est typique d\'une semaine de décharge. Profite-en pour récupérer.'; acts = ['Garde quelques séances courtes pour rester dans le rythme', 'Soigne sommeil et alimentation']; }
+  else if (varPct <= 10) { name = 'PROGRESSION OK'; text = 'La variation est de ' + (varPct > 0 ? '+' : '') + varPct + ' % : la progression est raisonnable et le corps a le temps de s\'adapter.'; acts = ['Garde ce rythme', 'Prévois une décharge toutes les 3 à 4 semaines']; }
+  else if (varPct <= 30) { name = 'HAUSSE RAPIDE'; bars = 3; text = 'La charge augmente de ' + varPct + ' %, au-dessus du repère de 10 %. Surveille ta récupération.'; acts = ['Évite de monter encore la semaine prochaine', 'Ajoute du repos ou du sommeil', 'Refais le check-up des signaux d\'alerte']; }
+  else { name = 'HAUSSE TROP FORTE'; bars = 4; text = 'La charge augmente de ' + varPct + ' %, ce qui est très rapide. Le risque de blessure ou de surmenage augmente.'; acts = ['Redescends la semaine prochaine', 'Garde au moins un jour de repos complet', 'Remplace une séance dure par une séance facile']; }
+  if (total > 0 && rest === 0) { acts.push('Aucun jour de repos : prévois-en au moins un'); if (bars < 3) bars = Math.max(bars, 2); }
+  if (hard >= 3) { acts.push(hard + ' séances très intenses (8/10 ou +) : espace-les de 48 h'); if (bars < 3) bars = Math.max(bars, 2); }
+  document.getElementById('ch-total').textContent = total.toLocaleString('fr-FR');
+  document.getElementById('ch-text').textContent = text;
+  document.getElementById('ch-actions').innerHTML = acts.map(a => `<li>${a}</li>`).join('');
+  document.getElementById('ch-count').textContent = name + (hasPrev && total > 0 ? ' · ' + (varPct > 0 ? '+' : '') + varPct + ' % vs semaine précédente' : '');
+  document.querySelectorAll('#ch-meter i').forEach((b, i) => b.classList.toggle('on', total > 0 && i < bars));
+}
+table.addEventListener('input', charge);
+document.getElementById('prev').addEventListener('input', charge);
+charge();
+
+/* ===== BONS RÉFLEXES ===== */
+const tips = {
+  plan: { label: 'Planifier : progresser sans te griller', desc: 'La meilleure prévention commence par un plan qui laisse de la place à la récupération.',
+    info: 'Le corps s\'adapte à l\'effort pendant les phases de repos, pas pendant la séance.',
+    items: [['Hausse progressive','Ne monte pas ta charge de plus de 10 % environ d\'une semaine à l\'autre.','Repère'],['Un seul levier','Augmente soit la durée, soit l\'intensité, soit la fréquence, mais pas tout à la fois.','À la fois'],['Alterner dur et facile','Après une séance difficile, prévois une séance facile ou un repos.','48 h'],['Semaine de décharge','Toutes les 3 à 4 semaines, baisse ton volume d\'environ un tiers.','1 sur 4'],['Jours de repos','Garde au moins un jour sans entraînement par semaine, deux si tu es fatigué.','1-2 / sem.'],['Garder une marge','Termine la plupart de tes séances en sentant que tu pouvais en faire un peu plus.','Pas à fond']] },
+  recup: { label: 'Récupérer : donner au corps le temps de réparer', desc: 'La récupération se travaille comme l\'entraînement, et elle compte autant.',
+    info: 'Quelques gestes simples qui s\'ajoutent à chaque séance.',
+    items: [['Retour au calme','Termine tes séances par 5 à 10 minutes à allure très douce.','5-10 min'],['Repos actif','Le lendemain d\'une grosse séance, marche, vélo tranquille ou natation douce.','20-30 min'],['Mobilité','Quelques mouvements doux ou étirements pour relâcher les zones tendues.','10 min'],['Chaleur ou froid','Douche chaude ou bain tiède pour se détendre. Le froid peut soulager mais n\'est pas indispensable.','Au besoin'],['Séances variées','Alterne les sports ou les types d\'effort pour ne pas surcharger toujours les mêmes tissus.','Cross-training'],['Écouter la douleur','Une douleur qui revient ou augmente pendant l\'effort n\'est pas normale : arrête et réévalue.','Signal']] },
+  vie: { label: 'Manger et dormir : les deux piliers', desc: 'Sans carburant ni sommeil, le meilleur plan d\'entraînement ne tient pas.',
+    info: 'Beaucoup de surmenages viennent d\'un manque d\'énergie ou de sommeil plutôt que d\'un excès d\'entraînement.',
+    items: [['Sommeil','Vise 7 à 9 heures par nuit, un peu plus lors des semaines de charge élevée.','7-9 h'],['Assez de calories','Mange suffisamment pour couvrir tes dépenses. Un déficit prolongé fatigue et expose aux blessures.','Énergie'],['Glucides autour de l\'effort','Un repas ou une collation avec des glucides avant et après les séances longues.','Avant / après'],['Protéines','Répartis-les sur la journée, dans chaque repas, pour aider à réparer les muscles.','Chaque repas'],['Hydratation','Bois régulièrement et davantage s\'il fait chaud. L\'urine claire est un bon repère.','Toute la journée'],['Gérer le stress','Le stress du travail ou des études s\'ajoute à ta charge : tiens-en compte pour adapter tes séances.','Charge totale']] },
+  fatigue: { label: 'Si tu es déjà fatigué', desc: 'Réagir tôt permet de revenir vite. Insister retarde la récupération.',
+    info: 'Ces étapes sont un repère, pas un traitement : en cas de doute, consulte.',
+    items: [['Stop aux séances dures','Arrête les séances intenses et privilégie les efforts très faciles.','Dès les 1ers signes'],['Décharge de 7 jours','Réduis ton volume de 40 à 50 % pendant une semaine, avec des séances faciles.','1 semaine'],['Sommeil prioritaire','Ajoute une heure de sommeil, si possible. Évite les écrans le soir.','+ 1 h'],['Manger plus','Vérifie que tu manges assez. Ajoute des glucides complets et des protéines.','Énergie'],['Reprendre doucement','Remonte la charge par paliers, avec des séances plus courtes avant de retrouver ton niveau.','Par paliers'],['Demander un avis','Si la fatigue dure plus de deux semaines, parle à ton médecin.','Au-delà de 2 sem.']] }
+};
+function showTip(k) {
+  const t = tips[k];
+  document.getElementById('tip-label').textContent = t.label;
+  document.getElementById('tip-desc').textContent = t.desc;
+  document.getElementById('tip-info').textContent = t.info;
+  document.getElementById('tip-grid').innerHTML = t.items.map((e, i) =>
+    `<div class="exo"><div class="exo-num">0${i + 1}</div><div class="exo-name">${e[0]}</div><div class="exo-detail">${e[1]}</div><div class="exo-time">${e[2]}</div></div>`).join('');
+  document.querySelectorAll('#tip-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.t === k));
+}
+document.getElementById('tip-tabs').addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) showTip(b.dataset.t); });
+showTip('plan');
+
+/* ===== CHECK-UP DU MATIN (cases gardées sur l'appareil, par jour) ===== */
+const habs = ['Mal dormi cette nuit', 'Jambes lourdes ou courbatures importantes', 'Fatigue inhabituelle', 'Cœur au repos plus rapide que d\'habitude', 'Moral bas ou irritabilité', 'Pas envie de m\'entraîner'];
+const storeKey = 'surentrainement-' + new Date().toISOString().slice(0, 10);
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch (e) {}
+const checks = document.getElementById('checks');
+checks.innerHTML = habs.map((h, i) => `<label class="check"><input type="checkbox"${saved.includes(i) ? ' checked' : ''}><span>${h}</span></label>`).join('');
+function update() {
+  const on = [...checks.querySelectorAll('input')].flatMap((c, i) => c.checked ? [i] : []);
+  const n = on.length;
+  document.getElementById('pct').textContent = n + ' / ' + habs.length;
+  document.getElementById('bar').style.width = (n / habs.length * 100) + '%';
+  document.getElementById('verdict').textContent = n <= 1 ? 'Feu vert : séance comme prévu.' : n <= 3 ? 'Feu orange : allège ta séance du jour.' : 'Feu rouge : repos ou marche douce aujourd\'hui.';
+  try { localStorage.setItem(storeKey, JSON.stringify(on)); } catch (e) {}
+}
+checks.addEventListener('change', update);
+update();
+</script>
+  <script src="site.js"></script>
+</body>
+</html>
