@@ -27,6 +27,37 @@
   display: block;
 }
 
+.nav-drop-menu {
+  top: 100% !important;
+}
+
+.footer-top {
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr !important;
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .footer-top {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-top {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (min-width: 1025px) {
+  .nav-drop:hover,
+  .nav-drop:focus-within {
+    z-index: 2;
+  }
+
+  .nav-drop.open:not(:hover):not(:focus-within) > .nav-drop-menu {
+    display: none !important;
+  }
+}
+
 :where(a, button, input, select, textarea):focus-visible {
   outline: 3px solid var(--rouge);
   outline-offset: 3px;

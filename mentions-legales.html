@@ -310,6 +310,17 @@ nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
       </ul>
     </div>
     <div>
+      <div class="footer-col-title">Bien-être &amp; récupération</div>
+      <ul class="footer-links">
+        <li><a href="sommeil.html">Sommeil</a></li>
+        <li><a href="recuperation-musculaire.html">Récupération musculaire</a></li>
+        <li><a href="preparation-mentale.html">Préparation mentale</a></li>
+        <li><a href="gestion-du-stress.html">Gestion du stress</a></li>
+        <li><a href="prevention-surentrainement.html">Prévention du surentraînement</a></li>
+        <li><a href="relaxation.html">Relaxation</a></li>
+      </ul>
+    </div>
+    <div>
       <div class="footer-col-title">Nutrition</div>
       <ul class="footer-links">
         <li><a href="recettes.html">Recettes</a></li>
@@ -343,9 +354,6 @@ const burger = document.getElementById('burger');
 burger.addEventListener('click', () => {
   const open = navbar.classList.toggle('menu-open');
   burger.setAttribute('aria-expanded', open);
-});
-document.querySelectorAll('.nav-drop > a').forEach(a => {
-  a.addEventListener('click', e => { e.preventDefault(); a.parentElement.classList.toggle('open'); });
 });
 document.querySelectorAll('.nav-links a:not([href="#"])').forEach(a =>
   a.addEventListener('click', () => navbar.classList.remove('menu-open'))

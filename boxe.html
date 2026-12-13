@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boxe — Esprit Sportif</title>
+<meta name="description" content="Boxe : bases techniques, minuteur de rounds, exercices de coups, de jeu de jambes et de cardio, semaine type.">
+<meta property="og:title" content="Boxe — Esprit Sportif">
+<meta property="og:description" content="Minuteur de rounds, coups de base et exercices de boxe pour progresser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🥊%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--rouge:#e63946;--rouge-dark:#b02532;--noir:#0a0a0a;--gris-fonce:#141414;--gris-clair:#888;--blanc:#fff;--blanc-off:#f5f5f5;--font-title:'Bebas Neue',sans-serif;--font-body:'DM Sans',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--blanc);color:var(--noir);overflow-x:hidden}
+.accent{color:var(--rouge)}.stroke{-webkit-text-stroke:2px rgba(255,255,255,.5);color:transparent}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:24px 64px;transition:background .4s,padding .4s}
+nav.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);padding:16px 64px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.nav-logo{font-family:var(--font-title);font-size:28px;letter-spacing:2px;color:var(--noir);text-decoration:none}
+.nav-logo span{color:var(--rouge)}
+.nav-links{display:flex;align-items:center;gap:40px;list-style:none}
+.nav-links a{font-size:14px;font-weight:500;color:var(--noir);text-decoration:none;letter-spacing:.5px;position:relative;transition:color .2s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:1.5px;background:var(--rouge);transition:width .3s}
+.nav-links a:hover{color:var(--rouge)}.nav-links a:hover::after{width:100%}
+.nav-drop{position:relative}.nav-drop>a::after{display:none}
+.nav-drop-menu{display:none;position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);background:var(--blanc);border:1px solid rgba(0,0,0,.07);border-radius:10px;min-width:180px;box-shadow:0 12px 40px rgba(0,0,0,.1);overflow:hidden}
+.nav-drop-menu a{display:block;padding:11px 18px;font-size:13.5px;color:var(--noir)}
+.nav-drop-menu a::after{display:none}
+.nav-drop-menu a:hover{background:var(--blanc-off)}
+.nav-drop:hover .nav-drop-menu{display:block}
+.nav-cta{background:var(--rouge);color:var(--blanc)!important;padding:10px 22px;border-radius:6px}
+.nav-cta:hover{background:var(--rouge-dark)}.nav-cta::after{display:none!important}
+
+/* HERO */
+.hero{min-height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:var(--gris-fonce)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 40%;animation:heroZoom 1.4s ease both}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(10,10,10,.92) 0%,rgba(10,10,10,.6) 50%,rgba(10,10,10,.25) 100%)}
+.hero-content{position:relative;z-index:2;padding:0 64px 100px;max-width:760px}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--rouge);margin-bottom:24px;opacity:0;animation:fadeUp .7s .3s forwards}
+.hero-tag::before{content:'';width:28px;height:2px;background:var(--rouge)}
+.hero-title{font-family:var(--font-title);font-size:clamp(76px,10vw,140px);line-height:.88;letter-spacing:2px;color:var(--blanc);margin-bottom:32px;opacity:0;animation:fadeUp .9s .45s forwards}
+.hero-sub{font-size:17px;font-weight:300;color:rgba(255,255,255,.65);line-height:1.7;max-width:450px;margin-bottom:44px;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-actions{display:flex;align-items:center;gap:20px;opacity:0;animation:fadeUp .8s .75s forwards}
+.btn-primary{background:var(--rouge);color:var(--blanc);padding:15px 32px;border-radius:6px;font-size:15px;font-weight:600;text-decoration:none;box-shadow:0 4px 20px rgba(230,57,70,.4);transition:background .2s,transform .2s}
+.btn-primary:hover{background:var(--rouge-dark);transform:translateY(-2px)}
+.btn-ghost-white{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;color:rgba(255,255,255,.8);text-decoration:none;transition:gap .25s}
+.btn-ghost-white:hover{gap:14px}
+.arrow{width:36px;height:36px;border:1.5px solid rgba(255,255,255,.4);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.hero-stats{display:flex;gap:40px;margin-top:64px;padding-top:40px;border-top:1px solid rgba(255,255,255,.1);opacity:0;animation:fadeUp .8s .9s forwards}
+.stat-num{font-family:var(--font-title);font-size:40px;color:var(--blanc);line-height:1}
+.stat-num span{color:var(--rouge)}
+.stat-label{font-size:12px;font-weight:500;color:rgba(255,255,255,.4);margin-top:4px}
+
+/* TICKER */
+.ticker{background:var(--rouge);padding:14px 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;animation:ticker 24s linear infinite}
+.ticker-item{font-family:var(--font-title);font-size:20px;letter-spacing:3px;color:var(--blanc);padding:0 48px}
+.ticker-dot{color:rgba(255,255,255,.4)}
+
+/* SECTIONS */
+section{padding:110px 64px}
+.section-tag{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--rouge);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.section-tag::before{content:'';width:22px;height:2px;background:var(--rouge)}
+.section-title{font-family:var(--font-title);font-size:clamp(42px,5vw,68px);line-height:.95;letter-spacing:.5px;margin-bottom:16px}
+.section-desc{font-size:16px;font-weight:300;color:var(--gris-clair);max-width:480px;line-height:1.7}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;flex-wrap:wrap;gap:24px}
+
+/* POURQUOI */
+.obj-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.obj-card{border:1.5px solid rgba(0,0,0,.08);border-radius:14px;padding:34px 28px;position:relative;overflow:hidden;color:inherit;display:block;transition:border-color .3s,transform .3s,box-shadow .3s}
+.obj-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--rouge);transform:scaleX(0);transition:transform .3s}
+.obj-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.1);border-color:transparent}
+.obj-card:hover::before{transform:scaleX(1)}
+.obj-icon{font-size:30px;display:block;margin-bottom:14px}
+.obj-title{font-family:var(--font-title);font-size:30px;margin-bottom:10px}
+.obj-text{font-size:14px;font-weight:300;color:var(--gris-clair);line-height:1.7;margin-bottom:18px}
+.obj-key{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rouge)}
+
+/* LEVIERS */
+#leviers{background:var(--blanc-off)}
+.lev-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lev{background:var(--blanc);border:1px solid rgba(0,0,0,.06);border-radius:12px;padding:28px 22px;transition:transform .3s,box-shadow .3s}
+.lev:hover{transform:translateY(-4px);box-shadow:0 14px 34px rgba(0,0,0,.08)}
+.lev-icon{font-size:28px;display:block;margin-bottom:12px}
+.lev-title{font-family:var(--font-title);font-size:26px;margin-bottom:8px}
+.lev-text{font-size:13.5px;font-weight:300;color:var(--gris-clair);line-height:1.7}
+.lev-tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--rouge)}
+
+
+/* CHRONO D'INTERVALLES */
+.orb.work{background:var(--rouge)}
+.orb.rest{background:#1c1c1c;border:2px solid rgba(255,255,255,.6);box-shadow:none}
+.orb.prep{background:#555;box-shadow:none}
+.orb.done{background:#fff;color:var(--rouge);box-shadow:none}
+.orb{font-size:48px}
+.sess-lbl{font-family:var(--font-title);font-size:22px;letter-spacing:2px;color:rgba(255,255,255,.55);text-align:center;min-height:30px}
+.tips{list-style:none;margin-top:6px}
+.tips li{padding:10px 0 10px 16px;border-left:2px solid rgba(230,57,70,.5);font-size:13.5px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:6px}
+/* SÉANCE GUIDÉE */
+#seance{background:var(--gris-fonce)}
+.sess-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.sess-stage{display:flex;flex-direction:column;align-items:center;gap:26px}
+.orb-zone{width:min(320px,80vw);aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px dashed rgba(255,255,255,.15)}
+.orb{width:48%;aspect-ratio:1;border-radius:50%;background:var(--rouge);box-shadow:0 0 60px rgba(230,57,70,.45);display:flex;align-items:center;justify-content:center;font-family:var(--font-title);font-size:34px;letter-spacing:2px;color:#fff}
+
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.55)}}
+.modes{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.go-big{background:var(--rouge);border:0;color:#fff;border-radius:6px;padding:14px 34px;font-family:var(--font-body);font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 4px 20px rgba(230,57,70,.4);transition:background .2s,transform .2s}
+.go-big:hover{background:var(--rouge-dark);transform:translateY(-2px)}
+.go-big:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.sess-panel h3{font-family:var(--font-title);font-size:34px;color:#fff;margin-bottom:6px}
+.sess-meta{font-size:13px;color:rgba(255,255,255,.4);margin-bottom:20px}
+.sess-cur{background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.4);border-radius:12px;padding:22px 24px;font-size:16px;font-weight:400;color:#fff;line-height:1.7;margin-bottom:18px;min-height:96px}
+.sess-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-bottom:22px}
+.sess-bar i{display:block;height:100%;width:0;background:var(--rouge);transition:width 1s linear}
+.sess-steps{list-style:none}
+.sess-steps li{padding:11px 0 11px 16px;border-left:2px solid rgba(255,255,255,.1);font-size:13.5px;color:rgba(255,255,255,.4);display:flex;justify-content:space-between;gap:12px;transition:color .3s,border-color .3s}
+.sess-steps li.now{color:#fff;border-left-color:var(--rouge)}
+.sess-steps li.past{color:rgba(255,255,255,.55);border-left-color:rgba(230,57,70,.5)}
+
+/* JOUR J */
+.timeline{list-style:none;position:relative;max-width:900px}
+.timeline::before{content:'';position:absolute;left:47px;top:10px;bottom:10px;width:2px;background:rgba(0,0,0,.1)}
+.timeline li{display:flex;gap:24px;padding:18px 0;position:relative}
+.tl-time{font-family:var(--font-title);font-size:22px;min-width:96px;color:var(--rouge);padding-top:6px;background:var(--blanc);position:relative;z-index:1;text-align:left}
+.tl-body{background:var(--blanc-off);border:1px solid rgba(0,0,0,.05);border-radius:12px;padding:20px 24px;flex:1;transition:transform .3s,box-shadow .3s}
+.tl-body:hover{transform:translateX(4px);box-shadow:0 10px 26px rgba(0,0,0,.06)}
+.tl-title{font-family:var(--font-title);font-size:24px;margin-bottom:6px}
+.tl-text{font-size:13.5px;font-weight:300;color:#666;line-height:1.7}
+
+/* CONSEILS */
+#conseils{background:var(--gris-fonce)}
+#conseils .section-title{color:var(--blanc)}#conseils .section-desc{color:rgba(255,255,255,.4)}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:36px}
+.tab-btn{background:transparent;border:1.5px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);padding:10px 22px;border-radius:6px;font-family:var(--font-body);font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.tab-btn:hover,.tab-btn.active{background:var(--rouge);border-color:var(--rouge);color:var(--blanc)}
+.seance-label{font-family:var(--font-title);font-size:22px;letter-spacing:1px;color:var(--rouge);margin-bottom:6px}
+.seance-info{font-size:14px;font-weight:300;color:rgba(255,255,255,.45);margin-bottom:24px;max-width:640px;line-height:1.7}
+.exo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.exo{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:24px 22px;transition:border-color .3s}
+.exo:hover{border-color:rgba(230,57,70,.45)}
+.exo-num{font-family:var(--font-title);font-size:34px;color:var(--rouge);line-height:1;margin-bottom:10px}
+.exo-name{font-family:var(--font-title);font-size:22px;color:var(--blanc);margin-bottom:8px;line-height:1.1}
+.exo-detail{font-size:13px;font-weight:300;color:rgba(255,255,255,.5);line-height:1.6}
+.exo-time{margin-top:14px;font-size:12px;font-weight:600;color:var(--blanc)}
+
+/* ROUTINE + BESOINS */
+.hab-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
+.hab-card{background:var(--blanc-off);border-radius:14px;padding:40px;border:1px solid rgba(0,0,0,.05)}
+.hab-card.dark{background:var(--noir);color:var(--blanc)}
+.hab-title{font-family:var(--font-title);font-size:32px;margin-bottom:8px}
+.hab-sub{font-size:14px;font-weight:300;color:var(--gris-clair);line-height:1.7;margin-bottom:24px}
+.hab-card.dark .hab-sub{color:rgba(255,255,255,.5)}
+.hab-list{list-style:none}
+.hab-list li{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:14px;line-height:1.55}
+.hab-list b{font-family:var(--font-title);font-size:20px;color:var(--rouge);font-weight:400;min-width:96px}
+.check{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08);cursor:pointer;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--rouge);flex-shrink:0}
+.progress{margin-top:24px}
+.progress-top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:8px}
+.progress-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
+.progress-bar i{display:block;height:100%;width:0;background:var(--rouge);transition:width .4s}
+
+.go{margin-top:16px;background:transparent;border:1.5px solid rgba(255,255,255,.25);color:var(--blanc);border-radius:6px;padding:8px 16px;font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.go:hover,.go.run{background:var(--rouge);border-color:var(--rouge)}
+.go.done{background:#fff;color:var(--rouge);border-color:#fff}
+.go:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+.exo-time{display:block}
+.zone-tip{margin-top:28px;background:rgba(230,57,70,.08);border:1px solid rgba(230,57,70,.3);border-radius:12px;padding:18px 22px;font-size:13.5px;font-weight:300;color:rgba(255,255,255,.7);line-height:1.7;max-width:760px}
+
+/* ALERTE */
+#consulter{background:var(--blanc-off)}
+.alert-box{border-left:4px solid var(--rouge);background:var(--blanc);border-radius:0 14px 14px 0;padding:34px 36px;max-width:900px}
+.alert-box h3{font-family:var(--font-title);font-size:30px;margin-bottom:12px}
+.alert-box p,.alert-box li{font-size:14.5px;font-weight:300;line-height:1.75;color:#444}
+.alert-box ul{margin:12px 0 0 20px}
+.note{margin-top:28px;font-size:13px;font-weight:300;color:var(--gris-clair);line-height:1.7;max-width:760px}
+
+/* CTA + FOOTER */
+.cta-strip{background:var(--rouge);padding:80px 64px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-strip::before{content:'BOXE';font-family:var(--font-title);font-size:300px;color:rgba(255,255,255,.05);position:absolute;right:-20px;top:50%;transform:translateY(-50%);line-height:1;pointer-events:none}
+.cta-title{font-family:var(--font-title);font-size:clamp(40px,5vw,72px);color:var(--blanc);line-height:.95}
+.btn-white{background:var(--blanc);color:var(--rouge);padding:16px 36px;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;position:relative;transition:transform .2s}
+.btn-white:hover{transform:translateY(-2px)}
+footer{background:var(--noir);color:var(--blanc);padding:80px 64px 40px}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:64px;padding-bottom:64px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-logo{font-family:var(--font-title);font-size:32px;letter-spacing:2px;margin-bottom:16px}
+.footer-logo span{color:var(--rouge)}
+.footer-tagline{font-size:14px;font-weight:300;color:rgba(255,255,255,.4);line-height:1.7;margin-bottom:28px;max-width:260px}
+.footer-socials{display:flex;gap:12px}
+.social-btn{width:38px;height:38px;border:1px solid rgba(255,255,255,.12);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;color:rgba(255,255,255,.5);text-decoration:none;transition:.2s}
+.social-btn:hover{background:var(--rouge);border-color:var(--rouge);color:var(--blanc)}
+.footer-col-title{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:20px}
+.footer-links{list-style:none}.footer-links li{margin-bottom:10px}
+.footer-links a{font-size:14px;font-weight:300;color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--blanc)}
+.footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer-copy,.footer-bottom a{font-size:13px;color:rgba(255,255,255,.25);text-decoration:none}
+.footer-bottom ul{display:flex;gap:24px;list-style:none}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes heroZoom{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* MENU : burger mobile, page active, accessibilité */
+.nav-burger{display:none;background:none;border:0;font-size:28px;line-height:1;cursor:pointer;color:var(--noir)}
+.nav-drop.open .nav-drop-menu{display:block}
+.nav-drop-menu a.active{color:var(--rouge)!important;font-weight:700}
+.nav-links a:focus-visible,.nav-burger:focus-visible,.btn-primary:focus-visible,.btn-white:focus-visible,.tab-btn:focus-visible{outline:2px solid var(--rouge);outline-offset:3px}
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-logo,
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-burger,
+nav.on-dark:not(.scrolled):not(.menu-open) .nav-links>li>a:not(.nav-cta){color:#fff}
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}}
+
+/* MOBILE */
+@media(max-width:1024px){
+nav,nav.scrolled{padding:16px 28px}
+section{padding:72px 28px}.hero-content{padding:0 28px 80px}
+.obj-grid,.exo-grid{grid-template-columns:1fr 1fr}.phase-grid{grid-template-columns:1fr}.sess-wrap,.hab-wrap{grid-template-columns:1fr}.sess-wrap{gap:32px}.res-card{position:static}
+.cta-strip{padding:60px 28px}footer{padding:60px 28px 32px}.footer-top{grid-template-columns:1fr 1fr;gap:36px}
+.nav-burger{display:block}
+nav.menu-open{background:#fff}
+nav.menu-open .nav-logo,nav.menu-open .nav-burger{color:var(--noir)}
+.nav-links{display:none!important;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#fff;padding:8px 28px 24px;box-shadow:0 14px 30px rgba(0,0,0,.1)}
+nav.menu-open .nav-links{display:flex!important}
+.nav-links>li>a{display:block;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
+.nav-links>li>a.nav-cta{padding:14px;border-bottom:0;margin-top:14px;text-align:center}
+.nav-drop-menu{position:static;transform:none;box-shadow:none;border:0;min-width:0}}
+@media(max-width:640px){
+.obj-grid,.exo-grid,.footer-top{grid-template-columns:1fr}.hero-stats{gap:20px;flex-wrap:wrap}.hab-card{padding:28px 22px}.alert-box{padding:26px 22px}}
+</style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav id="navbar" class="on-dark">
+  <a href="index.html" class="nav-logo">ESPRIT<span>.</span>SPORTIF</a>
+  <button class="nav-burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+  <ul class="nav-links">
+    <li class="nav-drop">
+      <a href="#">Programmes ▾</a>
+      <div class="nav-drop-menu">
+        <a href="Musculation.html">Musculation</a>
+        <a href="Triathlon.html">Triathlon</a>
+        <a href="Running.html">Running</a>
+        <a href="Rester%20en%20forme.html">Rester en forme</a>
+        <a href="Anatomie.html">Anatomie</a>
+        <a href="Mobilite.html">Mobilité</a>
+        <a href="hiit.html">HIIT</a>
+        <a href="boxe.html" class="active">Boxe</a>
+        <a href="street-workout.html">Street workout</a>
+      </div>
+    </li>
+    <li class="nav-drop">
+      <a href="#">Bien-être &amp; récupération ▾</a>
+      <div class="nav-drop-menu">
+        <a href="sommeil.html">Sommeil</a>
+        <a href="recuperation-musculaire.html">Récupération musculaire</a>
+        <a href="preparation-mentale.html">Préparation mentale</a>
+        <a href="gestion-du-stress.html">Gestion du stress</a>
+        <a href="prevention-surentrainement.html">Prévention du surentraînement</a>
+        <a href="relaxation.html">Relaxation</a>
+      </div>
+    </li>
+    <li class="nav-drop">
+      <a href="#">Nutrition ▾</a>
+      <div class="nav-drop-menu">
+        <a href="recettes.html">Recettes</a>
+        <a href="plans-alimentaires.html">Plans alimentaires</a>
+        <a href="conseils-nutrition.html">Conseils Nutrition</a>
+      </div>
+    </li>
+    <li><a href="#chrono" class="nav-cta">Commencer</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1546711076-85a7923432ab?auto=format&fit=crop&w=1800&q=85" alt="Deux boxeurs sur un ring">
+  </div>
+  <div class="hero-content">
+    <span class="hero-tag">Combat & Cardio</span>
+    <h1 class="hero-title"><span class="stroke">FRAPPE</span><br>JUSTE <span class="accent">ET FORT</span></h1>
+    <p class="hero-sub">La boxe développe le cardio, la coordination et la précision. Apprends les coups de base, enchaîne des rounds au minuteur et progresse, avec ou sans sac de frappe.</p>
+    <div class="hero-actions">
+      <a href="#chrono" class="btn-primary">Lancer le minuteur</a>
+      <a href="#exercices" class="btn-ghost-white">Voir les exercices <span class="arrow">→</span></a>
+    </div>
+    <div class="hero-stats"><div><div class="stat-num">3<span> min</span></div><div class="stat-label">Par round</div></div><div><div class="stat-num">4<span> coups</span></div><div class="stat-label">De base : jab, direct, crochet, uppercut</div></div><div><div class="stat-num">0<span> sac requis</span></div><div class="stat-label">Boxe dans le vide possible</div></div></div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-inner"><span class="ticker-item">JAB</span><span class="ticker-dot">✦</span><span class="ticker-item">DIRECT</span><span class="ticker-dot">✦</span><span class="ticker-item">CROCHET</span><span class="ticker-dot">✦</span><span class="ticker-item">UPPERCUT</span><span class="ticker-dot">✦</span><span class="ticker-item">ESQUIVES</span><span class="ticker-dot">✦</span><span class="ticker-item">JEU DE JAMBES</span><span class="ticker-dot">✦</span><span class="ticker-item">ROUNDS</span><span class="ticker-dot">✦</span><span class="ticker-item">GARDE</span><span class="ticker-dot">✦</span><span class="ticker-item">JAB</span><span class="ticker-dot">✦</span><span class="ticker-item">DIRECT</span><span class="ticker-dot">✦</span><span class="ticker-item">CROCHET</span><span class="ticker-dot">✦</span><span class="ticker-item">UPPERCUT</span><span class="ticker-dot">✦</span><span class="ticker-item">ESQUIVES</span><span class="ticker-dot">✦</span><span class="ticker-item">JEU DE JAMBES</span><span class="ticker-dot">✦</span><span class="ticker-item">ROUNDS</span><span class="ticker-dot">✦</span><span class="ticker-item">GARDE</span><span class="ticker-dot">✦</span></div>
+</div>
+
+<section id="pourquoi">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Pourquoi la boxe</div>
+      <h2 class="section-title reveal d1">UN SPORT <span class="accent">COMPLET</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Les poings, mais aussi les jambes, le buste et la tête : toute la chaîne du corps travaille.</p>
+  </div>
+  <div class="obj-grid"><div class="obj-card reveal"><span class="obj-icon">❤️</span><div class="obj-title">CARDIO</div><p class="obj-text">Des rounds de 2 à 3 minutes sollicitent fortement le souffle.</p><div class="obj-key">Endurance</div></div><div class="obj-card reveal d1"><span class="obj-icon">🎯</span><div class="obj-title">PRÉCISION</div><p class="obj-text">Viser, esquiver, enchaîner : on affine sa coordination et ses réflexes.</p><div class="obj-key">Coordination</div></div><div class="obj-card reveal d2"><span class="obj-icon">💪</span><div class="obj-title">GAINAGE</div><p class="obj-text">Les rotations du buste et la garde sollicitent épaules, tronc et jambes.</p><div class="obj-key">Force utile</div></div><div class="obj-card reveal d3"><span class="obj-icon">😮‍💨</span><div class="obj-title">DÉFOULEMENT</div><p class="obj-text">Frapper dans le vide ou sur un sac aide à relâcher la tension.</p><div class="obj-key">Moins de stress</div></div></div>
+</section>
+
+<section id="chrono">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Minuteur</div>
+      <h2 class="section-title reveal d1" style="color:#fff">ENCHAÎNE <span class="accent">TES ROUNDS</span></h2>
+    </div>
+    <p class="section-desc reveal d2" style="color:rgba(255,255,255,.4)">Choisis un format de rounds : le minuteur alterne round et repos, avec un bip à chaque cloche.</p>
+  </div>
+  <div class="sess-wrap">
+    <div class="sess-stage reveal">
+      <div class="orb-zone"><div class="orb prep" id="orb" aria-live="polite">0:00</div></div>
+      <div class="sess-lbl" id="s-lbl">PRÊT</div>
+      <div class="modes" id="modes"><button class="tab-btn active" data-s="decouverte">Découverte 3 × 2 min</button><button class="tab-btn" data-s="classique">Classique 5 × 3 min</button><button class="tab-btn" data-s="sac">Sac 6 × 2 min</button><button class="tab-btn" data-s="vitesse">Vitesse 8 × 1 min</button></div>
+      <button class="go-big" id="sgo">Commencer</button>
+    </div>
+    <div class="sess-panel reveal d1">
+      <h3 id="s-title"></h3>
+      <div class="sess-meta" id="s-meta"></div>
+      <div class="sess-cur" id="s-cur" aria-live="polite"></div>
+      <div class="sess-bar"><i id="s-bar"></i></div>
+      <ul class="tips" id="s-tips"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="exercices" style="background:var(--gris-fonce)">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Exercices</div>
+      <h2 class="section-title reveal d1" style="color:#fff">LES <span class="accent">FONDAMENTAUX</span></h2>
+    </div>
+    <p class="section-desc reveal d2" id="tip-desc" style="color:rgba(255,255,255,.4)"></p>
+  </div>
+  <div class="tabs reveal" id="tip-tabs"><button class="tab-btn active" data-t="coups">Les coups</button><button class="tab-btn" data-t="jambes">Jeu de jambes & défense</button><button class="tab-btn" data-t="cardio">Cardio</button><button class="tab-btn" data-t="renfo">Renforcement</button></div>
+  <div class="seance-label" id="tip-label"></div>
+  <p class="seance-info" id="tip-info"></p>
+  <div class="exo-grid" id="tip-grid"></div>
+  <p class="zone-tip">Garde toujours une technique propre : si le geste se dégrade, ralentis ou passe à une variante plus facile. Appuie sur le bouton de chaque carte pour lancer le minuteur de l'exercice.</p>
+</section>
+
+<section id="semaine">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Planning</div>
+      <h2 class="section-title reveal d1">UNE SEMAINE <span class="accent">TYPE</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Trois à quatre séances de boxe, un peu de cardio et de renforcement, et de vrais jours de repos.</p>
+  </div>
+  <ul class="timeline"><li class="reveal"><span class="tl-time">Lundi</span><div class="tl-body"><div class="tl-title">TECHNIQUE</div><p class="tl-text">45 minutes : garde, jab, direct, déplacements, miroir.</p></div></li><li class="reveal"><span class="tl-time">Mardi</span><div class="tl-body"><div class="tl-title">CARDIO DOUX</div><p class="tl-text">Footing ou corde à sauter, 30 minutes en aisance respiratoire.</p></div></li><li class="reveal"><span class="tl-time">Mercredi</span><div class="tl-body"><div class="tl-title">SAC OU BOXE DANS LE VIDE</div><p class="tl-text">5 rounds de 3 minutes avec 1 minute de repos.</p></div></li><li class="reveal"><span class="tl-time">Jeudi</span><div class="tl-body"><div class="tl-title">RENFORCEMENT</div><p class="tl-text">Gainage, pompes, squats, 30 minutes.</p></div></li><li class="reveal"><span class="tl-time">Vendredi</span><div class="tl-body"><div class="tl-title">TECHNIQUE</div><p class="tl-text">Enchaînements et défense, ateliers ludiques.</p></div></li><li class="reveal"><span class="tl-time">Samedi</span><div class="tl-body"><div class="tl-title">CARDIO / ENCADRÉ</div><p class="tl-text">Séance au club ou avec un coach, sparring léger uniquement avec encadrement.</p></div></li><li class="reveal"><span class="tl-time">Dimanche</span><div class="tl-body"><div class="tl-title">REPOS</div><p class="tl-text">Étirements ou marche.</p></div></li></ul>
+</section>
+
+<section id="habitudes" style="background:var(--blanc-off)">
+  <div class="head">
+    <div>
+      <div class="section-tag reveal">Au quotidien</div>
+      <h2 class="section-title reveal d1">MES <span class="accent">REPÈRES</span></h2>
+    </div>
+    <p class="section-desc reveal d2">Des repères simples et une checklist pour t'entraîner régulièrement.</p>
+  </div>
+  <div class="hab-wrap">
+    <div class="hab-card reveal">
+      <div class="hab-title">REPÈRES SIMPLES</div>
+      <p class="hab-sub">Quelques repères pour t'entraîner en sécurité.</p>
+      <ul class="hab-list"><li><b>Bandes</b><span>Protège tes poignets avec des bandes avant de frapper un sac.</span></li><li><b>Gants</b><span>Utilise des gants adaptés à ton poids et à l'usage (sac ou pattes d'ours).</span></li><li><b>Échauffement</b><span>10 minutes : cercles de poignets, épaules, corde, boxe dans le vide.</span></li><li><b>Encadrement</b><span>Le sparring se fait toujours avec un encadrant et des protections.</span></li></ul>
+    </div>
+    <div class="hab-card dark reveal d1">
+      <div class="hab-title">MA SÉANCE</div>
+      <p class="hab-sub">Coche ce que tu as fait aujourd'hui. Tes cases sont gardées sur cet appareil.</p>
+      <div id="checks"></div>
+      <div class="progress">
+        <div class="progress-top"><span>Progression du jour</span><span id="pct">0 / 6</span></div>
+        <div class="progress-bar"><i id="bar"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="consulter">
+  <div class="alert-box reveal">
+    <h3>SÉCURITÉ</h3>
+    <p>La boxe est un sport de contact et d'impact. Demande conseil à un médecin ou à un coach avant de commencer, surtout si :</p>
+    <ul><li>tu as des douleurs de poignets, d'épaules ou de dos ;</li><li>tu reprends après une longue pause, une blessure ou une grossesse ;</li><li>tu comptes faire du sparring : pratique-le seulement dans un club, avec protections et encadrement.</li></ul>
+    <p style="margin-top:14px"><strong>Après un coup à la tête avec maux de tête, vertiges, confusion ou nausées, arrête immédiatement l'activité et consulte un médecin. En cas de malaise ou de douleur dans la poitrine, appelle le 15 ou le 112.</strong></p>
+  </div>
+  <p class="note reveal">Ces contenus sont informatifs et ne remplacent ni un avis médical ni un coach diplômé. Pour la technique et le sparring, privilégie un club avec un encadrant.</p>
+</section>
+
+<div class="cta-strip">
+  <h2 class="cta-title reveal">MONTE SUR<br>LE RING</h2>
+  <a href="#chrono" class="btn-white reveal d2">Lancer le minuteur</a>
+</div>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-logo">ESPRIT<span>.</span>SPORTIF</div>
+      <p class="footer-tagline">Forge ton corps, libère ton potentiel. Des programmes conçus pour des résultats réels.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-btn" aria-label="Instagram">📸</a>
+        <a href="#" class="social-btn" aria-label="YouTube">▶</a>
+        <a href="#" class="social-btn" aria-label="TikTok">♪</a>
+        <a href="#" class="social-btn" aria-label="Twitter">✕</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Programmes</div>
+      <ul class="footer-links">
+        <li><a href="Musculation.html">Musculation</a></li>
+        <li><a href="Triathlon.html">Triathlon</a></li>
+        <li><a href="Running.html">Running</a></li>
+        <li><a href="Rester%20en%20forme.html">Rester en forme</a></li>
+        <li><a href="Anatomie.html">Anatomie</a></li>
+        <li><a href="Mobilite.html">Mobilité</a></li>
+        <li><a href="hiit.html">HIIT</a></li>
+        <li><a href="boxe.html">Boxe</a></li>
+        <li><a href="street-workout.html">Street workout</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Nutrition</div>
+      <ul class="footer-links">
+        <li><a href="recettes.html">Recettes</a></li>
+        <li><a href="plans-alimentaires.html">Plans alimentaires</a></li>
+        <li><a href="conseils-nutrition.html">Conseils Nutrition</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Infos</div>
+      <ul class="footer-links">
+        <li><a href="a-propos.html">À propos</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mentions-legales.html">Mentions légales</a></li>
+        <li><a href="confidentialite.html">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy" style="flex-basis:100%">Contenu informatif : demande l'avis d'un médecin avant de commencer ou de reprendre une activité physique.</p>
+    <p class="footer-copy">© 2026 Esprit Sportif. Tous droits réservés.</p>
+    <ul><li><a href="cgu.html">CGU</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="accessibilite.html">Accessibilité</a></li></ul>
+  </div>
+</footer>
+
+<script>
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 40));
+
+/* Menu : burger mobile + menus déroulants au clic */
+const burger = document.getElementById('burger');
+burger.addEventListener('click', () => {
+  const open = navbar.classList.toggle('menu-open');
+  burger.setAttribute('aria-expanded', open);
+});
+document.querySelectorAll('.nav-drop > a').forEach(a => {
+  a.addEventListener('click', e => { e.preventDefault(); a.parentElement.classList.toggle('open'); });
+});
+document.querySelectorAll('.nav-links a:not([href="#"])').forEach(a =>
+  a.addEventListener('click', () => navbar.classList.remove('menu-open'))
+);
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const DATA = {"presets": {"decouverte": {"title": "DÉCOUVERTE", "work": 120, "rest": 60, "rounds": 3, "desc": "Trois rounds de 2 minutes, une minute de repos. Parfait pour apprendre la garde et les premiers coups.", "tips": ["Reste léger sur tes appuis, poings à hauteur du menton.", "Travaille un seul coup par round.", "Respire en expirant à chaque coup."]}, "classique": {"title": "CLASSIQUE", "work": 180, "rest": 60, "rounds": 5, "desc": "Cinq rounds de 3 minutes, comme en compétition. Pour ceux qui ont déjà de l'endurance.", "tips": ["Alterne rythme calme et accélérations.", "Varie les enchaînements : 1-2, 1-2-3, 1-2-esquive.", "Garde les mains hautes même fatigué."]}, "sac": {"title": "TRAVAIL AU SAC", "work": 120, "rest": 30, "rounds": 6, "desc": "Six rounds de 2 minutes sur le sac, 30 secondes de repos. Pour travailler puissance et cardio.", "tips": ["Garde tes poignets alignés à l'impact.", "Utilise des bandes et des gants adaptés.", "Bouge autour du sac, ne reste pas figé."]}, "vitesse": {"title": "VITESSE", "work": 60, "rest": 30, "rounds": 8, "desc": "Huit rounds courts d'une minute, 30 secondes de repos. Rapidité, légèreté et intensité.", "tips": ["Frappe vite et reviens en garde.", "Garde les épaules relâchées.", "Idéal pour finir une séance technique."]}}, "tips": {"coups": {"label": "Les coups de base", "desc": "Apprends les quatre coups fondamentaux, d'abord dans le vide.", "info": "Commence lentement : la technique avant la puissance. Fais-le devant un miroir.", "items": [["Position de garde", "Pieds écartés largeur d'épaules, un pied devant, genoux souples, poings près du menton, coudes serrés.", 60], ["Jab", "Coup direct du bras avant : tends le bras en tournant légèrement le poing, puis reviens en garde.", 60], ["Direct", "Coup du bras arrière : pivote le pied et la hanche, tends le bras, reviens en garde.", 60], ["Crochet", "Bras plié à 90 degrés, rotation du buste et des hanches. Le coude reste à hauteur de l'épaule.", 60], ["Uppercut", "Coup montant : plie légèrement les genoux, remonte en pivotant, poing vers le haut.", 60], ["Enchaînement 1-2", "Jab puis direct, rythme régulier, retour en garde après chaque série.", 90]]}, "jambes": {"label": "Jeu de jambes et défense", "desc": "Sans appuis, pas de coups : déplace-toi léger et protège-toi.", "info": "Reste sur la pointe des pieds, les genoux souples, jamais les pieds croisés.", "items": [["Pas chassés avant/arrière", "Avance du pied avant, ramène le pied arrière, et inversement. Garde la même distance entre les pieds.", 60], ["Pas latéraux", "Déplace-toi à gauche et à droite sans croiser les pieds, en gardant ta garde.", 60], ["Esquive", "Plie les genoux pour passer sous un coup imaginaire, puis reviens en garde.", 45], ["Blocage", "Colle les gants au visage et les coudes au corps pour absorber un coup, puis reponds.", 45], ["Pivot", "Pivote sur le pied avant pour changer d'angle, en gardant la garde haute.", 45], ["Boxe dans le vide", "Enchaîne déplacements, coups et esquives pendant un round de boxe imaginaire.", 120]]}, "cardio": {"label": "Cardio de boxeur", "desc": "Le souffle fait toute la différence dans les derniers rounds.", "info": "Adapte la durée : commence par 1 à 2 minutes et augmente progressivement.", "items": [["Corde à sauter", "Petits sauts réguliers, poignets qui tournent, coudes près du corps.", 120], ["Boxe dans le vide", "Un round complet de coups variés, déplacements et esquives.", 180], ["Montées de genoux", "Sur place à bon rythme, poings en garde.", 45], ["Sprints sur place", "Cours très vite sur place pendant quelques secondes, puis relâche.", 30], ["Burpees", "Squat, planche, retour, saut. À faire sans pompe si besoin.", 40], ["Retour au calme", "Marche lente et respiration profonde pour faire redescendre le cœur.", 120]]}, "renfo": {"label": "Renforcement pour boxeur", "desc": "Un tronc solide et des épaules résistantes encaissent mieux la fatigue.", "info": "Fais des séries de 30 à 45 secondes, avec 15 à 20 secondes de pause.", "items": [["Gainage", "Sur les avant-bras, corps droit, ventre serré, respiration régulière.", 45], ["Rotations russes", "Assis, pieds levés, tourne le buste en touchant le sol de chaque côté.", 45], ["Pompes", "Sur les pieds ou sur les genoux, corps aligné, descente contrôlée.", 45], ["Squats", "Pieds écartés, dos droit, descends cuisses parallèles puis remonte.", 45], ["Gainage latéral", "Sur un avant-bras, hanches levées, corps aligné. Change de côté.", 40], ["Étirements épaules", "Un bras tendu devant, ramène-le vers la poitrine avec l'autre. Change.", 40]]}}, "habs": ["J'ai mis mes bandes avant de frapper", "J'ai fait un échauffement de 10 minutes", "J'ai travaillé ma garde devant le miroir", "J'ai enchaîné au moins 3 rounds", "J'ai fait du renforcement ou du gainage", "J'ai fini par des étirements"], "first_tab": "coups", "first_preset": "decouverte", "key": "boxe"};
+
+const pad = n => String(n).padStart(2, '0');
+const mmss = t => Math.floor(t / 60) + ':' + pad(t % 60);
+const fmt = s => s >= 60 ? (s % 60 ? Math.floor(s / 60) + ' min ' + (s % 60) + ' s' : (s / 60) + ' min') : s + ' s';
+
+/* ===== MINUTEUR D'INTERVALLES ===== */
+const PREP = 10;
+let cur = DATA.first_preset, running = false, st = null, t = 0, audio = null;
+const orb = document.getElementById('orb'), sgo = document.getElementById('sgo');
+function beep(freq, dur) {
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.frequency.value = freq; o.connect(g); g.connect(audio.destination);
+    g.gain.setValueAtTime(.12, audio.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + dur);
+    o.start(); o.stop(audio.currentTime + dur);
+  } catch (e) {}
+}
+function phases(k) {
+  const p = DATA.presets[k], out = [['prep', PREP, 0]];
+  for (let r = 1; r <= p.rounds; r++) {
+    out.push(['work', p.work, r]);
+    if (p.rest > 0 && r < p.rounds) out.push(['rest', p.rest, r]);
+  }
+  return out;
+}
+const totalOf = k => phases(k).reduce((a, x) => a + x[1], 0);
+function where(k, time) {
+  let c = 0; const ph = phases(k);
+  for (let i = 0; i < ph.length; i++) { if (time < c + ph[i][1]) return { i, left: c + ph[i][1] - time, ph: ph[i] }; c += ph[i][1]; }
+  return null;
+}
+function drawMeta() {
+  const p = DATA.presets[cur];
+  document.getElementById('s-title').textContent = p.title;
+  document.getElementById('s-meta').textContent = p.rounds + ' × ' + fmt(p.work) + (p.rest ? ' · repos ' + fmt(p.rest) : '') + ' · ' + mmss(totalOf(cur)) + ' au total (avec ' + PREP + ' s de préparation)';
+  document.getElementById('s-tips').innerHTML = '<li>' + p.desc + '</li>' + p.tips.map(x => '<li>' + x + '</li>').join('');
+}
+function draw() {
+  const p = DATA.presets[cur], w = where(cur, t), total = totalOf(cur);
+  const lbl = document.getElementById('s-lbl'), curBox = document.getElementById('s-cur');
+  if (!w) {
+    orb.className = 'orb done'; orb.textContent = 'FIN';
+    lbl.textContent = 'TERMINÉ';
+    curBox.textContent = 'Séance terminée, bravo ! Fais maintenant quelques minutes de retour au calme et bois de l\'eau.';
+    document.getElementById('s-bar').style.width = '100%';
+    return;
+  }
+  const kind = w.ph[0];
+  orb.className = 'orb ' + kind; orb.textContent = mmss(w.left);
+  lbl.textContent = kind === 'prep' ? 'PRÉPARE-TOI' : kind === 'work' ? 'EFFORT · ' + w.ph[2] + ' / ' + p.rounds : 'REPOS · ' + w.ph[2] + ' / ' + p.rounds;
+  curBox.textContent = kind === 'prep' ? 'Installe-toi, la séance démarre dans quelques secondes.' : kind === 'work' ? 'Round ' + w.ph[2] + ' sur ' + p.rounds + ' : donne le meilleur de toi, en gardant une bonne technique.' : 'Repos : respire, relâche les épaules et bois une gorgée si besoin.';
+  document.getElementById('s-bar').style.width = (t / total * 100) + '%';
+}
+function reset() {
+  running = false; clearInterval(st); t = 0; sgo.textContent = 'Commencer';
+  orb.className = 'orb prep'; orb.textContent = mmss(totalOf(cur));
+  document.getElementById('s-lbl').textContent = 'PRÊT';
+  document.getElementById('s-cur').textContent = 'Appuie sur Commencer. Un compte à rebours de ' + PREP + ' secondes précède le premier effort.';
+  document.getElementById('s-bar').style.width = '0%';
+  drawMeta();
+}
+sgo.addEventListener('click', () => {
+  if (running) { running = false; clearInterval(st); sgo.textContent = 'Reprendre'; return; }
+  const total = totalOf(cur);
+  if (t >= total) t = 0;
+  running = true; sgo.textContent = 'Pause'; draw(); beep(660, .15);
+  st = setInterval(() => {
+    t++;
+    const prev = where(cur, t - 1), now = where(cur, t);
+    if (!now) { clearInterval(st); running = false; sgo.textContent = 'Recommencer'; draw(); beep(880, .5); return; }
+    if (!prev || prev.i !== now.i) beep(now.ph[0] === 'work' ? 880 : 520, .25);
+    else if (now.left <= 3) beep(440, .08);
+    draw();
+  }, 1000);
+});
+document.getElementById('modes').addEventListener('click', e => {
+  const b = e.target.closest('.tab-btn'); if (!b) return;
+  cur = b.dataset.s; reset();
+  document.querySelectorAll('#modes .tab-btn').forEach(x => x.classList.toggle('active', x === b));
+});
+reset();
+
+/* ===== EXERCICES ===== */
+let timer = null;
+function showTip(k) {
+  clearInterval(timer);
+  const x = DATA.tips[k];
+  document.getElementById('tip-label').textContent = x.label;
+  document.getElementById('tip-desc').textContent = x.desc;
+  document.getElementById('tip-info').textContent = x.info;
+  document.getElementById('tip-grid').innerHTML = x.items.map((e, i) =>
+    `<div class="exo"><div class="exo-num">0${i + 1}</div><div class="exo-name">${e[0]}</div><div class="exo-detail">${e[1]}</div><div class="exo-time">${fmt(e[2])}</div><button class="go" data-s="${e[2]}">▶ Lancer</button></div>`).join('');
+  document.querySelectorAll('#tip-tabs .tab-btn').forEach(b => b.classList.toggle('active', b.dataset.t === k));
+}
+document.getElementById('tip-tabs').addEventListener('click', e => { const b = e.target.closest('.tab-btn'); if (b) showTip(b.dataset.t); });
+document.getElementById('tip-grid').addEventListener('click', e => {
+  const b = e.target.closest('.go'); if (!b) return;
+  clearInterval(timer);
+  document.querySelectorAll('.go').forEach(x => { x.classList.remove('run', 'done'); x.textContent = '▶ Lancer'; });
+  let left = +b.dataset.s;
+  const d = () => { b.textContent = '⏱ ' + Math.floor(left / 60) + ':' + pad(left % 60); };
+  b.classList.add('run'); d();
+  timer = setInterval(() => {
+    left--;
+    if (left <= 0) { clearInterval(timer); b.classList.remove('run'); b.classList.add('done'); b.textContent = '✓ Terminé'; beep(880, .3); }
+    else d();
+  }, 1000);
+});
+showTip(DATA.first_tab);
+
+/* ===== MA SÉANCE (cases gardées sur l'appareil, par jour) ===== */
+const habs = DATA.habs;
+const storeKey = DATA.key + '-' + new Date().toISOString().slice(0, 10);
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(storeKey) || '[]'); } catch (e) {}
+const checks = document.getElementById('checks');
+checks.innerHTML = habs.map((h, i) => `<label class="check"><input type="checkbox"${saved.includes(i) ? ' checked' : ''}><span>${h}</span></label>`).join('');
+function update() {
+  const on = [...checks.querySelectorAll('input')].flatMap((c, i) => c.checked ? [i] : []);
+  document.getElementById('pct').textContent = on.length + ' / ' + habs.length;
+  document.getElementById('bar').style.width = (on.length / habs.length * 100) + '%';
+  try { localStorage.setItem(storeKey, JSON.stringify(on)); } catch (e) {}
+}
+checks.addEventListener('change', update);
+update();
+</script>
+  <script src="site.js"></script>
+</body>
+</html>
