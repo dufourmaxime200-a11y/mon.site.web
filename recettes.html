@@ -404,132 +404,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 const U=id=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=80`;
-const IMAGE_RULES=[
- [/pâtes|lasagnes/, '1473093295043-cdd812d0e601'],
- [/riz sauté/, '1512058564366-18510be2db19'],
- [/saumon|poke/, '1467003909585-2f8a72700288'],
- [/crevettes|cabillaud|poisson/, '1504674900247-0877df9cc836'],
- [/curry|chili|soupe|dal|shakshuka/, '1547592180-85f173990554'],
- [/burger|wrap|tortilla|tartine|toast|pain perdu/, '1432139555190-58524dae6a55'],
- [/omelette|œufs|oeufs|œuf|oeuf|muffins/, '1482049016688-2d3e1b311543'],
- [/pancakes|crêpes/, '1484723091739-30a097e8f929'],
- [/smoothie|milkshake|shake/, '1490645935967-10de6ba17061'],
- [/chia pudding|pudding de chia/, '1495521821757-a1efb6729352'],
- [/porridge|avoine|granola|skyr|yaourt|fromage blanc|overnight|riz au lait|compote|pomme/, '1493770348161-369560ae357d'],
- [/cookie|barres|boules|energy balls|noix|dattes/, '1490645935967-10de6ba17061'],
- [/houmous|pois chiches|tofu|tempeh|haricots/, '1540189549336-e6e99c3679fe'],
- [/salade|bowl|quinoa|lentilles/, '1546069901-ba9599a7e63c'],
- [/bœuf|boeuf|steak/, '1555939594-58d7cb561ad1'],
- [/poulet|dinde|riz sauté/, '1512058564366-18510be2db19']
-];
-const LOCAL_IMAGES={
- 'Porridge protéiné banane':'images/recettes/porridge-banane.png',
- 'Omelette épinards & feta':'images/recettes/omelette-epinards-feta.png',
- 'Salade quinoa, thon & avocat':'images/recettes/salade-quinoa-thon-avocat.png',
- 'Pâtes complètes saumon-épinards':'images/recettes/pates-saumon-epinards.png',
- 'Curry pois chiches & patate douce':'images/recettes/curry-pois-chiches-patate-douce.png',
- 'Cabillaud & légumes rôtis':'images/recettes/cabillaud-legumes-rotis.png',
- 'Energy balls dattes-amandes':'images/recettes/boules-avoine-chocolat.png',
- 'Boules avoine-chocolat':'images/recettes/boules-avoine-chocolat-suite.png',
- 'Skyr, fruits rouges & granola':'images/recettes/yaourt-fruits-rouges.png',
- 'Yaourt grec & fruits rouges':'images/recettes/yaourt-fruits-rouges-suite.png',
- 'Smoothie bowl fruits rouges':'images/recettes/smoothie-fruits-rouges.png',
- 'Pancakes avoine protéinés':'images/recettes/pancakes.png',
- 'Pancakes banane-œuf':'images/recettes/pancakes-banane-oeuf.png',
- 'Toast avocat & œuf poché':'images/recettes/toast-avocat-oeuf.png',
- 'Wrap dinde & crudités':'images/recettes/wrap-poulet.png',
- 'Riz sauté poulet & œuf':'images/recettes/riz-saute-poulet-oeuf.png',
- 'Salade lentilles & feta':'images/recettes/salade-lentilles-feta.png',
- 'Steak haché & patate douce':'images/recettes/steak-patate-douce.png',
- 'Soupe lentilles corail & carotte':'images/recettes/soupe-lentilles-carotte.png',
- 'Buddha bowl pois chiches & légumes':'images/recettes/buddha-bowl-pois-chiches.png',
- 'Bœuf sauté & brocoli':'images/recettes/boeuf-brocoli-riz.png',
- 'Pâtes bolognaise de dinde':'images/recettes/pates-bolognaise-dinde.png',
- 'Courgettes farcies à la dinde':'images/recettes/courgettes-farcies-dinde.png',
- 'Tofu sauté aux légumes':'images/recettes/tofu-saute-legumes.png',
- 'Risotto champignons & poulet':'images/recettes/risotto-champignons-poulet.png',
- 'Saumon & quinoa aux légumes verts':'images/recettes/saumon-quinoa-legumes-verts.png',
- 'Fromage blanc, noix & miel':'images/recettes/fromage-blanc-noix-miel.png',
- 'Houmous & bâtonnets de légumes':'images/recettes/houmous-crudites.png',
- 'Barres granola maison':'images/recettes/barres-granola.png',
- 'Cookie protéiné chocolat':'images/recettes/cookie-chocolat.png',
- 'Toast banane & beurre de cacahuète':'images/recettes/toast-banane-cacahuete.png',
- 'Smoothie vert détox':'images/recettes/smoothie-vert.png',
- 'Riz au lait protéiné':'images/recettes/riz-au-lait.png',
- 'Bowl skyr, avoine & banane':'images/recettes/yaourt-banane.png',
- 'Omelette poulet & poivron':'images/recettes/omelette-poulet-poivron.png',
- 'Tartines fromage blanc & fruits rouges':'images/recettes/tartines-fromage-blanc-fruits-rouges.png',
- 'Granola maison & yaourt grec':'images/recettes/granola-kiwi.png',
- 'Crêpes protéinées à la banane':'images/recettes/crepes-banane.png',
- 'Muffins œuf & épinards':'images/recettes/muffins-oeuf-epinards.png',
- 'Overnight oats pomme-cannelle':'images/recettes/overnight-oats-pomme.png',
- 'Pain perdu protéiné':'images/recettes/pain-perdu.png',
- 'Shakshuka légère':'images/recettes/shakshuka.png',
- 'Bowl œufs, patate douce & épinards':'images/recettes/bowl-oeufs-patate-douce.png',
- 'Yaourt grec, mangue & chia':'images/recettes/yaourt-mangue-chia.png',
- 'Porridge chocolat-cacahuète':'images/recettes/porridge-chocolat-cacahuete.png',
- 'Tartine houmous & œuf dur':'images/recettes/tartine-houmous-oeuf.png',
- 'Smoothie banane-avoine':'images/recettes/smoothie-banane-avoine.png',
- 'Fromage blanc, pomme & noix':'images/recettes/fromage-blanc-pomme-noix.png',
- 'Wrap œuf, dinde & avocat':'images/recettes/wrap-oeuf-dinde-avocat.png',
- 'Poulet teriyaki & riz':'images/recettes/poulet-teriyaki-riz.png',
- 'Pâtes au thon & tomates':'images/recettes/pates-thon-tomates.png',
- 'Chili sin carne':'images/recettes/chili-sin-carne.png',
- 'Salade poulet, avocat & œuf':'images/recettes/salade-poulet-avocat-oeuf.png',
- 'Poke bowl saumon':'images/recettes/poke-saumon.png',
- 'Burger de dinde maison':'images/recettes/burger-dinde.png',
- 'Gratin de courgettes & dinde':'images/recettes/gratin-courgettes-dinde.png',
- 'Tortilla dinde & haricots':'images/recettes/tortilla-dinde-haricots.png',
- 'Salade de lentilles & thon':'images/recettes/salade-lentilles-thon.png',
- 'Pâtes pesto poulet':'images/recettes/pates-pesto-poulet.png',
- 'Bowl crevettes & quinoa':'images/recettes/bowl-crevettes-quinoa.png',
- 'Saumon & pommes de terre':'images/recettes/saumon-pommes-terre.png',
- 'Salade grecque au poulet':'images/recettes/salade-grecque-poulet.png',
- 'Soupe de légumes & poulet':'images/recettes/soupe-legumes-poulet.png',
- 'Taboulé de quinoa & pois chiches':'images/recettes/taboule-quinoa-pois-chiches.png',
- 'Omelette roulée au thon':'images/recettes/omelette-roulee-thon.png',
- 'Poêlée tempeh & riz':'images/recettes/tempeh-riz.png',
- 'Wrap houmous & poulet':'images/recettes/wrap-houmous-poulet.png',
- 'Poulet rôti & pommes de terre':'images/recettes/poulet-roti-pommes-terre.png',
- 'Crevettes à l\'ail & pâtes':'images/recettes/crevettes-ail-pates.png',
- 'Dinde crémeuse aux champignons & riz':'images/recettes/dinde-champignons-riz.png',
- 'Chili con carne léger':'images/recettes/chili-con-carne.png',
- 'Saumon teriyaki & brocoli':'images/recettes/saumon-teriyaki-brocoli.png',
- 'Cabillaud en papillote':'images/recettes/cabillaud-papillote.png',
- 'Poêlée de crevettes & légumes':'images/recettes/poelee-crevettes-legumes.png',
- 'Lasagnes de courgette':'images/recettes/lasagnes-courgette.png',
- 'Poulet citron & haricots verts':'images/recettes/poulet-citron-haricots-verts.png',
- 'Dal de lentilles & lait de coco':'images/recettes/dal-lentilles-coco.png',
- 'Steak & purée de patate douce':'images/recettes/steak-puree-patate-douce.png',
- 'Brochettes de dinde & légumes':'images/recettes/brochettes-dinde-legumes.png',
- 'Pâtes poulet & champignons':'images/recettes/pates-poulet-champignons.png',
- 'Curry de poulet & coco':'images/recettes/curry-poulet-coco.png',
- 'Gratin patate douce & thon':'images/recettes/gratin-patate-douce-thon.png',
- 'Tofu teriyaki & riz':'images/recettes/tofu-teriyaki-riz.png',
- 'Haricots rouges, riz & poivron':'images/recettes/haricots-rouges-riz-poivron.png',
- 'Poisson blanc & ratatouille':'images/recettes/poisson-ratatouille.png',
- 'Omelette complète du soir':'images/recettes/omelette-complete.png',
- 'Pizza wrap poulet-mozzarella':'images/recettes/pizza-wrap-poulet.png',
- 'Pomme & beurre de cacahuète':'images/recettes/pomme-beurre-cacahuete.png',
- 'Œufs durs & concombre':'images/recettes/oeufs-durs-concombre.png',
- 'Tartine thon & avocat':'images/recettes/tartine-thon-avocat.png',
- 'Smoothie mangue & yaourt':'images/recettes/smoothie-mangue.png',
- 'Mix noix & dattes':'images/recettes/mix-noix-dattes.png',
- 'Banane & fromage blanc':'images/recettes/banane-fromage-blanc.png',
- 'Milkshake chocolat protéiné':'images/recettes/milkshake-chocolat.png',
- 'Roulés de dinde au houmous':'images/recettes/roules-dinde-houmous.png',
- 'Overnight protéiné cacao':'images/recettes/overnight-cacao.png',
- 'Pudding de chia chocolat':'images/recettes/pudding-chia-chocolat.png',
- 'Tartine miel & banane':'images/recettes/tartine-miel-banane.png',
- 'Chips de patate douce maison':'images/recettes/chips-patate-douce.png',
- 'Compote pomme-cannelle':'images/recettes/compote-pomme-cannelle.png'
-};
-function imageFor(r){
- if(LOCAL_IMAGES[r.t])return LOCAL_IMAGES[r.t];
- if(/bowl poulet, riz & brocoli|poulet teriyaki & riz/i.test(r.t))return 'images/recettes/bowl-poulet-riz-brocoli.png';
- const match=IMAGE_RULES.find(([pattern])=>pattern.test(r.t));
- return U(match?match[1]:'1512621776951-a57141f2eefd');
-}
 const OBJ={masse:'Prise de masse',endu:'Endurance',poids:'Perte de poids'};
 const TYPE={pdj:'Petit-déjeuner',dej:'Déjeuner',din:'Dîner',snack:'Snack'};
 /* k = kcal, p = protéines, g = glucides, l = lipides (par portion) */
@@ -694,6 +568,10 @@ pm:['',52,.3,14,.2,150,'pomme','pommes'],da:['',280,2.5,70,.4,25,'datte','dattes
 bc:['',590,25,16,50,16,'c. à soupe de beurre de cacahuète','c. à soupe de beurre de cacahuète'],mi:['',300,.3,80,0,20,'c. à soupe de miel','c. à soupe de miel'],
 hu:['',900,0,0,100,13,'c. à soupe d\'huile d\'olive','c. à soupe d\'huile d\'olive']};
 const TIPS={masse:'Parfait après une séance de musculation pour soutenir la récupération musculaire.',endu:'Un bon repas pour recharger les réserves d\'énergie avant ou après l\'effort.',poids:'Rassasiant et léger en calories : idéal pour tenir un déficit sans avoir faim.'};
+const POOL={pdj:['1493770348161-369560ae357d','1482049016688-2d3e1b311543','1495521821757-a1efb6729352','1484723091739-30a097e8f929','1525351484163-7529414344d8','1519708227418-c8fd9a32b7a2'],
+dej:['1512621776951-a57141f2eefd','1546069901-ba9599a7e63c','1512058564366-18510be2db19','1540189549336-e6e99c3679fe','1432139555190-58524dae6a55','1547592180-85f173990554'],
+din:['1467003909585-2f8a72700288','1504674900247-0877df9cc836','1473093295043-cdd812d0e601','1555939594-58d7cb561ad1','1540189549336-e6e99c3679fe'],
+snack:['1490645935967-10de6ba17061','1493770348161-369560ae357d','1495521821757-a1efb6729352','1519708227418-c8fd9a32b7a2']};
 const RAW=[
 /* Petits-déjeuners */
 ['Bowl skyr, avoine & banane','masse','pdj',5,[['sk',200],['av',50],['bn',1],['am',15],['mi',1]],'Verse le skyr dans un bol.|Ajoute l\'avoine, la banane en rondelles et les amandes.|Termine par le miel.'],
@@ -770,10 +648,11 @@ const RAW=[
 ['Chips de patate douce maison','endu','snack',30,[['ps',200],['hu',1]],'Coupe la patate douce en fines tranches et enrobe d\'huile.|Cuis 20 minutes à 190 °C en retournant à mi-cuisson.'],
 ['Compote pomme-cannelle','poids','snack',20,[['pm',2]],'Épluche et coupe les pommes.|Cuis à feu doux avec un peu d\'eau et de la cannelle 15 minutes.|Écrase à la fourchette.']];
 const disp=(k,q)=>{const d=DB[k];if(d[5])return `${q} ${q>1?d[7]:d[6]}`;return `${q} g ${/^[aeiouyhéèœ]/i.test(d[0])?'d\'':'de '}${d[0]}`};
+const idx={pdj:0,dej:0,din:0,snack:0};
 RAW.forEach(([t,o,r,min,c,s])=>{
  const m={k:0,p:0,g:0,l:0};
  c.forEach(([key,q])=>{const d=DB[key],f=(d[5]?q*d[5]:q)/100;m.k+=d[1]*f;m.p+=d[2]*f;m.g+=d[3]*f;m.l+=d[4]*f});
- recettes.push({t,o,r,min,k:Math.round(m.k),p:Math.round(m.p),g:Math.round(m.g),l:Math.round(m.l),ing:c.map(([k,q])=>disp(k,q)),st:s.split('|'),tip:TIPS[o]});
+ recettes.push({t,o,r,min,img:POOL[r][idx[r]++%POOL[r].length],k:Math.round(m.k),p:Math.round(m.p),g:Math.round(m.g),l:Math.round(m.l),ing:c.map(([k,q])=>disp(k,q)),st:s.split('|'),tip:TIPS[o]});
 });
 
 let fo='all',ft='all';
@@ -787,7 +666,7 @@ function render(){
  const list=recettes.map((r,i)=>({...r,i})).filter(r=>(fo==='all'||r.o===fo)&&(ft==='all'||r.r===ft));
  document.getElementById('count').textContent=list.length+(list.length>1?' recettes':' recette');
  document.getElementById('rec-grid').innerHTML=list.length?list.map(r=>`<button class="rec-card" data-i="${r.i}">
-  <div class="rec-img"><img src="${imageFor(r)}" alt="${r.t}" loading="lazy"><span class="rec-tag">${OBJ[r.o]}</span><span class="rec-time">⏱ ${r.min} min</span></div>
+  <div class="rec-img"><img src="${U(r.img)}" alt="${r.t}" loading="lazy"><span class="rec-tag">${OBJ[r.o]}</span><span class="rec-time">⏱ ${r.min} min</span></div>
   <div class="rec-body"><div class="rec-type">${TYPE[r.r]}</div><div class="rec-title">${r.t.toUpperCase()}</div>
   <div class="macros"><div class="macro k"><b>${r.k}</b><span>kcal</span></div><div class="macro"><b>${r.p}g</b><span>Prot.</span></div><div class="macro"><b>${r.g}g</b><span>Gluc.</span></div><div class="macro"><b>${r.l}g</b><span>Lip.</span></div></div></div></button>`).join(''):'<p class="empty">Aucune recette pour cette combinaison. Essaie un autre filtre.</p>';
 }
@@ -797,7 +676,7 @@ document.getElementById('f-type').addEventListener('click',e=>{const b=e.target.
 const modal=document.getElementById('modal');
 function openR(i){
  const r=recettes[i];
- document.getElementById('m-img').src=imageFor(r);document.getElementById('m-img').alt=r.t;
+ document.getElementById('m-img').src=U(r.img);document.getElementById('m-img').alt=r.t;
  document.getElementById('m-body').innerHTML=`<div class="rec-type">${TYPE[r.r]} · ${OBJ[r.o]} · ⏱ ${r.min} min</div><h3 class="m-title">${r.t.toUpperCase()}</h3>
  <div class="macros"><div class="macro k"><b>${r.k}</b><span>kcal</span></div><div class="macro"><b>${r.p}g</b><span>Prot.</span></div><div class="macro"><b>${r.g}g</b><span>Gluc.</span></div><div class="macro"><b>${r.l}g</b><span>Lip.</span></div></div>
  <div class="m-h">Ingrédients · 1 portion</div><ul class="m-list">${r.ing.map(x=>`<li>${x}</li>`).join('')}</ul>
