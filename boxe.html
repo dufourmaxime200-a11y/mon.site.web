@@ -241,6 +241,11 @@ nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
 .nav-drop-menu{position:static;transform:none;box-shadow:none;border:0;min-width:0}}
 @media(max-width:640px){
 .obj-grid,.exo-grid,.footer-top{grid-template-columns:1fr}.hero-stats{gap:20px;flex-wrap:wrap}.hab-card{padding:28px 22px}.alert-box{padding:26px 22px}}
+/* Minuteur : fond sombre pour que le texte blanc soit visible */
+#chrono{background:var(--gris-fonce)}
+/* Titre principal : ne passe plus sous le menu */
+.hero-content{padding-top:110px}
+@media (min-width:1025px) and (max-height:850px){.hero-title{font-size:clamp(64px,14vh,120px)}}
 </style>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -293,7 +298,7 @@ nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
   </div>
   <div class="hero-content">
     <span class="hero-tag">Combat & Cardio</span>
-    <h1 class="hero-title"><span class="stroke">FRAPPE</span><br>JUSTE <span class="accent">ET FORT</span></h1>
+    <h1 class="hero-title"><span class="stroke">FRAPPE</span><br>JUSTE<br><span class="accent">ET FORT</span></h1>
     <p class="hero-sub">La boxe développe le cardio, la coordination et la précision. Apprends les coups de base, enchaîne des rounds au minuteur et progresse, avec ou sans sac de frappe.</p>
     <div class="hero-actions">
       <a href="#chrono" class="btn-primary">Lancer le minuteur</a>
@@ -437,6 +442,17 @@ nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
       </ul>
     </div>
     <div>
+      <div class="footer-col-title">Bien-être &amp; récupération</div>
+      <ul class="footer-links">
+        <li><a href="sommeil.html">Sommeil</a></li>
+        <li><a href="recuperation-musculaire.html">Récupération musculaire</a></li>
+        <li><a href="preparation-mentale.html">Préparation mentale</a></li>
+        <li><a href="gestion-du-stress.html">Gestion du stress</a></li>
+        <li><a href="prevention-surentrainement.html">Prévention du surentraînement</a></li>
+        <li><a href="relaxation.html">Relaxation</a></li>
+      </ul>
+    </div>
+    <div>
       <div class="footer-col-title">Nutrition</div>
       <ul class="footer-links">
         <li><a href="recettes.html">Recettes</a></li>
@@ -456,7 +472,7 @@ nav.menu-open .nav-links>li>a:not(.nav-cta){color:var(--noir)!important}
   </div>
   <div class="footer-bottom">
     <p class="footer-copy" style="flex-basis:100%">Contenu informatif : demande l'avis d'un médecin avant de commencer ou de reprendre une activité physique.</p>
-    <p class="footer-copy">© 2026 Esprit Sportif. Tous droits réservés.</p>
+    <p class="footer-copy">© 2027 Esprit Sportif. Tous droits réservés.</p>
     <ul><li><a href="cgu.html">CGU</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="accessibilite.html">Accessibilité</a></li></ul>
   </div>
 </footer>
